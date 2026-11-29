@@ -61,6 +61,35 @@ export function isTopicId(id: string): boolean {
   return TOPIC_ID_RE.test(id);
 }
 
+/** 日替わりのお題（10 個） */
+export const CHAT_TOPICS: readonly string[] = [
+  "最近いちばん笑った配信は？",
+  "推しを知ったきっかけ",
+  "今週の配信でよかったところ",
+  "初見さんにおすすめの切り抜き・アーカイブ",
+  "最近ハマってる歌ってみた・オリ曲",
+  "コラボしてほしい組み合わせ",
+  "記念配信の思い出",
+  "今やってるゲーム配信の感想",
+  "推しの好きなところをひとつ",
+  "今日の配信、何見る？",
+];
+
+const TOPIC_STEPS = [1, 3, 7, 9] as const; // 10 と互いに素な歩幅
+
+/**
+ * JST の日付文字列（yyyy-MM-dd）から決まる順番でお題を選ぶ。
+ * 同じ日なら全員同じ。Math.random は使わない（hydration のずれ防止）。
+ */
+export function pickTopics(dateKey: string, count = 3): string[] {
+  const seed = Number(dateKey.replace(/\D/g, "")) || 0;
+  const n = CHAT_TOPICS.length;
+  const start = seed % n;
+  const step = TOPIC_STEPS[Math.floor(seed / n) % TOPIC_STEPS.length];
+  const total = Math.min(count, n);
+  return Array.from({ length: total }, (_, i) => CHAT_TOPICS[(start + i * step) % n]);
+}
+
 /** `>>N` アンカーの最小値（なければ 0） */
 export function extractParentNo(content: string): number {
   const nums = [...content.matchAll(/>>(\d{1,6})/g)].map((m) => Number(m[1]));

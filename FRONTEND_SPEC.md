@@ -436,6 +436,7 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - 配信中カード（`VideoCard` の `live` のみ）: カード下部に `この配信のスレ`（`/chat?topic=v_{動画ID}`）。※ TOPIC-3 の実装前は `感想を書く`（`channel` + `draft` = `「{タイトル先頭30字}」見てる！ `）。
 - 空状態: `スレッドがありません` / `まだ投稿がありません` / `お題をえらんで、最初のひとことを書いてみよう`（＋お題チップ）。
 - TOPIC-3 実装済み: 配信中カードの `この配信のスレ` は `/chat?topic=v_{動画ID}`（`channel` / `draft` なし、`rel="nofollow"` の `next/link`）。件数は出さない。旧 `感想を書く` は廃止。
+- NG ワードは `lib/ngWords.ts`（`containsNgWord`）、お題は `lib/chat.ts`（`CHAT_TOPICS`・`pickTopics`）で管理する。どちらも React・ブラウザ API に依存せず、サーバーからも使える。`isHiddenPost`・`reportHref` は `components/ChatBoard.tsx` に置く。
 
 ### 5.7 イベントカレンダー
 - `イベントカレンダー`。`table_calendar` 相当（日本語、2015〜2050）。イベントのある日にドット（最大 3、超過は `+N`）。

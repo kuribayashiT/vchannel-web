@@ -33,12 +33,14 @@ import {
   MAX_CONTENT,
   groupPostsByParent,
   isTopicId,
+  pickTopics,
   type ChatPost,
   type ChatPostGroup,
   type ChatPostPage,
   type ChatThread,
   type ChatTopic,
 } from "@/lib/chat";
+import { containsNgWord } from "@/lib/ngWords";
 import type { OfficeSummary } from "@/lib/offices";
 import { CONTACT_EMAIL } from "@/lib/site";
 
@@ -48,37 +50,6 @@ const MAX_DRAFT = 100;
 
 const NG_MESSAGE = "不適切な表現が含まれているため投稿できません";
 const HIDDEN_TEXT = "この投稿は表示されません";
-
-/**
- * 日替わりのお題（本来は lib/chat.ts に置く想定。10 個）。
- */
-const CHAT_TOPICS: readonly string[] = [
-  "最近いちばん笑った配信は？",
-  "推しを知ったきっかけ",
-  "今週の配信でよかったところ",
-  "初見さんにおすすめの切り抜き・アーカイブ",
-  "最近ハマってる歌ってみた・オリ曲",
-  "コラボしてほしい組み合わせ",
-  "記念配信の思い出",
-  "今やってるゲーム配信の感想",
-  "推しの好きなところをひとつ",
-  "今日の配信、何見る？",
-];
-
-const TOPIC_STEPS = [1, 3, 7, 9] as const; // 10 と互いに素な歩幅
-
-/**
- * JST の日付文字列（yyyy-MM-dd）から決まる順番でお題を選ぶ。
- * 同じ日なら全員同じ。Math.random は使わない（hydration のずれ防止）。
- */
-function pickTopics(dateKey: string, count = 3): string[] {
-  const seed = Number(dateKey.replace(/\D/g, "")) || 0;
-  const n = CHAT_TOPICS.length;
-  const start = seed % n;
-  const step = TOPIC_STEPS[Math.floor(seed / n) % TOPIC_STEPS.length];
-  const total = Math.min(count, n);
-  return Array.from({ length: total }, (_, i) => CHAT_TOPICS[(start + i * step) % n]);
-}
 
 const jstDateFmt = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" });
 const subscribeNoop = () => () => {};
@@ -125,61 +96,6 @@ function writeAuthor(name: string) {
   } catch {
     // 保存できなくても投稿は続行する
   }
-}
-
-/**
- * NG ワード（誹謗中傷・差別・性的表現）。
- * 判定は NFKC 正規化・小文字化・空白除去のうえ、部分一致で行う。
- * 本来は lib/ngWords.ts に置く想定の初期リスト。
- */
-const NG_WORDS: readonly string[] = [
-  // 誹謗中傷
-  "死ね",
-  "氏ね",
-  "タヒね",
-  "殺すぞ",
-  "殺してやる",
-  "ころすぞ",
-  "消えろ",
-  "ブス",
-  // 差別
-  "キチガイ",
-  "きちがい",
-  "ガイジ",
-  "池沼",
-  "チョン",
-  "支那",
-  "シナ人",
-  // 性的表現
-  "ちんこ",
-  "チンコ",
-  "ちんぽ",
-  "チンポ",
-  "まんこ",
-  "マンコ",
-  "セックス",
-  "レイプ",
-  "強姦",
-  "オナニー",
-  "中出し",
-  "アナル",
-];
-
-/** 電話番号・メールアドレス・URL */
-const NG_PATTERNS: readonly RegExp[] = [
-  /0\d{1,4}[-\s]\d{1,4}[-\s]\d{3,4}/,
-  /0[789]0\d{8}/,
-  /[\w.+-]+@[\w-]+\.[\w.-]+/,
-  /https?:\/\//i,
-  /www\./i,
-];
-
-function containsNgWord(text: string): boolean {
-  if (!text) return false;
-  const normalized = text.normalize("NFKC").toLowerCase();
-  if (NG_PATTERNS.some((re) => re.test(normalized))) return true;
-  const squashed = normalized.replace(/[\s\u200b-\u200d\ufeff]+/g, "");
-  return NG_WORDS.some((w) => squashed.includes(w.normalize("NFKC").toLowerCase()));
 }
 
 function isHiddenPost(post: { content: string; author?: string | null }): boolean {
