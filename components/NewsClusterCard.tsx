@@ -37,12 +37,14 @@ export function NewsClusterCard({
 }) {
   const extraSourceCount = Math.max(0, cluster.sourceCount - 1);
   return (
-    <article className="rounded-xl border border-zinc-200 bg-white p-3 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+    <article className="relative rounded-xl border border-zinc-200 bg-white p-3 shadow-sm transition touch-manipulation hover:border-blue-400 active:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:active:bg-zinc-800">
       <div className={featured ? "space-y-2" : "flex gap-3"}>
         <NewsExternalLink
           id={cluster.lead.id}
           href={cluster.lead.url}
           className={featured ? "block" : "shrink-0"}
+          tabIndex={-1}
+          ariaHidden
         >
           <SafeImage
             src={cluster.imageSrc}
@@ -79,7 +81,7 @@ export function NewsClusterCard({
           <NewsExternalLink
             id={cluster.lead.id}
             href={cluster.lead.url}
-            className="line-clamp-2 text-sm font-medium"
+            className="line-clamp-2 text-sm font-medium after:absolute after:inset-0 after:content-[''] after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-blue-500"
           >
             {cluster.lead.title}
           </NewsExternalLink>
@@ -93,7 +95,7 @@ export function NewsClusterCard({
             <Link
               key={vtuber.channelId}
               href={`/vtuber/${encodeURIComponent(vtuber.channelId)}`}
-              className="inline-flex items-center gap-1 rounded-full border border-zinc-200 px-2 py-1 text-xs dark:border-zinc-700"
+              className="relative z-10 inline-flex items-center gap-1 rounded-full border border-zinc-200 px-2 py-1.5 text-xs dark:border-zinc-700"
             >
               <SafeImage
                 src={vtuber.thumbnail}
@@ -116,18 +118,18 @@ export function NewsClusterCard({
       )}
 
       {extraSourceCount > 0 && (
-        <details className="group mt-2">
-          <summary className="flex cursor-pointer list-none items-center gap-1 text-xs text-zinc-600 dark:text-zinc-300">
+        <details className="group relative z-10 mt-2">
+          <summary className="flex cursor-pointer list-none items-center gap-1 py-2 text-xs text-zinc-600 dark:text-zinc-300">
             <ChevronDown className="size-3 transition-transform group-open:rotate-180" />
             ほか {extraSourceCount} 媒体
           </summary>
-          <ul className="mt-2 space-y-1 pl-4 text-xs">
+          <ul className="mt-1 pl-4 text-xs">
             {cluster.others.map((other) => (
               <li key={other.id}>
                 <NewsExternalLink
                   id={other.id}
                   href={other.url}
-                  className="text-zinc-700 underline-offset-2 hover:underline dark:text-zinc-200"
+                  className="block py-1.5 text-zinc-700 underline-offset-2 hover:underline dark:text-zinc-200"
                 >
                   {other.source} — {other.title}
                 </NewsExternalLink>
@@ -142,7 +144,7 @@ export function NewsClusterCard({
           href={cluster.lead.videoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-2 inline-block text-xs text-red-600 underline"
+          className="relative z-10 mt-2 inline-block text-xs text-red-600 underline"
         >
           ▶ 解説動画を見る
         </a>

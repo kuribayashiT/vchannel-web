@@ -1,12 +1,9 @@
 ### 🚀 自動実装の成果
-- **タスク**: **NEWS-THUMB. サムネが無い記事に、同じ話題の別媒体の画像を借り、それでも無ければカテゴリ別のかわいい代替サムネを出す**（NEWS-FIX-1 の次、NEWS-TAP より先に着手）
+- **タスク**: **NEWS-TAP. ニュースカードの上段全体を押せるようにする（タイトルの文字だけでなく、媒体名・日時・余白も）**（NEWS-6 より先に着手）
 - **変更したファイル**:
-  - `lib/news.ts`
-  - `components/NewsThumbFallback.tsx`
-  - `components/SafeImage.tsx`
   - `components/NewsClusterCard.tsx`
-- **改善内容**: `NewsCluster` に `imageSrc` を追加しました。代表記事に画像が無ければ `others` の最初の画像付き記事の画像を使い、どれも無ければ `null` です。
-`SafeImage` に任意の `fallback` を追加しました。`src` が空・読み込み失敗のときだけ、既定アイコンの代わりに `fallback` を表示します。
-新規の `NewsThumbFallback`（Server Component）は、カテゴリ別のグラデーション・アイコン・媒体名を表示します。色のクラスはカテゴリごとに完全なクラス名を書いたオブジェクトで持ちます。
-`NewsClusterCard` は `cluster.imageSrc` を使い、一覧と今日の注目の両方で `fallback` を渡します。
-`npx tsc --noEmit` と `npm run build` は実行していません。
+  - `components/NewsExternalLink.tsx`
+- **仕様書の追記**: `#### 5.3.2 画面（`/news`。NEWS-2）`
+- **改善内容**: ニュースカード（通常・今日の注目とも）の上段全体を押せるようにしました。タイトルの `<a>` を `after:absolute after:inset-0` でカード全体に広げ、`<article>` に `relative`・`transition`・`touch-manipulation`・hover/active の色を付けています。
+サムネの `<a>` は `tabIndex={-1}` と `aria-hidden="true"` にし、VTuber チップ・`ほか N 媒体`・`▶ 解説動画を見る` は `relative z-10` で手前に出しました。タップ対象は `<summary>` が `py-2`、開いた中の記事リンクが `block py-1.5`、チップが `py-1.5` です。
+サムネの属性を渡すため、`NewsExternalLink` に任意の `tabIndex` / `ariaHidden` を足しました（既存の呼び出しには影響しません）。型チェックとビルドは実行しておらず、未確認です。

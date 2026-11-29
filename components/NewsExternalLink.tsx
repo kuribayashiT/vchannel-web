@@ -7,11 +7,15 @@ export function NewsExternalLink({
   id,
   href,
   className,
+  tabIndex,
+  ariaHidden,
   children,
 }: {
   id: string;
   href: string;
   className?: string;
+  tabIndex?: number;
+  ariaHidden?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -20,6 +24,8 @@ export function NewsExternalLink({
       target="_blank"
       rel="noopener noreferrer"
       className={className}
+      tabIndex={tabIndex}
+      aria-hidden={ariaHidden ? "true" : undefined}
       onClick={() => sendNewsClick(id)}
     >
       {children}
