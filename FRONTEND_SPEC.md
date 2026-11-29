@@ -446,6 +446,7 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 - 種別ラベル：周年 `N周年`（`createdAt` からの経過年数）、`誕生日`、未来日 `未来のイベント`、不明 `不明`。
 - 日付選択のイベント一覧の下に `AffiliateLinks` を 1 つだけ表示する（見出し `お祝いグッズを探す`、キーワードは先頭イベントの `${name} グッズ`、0件日は非表示）。
 - `/events/[date]`（`MM-DD`）は誕生日とデビュー記念日（周年）を分けて表示し、前日/翌日リンク、JSON-LD `ItemList`、一覧下の `AffiliateLinks` を出す。
+  - title・OG title・h1 に入れる VTuber 名（最大 3 人）は、`lib/vtuberName.ts` の `displayVtuberName` で作った短い表示名にする（例:「沙花叉クロヱ」。チャンネル名「Chloe ch. 沙花叉クロヱ - holoX -」は使わない）（EVTTITLE-1）。
 - 日付別ページの `title` / `description` は、その日の VTuber を登録者数の多い順で最大3人入れる（1人なら名前のみ、2人以上なら `名前1・名前2ほか`）。0人の日は従来の文言のまま。
 - ページ末尾に「前後の日の誕生日・記念日」を出し、前後3日（計6日）の日付リンクと VTuber 名（最大5人＋`ほかN人`）を並べる。0人の日は `該当なし` のみ表示する。
 - その日の誕生日・記念日が合計0人の日は `robots` を `noindex,follow` にし、`/sitemap.xml` の日付URLから除外する。イベント取得に失敗したときだけ、`/sitemap.xml` は従来どおり全日付を出す。

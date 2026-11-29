@@ -1692,6 +1692,22 @@
     - ヘッダーのフィルターを開くと、事務所の一覧が出て、今までどおり選択・解除ができる。
     - `FRONTEND_SPEC.md` は PM が更新済みなので、変更不要。
 
+- [ ] **EVTTITLE-1. 日付ページの title に入れる VTuber 名を、チャンネル名ではなく短い表示名にする**（CRAWL-2 の次に着手）
+  - **背景（PM が 2026-11-29 に本番を確認）**:
+    - `/events/[date]` の `<title>` に、チャンネル名がそのまま入っている。例: `11月29日が誕生日・デビュー記念日のVTuber（Chloe ch. 沙花叉クロヱ - holoX -・Serenade Ch. セレナーデ・オックスブラッドほか）`。
+    - 長くて検索結果では途中で切れるうえ、人が検索する名前（「沙花叉クロヱ」）とも違う。
+    - VTuber 詳細ページは CTR-1 で表示名（`displayVtuberName`）に揃えたので、日付ページも揃える。
+  - **対象ファイル**: `lib/vtuberName.ts`（新規。すでにあれば（必要なら））、`app/vtuber/[channelId]/page.tsx`（必要なら）、`app/events/[date]/page.tsx`
+  - **仕様**:
+    - `lib/vtuberName.ts` がまだ無ければ、`app/vtuber/[channelId]/page.tsx` の `displayVtuberName` を中身を変えずに `lib/vtuberName.ts` へ移して export し、`page.tsx` からは import して使う（AUTOFIX-2 の表示名の部分を先にやる形）。
+    - `app/events/[date]/page.tsx` の `topNames` で、名前を入れるときに `displayVtuberName(event.name)` を使う。重複判定（`channelId`）は今のまま。
+    - これで title・OG title・h1（`titleWithNames` を使っている所すべて）が表示名になる。本文の一覧カードの名前は変えない。
+  - **完了条件**:
+    - `npx tsc --noEmit` がエラーなし。`npm run build` が成功する。
+    - ビルド後の `/events/11-29` の `<title>` に `Chloe ch.` と `- holoX -` が含まれず、`沙花叉クロヱ` が含まれる。
+    - `/vtuber/UC-hM6YJuNYVAmUWxeIr9FeA` の `<title>` が変更前と同じ。
+    - `FRONTEND_SPEC.md` は PM が更新済みなので、変更不要。
+
 ### 🚨 P0-CHATFORM: スマホで投稿フォームがはみ出して押しにくい（2026-11-23 追加・**最優先。READ-1 より先に着手**）
 
 > **症状（運営者がスマホで確認）**: 掲示板の投稿シートで名前欄・本文欄をタップすると画面が拡大され、横スクロールしないと `投稿する` ボタンに届かない。また、`キャンセル` ボタンの文字が 2 行に折り返して見た目が崩れている。
@@ -2220,8 +2236,9 @@
     - 掲示板の見た目・お題チップ・NG ワードでの投稿拒否と非表示・通報リンクが変更前と同じ。
 
 - [ ] **AUTOFIX-2. VTuber 表示名と旧選択データの移行処理を本来のファイルに移す**（AUTOFIX-1 の次に着手）
-  - **対象ファイル**: `lib/vtuberName.ts`（新規）、`app/vtuber/[channelId]/page.tsx`、`hooks/useSelection.ts`、`components/AppShell.tsx`
+  - **対象ファイル**: `lib/vtuberName.ts`（必要なら）、`app/vtuber/[channelId]/page.tsx`（必要なら）、`hooks/useSelection.ts`、`components/AppShell.tsx`
   - **仕様**:
+    - ⚠ `displayVtuberName` の移動は EVTTITLE-1（2026-11-29 追加）で先に済んでいる場合がある。その場合、表示名の部分は何もしなくてよい。
     - `app/vtuber/[channelId]/page.tsx` にある `displayVtuberName` を `lib/vtuberName.ts` に移して export する。`page.tsx` からは import して使う。
     - `components/AppShell.tsx` にある `migrateLegacyFullSelection` を `hooks/useSelection.ts` に移して export する。localStorage のキーは `useSelection.ts` の既存の定数（`CHANNELS_KEY`）を使い、`AppShell.tsx` の `SELECTED_IDS_KEY` は削除する。`AppShell.tsx` は import して、今と同じ場所で 1 回呼ぶ。
     - 仕様書: `FRONTEND_SPEC.md` の `### 6.1 SEO / AIO 方針（2026-11-09 策定）` の節に、VTuber 詳細ページの title・description の型（CTR-1 の仕様の title / description の形）と、表示名は `lib/vtuberName.ts` の `displayVtuberName` で作ることを追記する。
