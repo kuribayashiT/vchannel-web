@@ -1,9 +1,11 @@
 ### 🚀 自動実装の成果
-- **タスク**: **NEWS-TAP. ニュースカードの上段全体を押せるようにする（タイトルの文字だけでなく、媒体名・日時・余白も）**（NEWS-6 より先に着手）
+- **タスク**: **AUTOFIX-1. 掲示板の NG ワードとお題を lib に移す**
 - **変更したファイル**:
-  - `components/NewsClusterCard.tsx`
-  - `components/NewsExternalLink.tsx`
-- **仕様書の追記**: `#### 5.3.2 画面（`/news`。NEWS-2）`
-- **改善内容**: ニュースカード（通常・今日の注目とも）の上段全体を押せるようにしました。タイトルの `<a>` を `after:absolute after:inset-0` でカード全体に広げ、`<article>` に `relative`・`transition`・`touch-manipulation`・hover/active の色を付けています。
-サムネの `<a>` は `tabIndex={-1}` と `aria-hidden="true"` にし、VTuber チップ・`ほか N 媒体`・`▶ 解説動画を見る` は `relative z-10` で手前に出しました。タップ対象は `<summary>` が `py-2`、開いた中の記事リンクが `block py-1.5`、チップが `py-1.5` です。
-サムネの属性を渡すため、`NewsExternalLink` に任意の `tabIndex` / `ariaHidden` を足しました（既存の呼び出しには影響しません）。型チェックとビルドは実行しておらず、未確認です。
+  - `lib/ngWords.ts`
+  - `lib/chat.ts`
+  - `components/ChatBoard.tsx`
+- **仕様書の追記**: `### 5.6 チャット（掲示板）`
+- **改善内容**: `NG_WORDS`・`NG_PATTERNS`・`containsNgWord` を新規の `lib/ngWords.ts` に移し、`containsNgWord` を export した。
+`CHAT_TOPICS` と `pickTopics` を `lib/chat.ts` に移して export した。`ChatBoard.tsx` からは両方を import して使う。
+`isHiddenPost`・`reportHref` は `ChatBoard.tsx` に残した。`lib/ngWords.ts` と `lib/chat.ts` は React やブラウザ API に依存しない。
+`npx tsc --noEmit`・`npm run build`・`grep` は実行していない。`FRONTEND_SPEC.md` の 5.6 節には追記用の SPEC ブロックを付けた。

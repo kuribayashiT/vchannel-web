@@ -2207,7 +2207,7 @@
 >
 > **共通ルール**: **見た目・挙動は一切変えない**（関数の移動と import の付け替えだけ）。関数の中身は今のコードをそのまま移す。
 
-- [ ] **AUTOFIX-1. 掲示板の NG ワードとお題を lib に移す**
+- [x] **AUTOFIX-1. 掲示板の NG ワードとお題を lib に移す**
   - **対象ファイル**: `lib/ngWords.ts`（新規）、`lib/chat.ts`、`components/ChatBoard.tsx`
   - **仕様**:
     - `components/ChatBoard.tsx` にある `NG_WORDS`・`NG_PATTERNS`・`containsNgWord` を `lib/ngWords.ts` に移し、`containsNgWord` を export する。`ChatBoard.tsx` からは import して使う。`isHiddenPost`・`reportHref` は `ChatBoard.tsx` に残してよい。
