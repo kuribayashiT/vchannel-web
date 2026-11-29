@@ -263,6 +263,9 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 - お気に入りの判定・`♥ お気に入り` チップはクライアントで行う（`useFavorites`）。お気に入り有無で並び順は変えない。
 - ローディング・エラー表示（`ニュースデータの取得に失敗しました（空データ）` ＋ `再読み込み`）は従来どおり。
 - `/news` の初期 HTML サイズの目安: 改修前の 1.5 倍以内。
+- NEWS-TAP 実装済み: `<article>` は `relative rounded-xl border … transition touch-manipulation hover:border-blue-400 active:bg-zinc-50 dark:active:bg-zinc-800`。タイトルの `<a>` は `after:absolute after:inset-0 after:content-[''] after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-blue-500` で、フォーカス枠をカード全体に出す。タイトルの `<a>` 自体には `relative` を付けない（広げたリンクの基準を `<article>` にするため）。
+- サムネの `<a>` は `NewsExternalLink` の `tabIndex={-1}` と `ariaHidden`（`aria-hidden="true"`）で、読み上げと Tab 移動から外す（`NewsExternalLink` に任意 props として追加）。
+- VTuber チップ（`py-1.5`）・`ほか N 媒体` の `<details>`（`<summary>` は `py-2`、開いた中の記事リンクは `block py-1.5`）・`▶ 解説動画を見る` は `relative z-10`。`今日の注目`（`featured`）も同じ。
 
 #### 5.3.2.1 関係ない記事の除外とサムネイル（2026-11-22 追加・NEWS-FIX-1・NEWS-THUMB）
 - **調査結果（2026-11-22、`news.json` 150 件）**: サムネが出ない 60 件のうち 58 件は Google News RSS（`origin: "gnews"`）由来。Google News の RSS には画像が無い。さらに gnews の 58 件のうち VTuber 関係は 3〜4 件だけだった。NEWS-4 の検索語の `.LIVE` が「LIVE」全般に一致し、EXILE・ビルボードライブ・スポーツ中継などを拾っていた（PM の仕様ミス）。SerpApi 由来の画像は正常に読み込めている。
