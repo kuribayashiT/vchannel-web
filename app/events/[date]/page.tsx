@@ -16,6 +16,7 @@ import {
   todayJstParts,
 } from "@/lib/events";
 import { SITE_URL } from "@/lib/site";
+import { displayVtuberName } from "@/lib/vtuberName";
 import type { VEvent } from "@/types";
 
 type PageProps = {
@@ -51,7 +52,7 @@ function topNames(events: VEvent[], maxCount = 3): string[] {
     const key = event.channelId || event.name;
     if (seen.has(key)) continue;
     seen.add(key);
-    names.push(event.name);
+    names.push(displayVtuberName(event.name));
     if (names.length >= maxCount) break;
   }
   return names;
