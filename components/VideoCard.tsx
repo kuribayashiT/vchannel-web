@@ -26,7 +26,11 @@ function buildTopicHref(v: StreamCardVideo): string {
   return `/chat?topic=${encodeURIComponent(`v_${v.videoId}`)}`;
 }
 
-/** サムネイル押下でページ下部のプレーヤーで再生。右上の★でお気に入りを切り替える */
+/**
+ * サムネイル・タイトル押下でページ下部のプレーヤーで再生。右上の★でお気に入りを切り替える。
+ * リンクの入れ子を避けるため、動画リンクはカード全体に広げ（after:absolute）、
+ * チャンネル名の内部リンクだけをその上（relative z-10）に出す。
+ */
 export function VideoCard({
   v,
   live = false,
@@ -49,7 +53,7 @@ export function VideoCard({
           e.preventDefault();
           playVideo(v.videoId);
         }}
-        className="block"
+        className="block after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-blue-500"
       >
         <SafeImage
           src={v.thumbnail}
@@ -59,7 +63,7 @@ export function VideoCard({
           referrerPolicy="no-referrer"
           className="aspect-video w-full object-cover"
         />
-        <div className="space-y-1 p-3">
+        <div className="space-y-1 px-3 pt-3">
           {live && (
             <span
               className="inline-block animate-pulse rounded bg-red-600 px-2 py-0.5 text-xs font-bold text-white"
@@ -73,15 +77,29 @@ export function VideoCard({
             </span>
           )}
           <p className="line-clamp-2 text-sm font-medium">{v.title}</p>
-          <p className="text-xs text-zinc-500">{v.channelTitle}</p>
-          <p className="text-xs text-zinc-500">{formatTime(v.comparisonDay)}</p>
         </div>
       </a>
+      <div className="space-y-1 px-3 pb-3 pt-1">
+        <p className="truncate text-xs text-zinc-500">
+          {v.channelId ? (
+            <Link
+              href={`/vtuber/${encodeURIComponent(v.channelId)}`}
+              onClick={(e) => e.stopPropagation()}
+              className="relative z-10 hover:text-violet-600 hover:underline dark:hover:text-violet-300"
+            >
+              {v.channelTitle}
+            </Link>
+          ) : (
+            v.channelTitle
+          )}
+        </p>
+        <p className="text-xs text-zinc-500">{formatTime(v.comparisonDay)}</p>
+      </div>
       {live && (
         <Link
           href={buildTopicHref(v)}
           rel="nofollow"
-          className="flex items-center gap-1.5 border-t border-zinc-100 px-3 py-2 text-xs font-medium text-violet-700 hover:bg-violet-50 dark:border-zinc-800 dark:text-violet-300 dark:hover:bg-violet-950/20"
+          className="relative z-10 flex items-center gap-1.5 border-t border-zinc-100 px-3 py-2 text-xs font-medium text-violet-700 hover:bg-violet-50 dark:border-zinc-800 dark:text-violet-300 dark:hover:bg-violet-950/20"
         >
           <MessageSquare size={14} aria-hidden />
           この配信のスレ
@@ -92,7 +110,7 @@ export function VideoCard({
         onClick={() => toggle(v.videoId)}
         aria-pressed={fav}
         aria-label={fav ? "お気に入りから削除" : "お気に入りに追加"}
-        className="absolute right-2 top-2 flex size-8 items-center justify-center rounded-full bg-black/60 text-lg text-white"
+        className="absolute right-2 top-2 z-10 flex size-8 items-center justify-center rounded-full bg-black/60 text-lg text-white"
       >
         <Star size={16} className={fav ? "fill-current" : ""} />
       </button>

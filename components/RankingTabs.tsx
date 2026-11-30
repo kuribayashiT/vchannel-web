@@ -40,6 +40,10 @@ const noopSubscribe = () => () => {};
 
 const MEDALS = ["🥇", "🥈", "🥉"];
 
+/** 名前リンクのホバー表示（下線＋violet 系の文字色、ダークモード対応） */
+const LINK_HOVER =
+  "hover:text-violet-600 hover:underline dark:hover:text-violet-300";
+
 /** 表彰台カードの配色（1〜3 位） */
 const PODIUM_STYLES = [
   {
@@ -110,8 +114,43 @@ function Sparkline({ data }: { data: number[] }) {
   );
 }
 
-/** 行・表彰台カード共通のリンク（動画 / VTuber 詳細 / リンクなし） */
-function RowLink({
+function videoHref(videoId: string): string {
+  return `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+}
+
+/**
+ * VTuber 詳細ページへの内部リンク（サムネイル・名前用）。
+ * channelId が空ならリンクにせずテキスト（span）のまま表示する。
+ * decorative=true は名前リンクと重複するサムネイル側で、読み上げ・Tab 移動から外す。
+ */
+function ChannelLink({
+  r,
+  className,
+  decorative = false,
+  children,
+}: {
+  r: RankingRow;
+  className: string;
+  decorative?: boolean;
+  children: React.ReactNode;
+}) {
+  if (!r.channelId) {
+    return <span className={className}>{children}</span>;
+  }
+  return (
+    <Link
+      href={`/vtuber/${encodeURIComponent(r.channelId)}`}
+      className={className}
+      tabIndex={decorative ? -1 : undefined}
+      aria-hidden={decorative ? true : undefined}
+    >
+      {children}
+    </Link>
+  );
+}
+
+/** 週間タブのみ: 動画再生導線（従来どおり YouTube を新規タブで開く）。それ以外は通常の div */
+function VideoLink({
   r,
   className,
   children,
@@ -123,7 +162,7 @@ function RowLink({
   if (r.videoId) {
     return (
       <a
-        href={`https://www.youtube.com/watch?v=${encodeURIComponent(r.videoId)}`}
+        href={videoHref(r.videoId)}
         target="_blank"
         rel="noopener noreferrer"
         className={className}
@@ -132,17 +171,25 @@ function RowLink({
       </a>
     );
   }
-  if (r.channelId) {
+  return <div className={className}>{children}</div>;
+}
+
+/** 名前の下の行。週間タブでは配信タイトルが動画リンクになる */
+function SubLine({ r, className }: { r: RankingRow; className: string }) {
+  const text = r.sub ?? r.office;
+  if (r.videoId) {
     return (
-      <Link
-        href={`/vtuber/${encodeURIComponent(r.channelId)}`}
-        className={className}
+      <a
+        href={videoHref(r.videoId)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`block truncate ${className} hover:underline`}
       >
-        {children}
-      </Link>
+        {text}
+      </a>
     );
   }
-  return <div className={className}>{children}</div>;
+  return <p className={`truncate ${className}`}>{text}</p>;
 }
 
 /** 数値表示（急上昇は増加数＋増加率） */
@@ -207,22 +254,28 @@ function PodiumCard({ r, rank }: { r: RankingRow; rank: number }) {
   const style = PODIUM_STYLES[rank - 1];
   return (
     <li className={`${style.order} min-w-0`}>
-      <RowLink
-        r={r}
+      <div
         className={`flex h-full flex-col items-center gap-1.5 rounded-xl border px-2 text-center shadow-sm transition-shadow hover:shadow-md ${style.card} ${style.pad}`}
       >
         <span className="text-xl sm:text-2xl" aria-label={`${rank}位`}>
           {MEDALS[rank - 1]}
         </span>
-        <Avatar r={r} className={style.avatar} />
+        <ChannelLink r={r} className="flex shrink-0" decorative>
+          <Avatar r={r} className={style.avatar} />
+        </ChannelLink>
         <div className="w-full min-w-0">
-          <p className="truncate text-xs font-medium sm:text-sm">{r.name}</p>
-          <p className="truncate text-[11px] text-zinc-500">
-            {r.sub ?? r.office}
-          </p>
+          <ChannelLink
+            r={r}
+            className={`block truncate text-xs font-medium sm:text-sm ${LINK_HOVER}`}
+          >
+            {r.name}
+          </ChannelLink>
+          <SubLine r={r} className="text-[11px] text-zinc-500" />
         </div>
-        <Value r={r} align="center" compact />
-      </RowLink>
+        <VideoLink r={r} className="block max-w-full">
+          <Value r={r} align="center" compact />
+        </VideoLink>
+      </div>
     </li>
   );
 }
@@ -230,23 +283,27 @@ function PodiumCard({ r, rank }: { r: RankingRow; rank: number }) {
 function Row({ r, rank }: { r: RankingRow; rank: number }) {
   const isGrowth = r.rate !== undefined;
   return (
-    <RowLink
-      r={r}
-      className="flex items-center gap-3 border-b border-zinc-100 px-4 py-3 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-800/60"
-    >
+    <div className="flex items-center gap-3 border-b border-zinc-100 px-4 py-3 dark:border-zinc-800">
       <span className="flex h-7 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-xs font-bold tabular-nums text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
         {rank}
       </span>
-      <Avatar r={r} className="size-11" />
+      <ChannelLink r={r} className="flex shrink-0" decorative>
+        <Avatar r={r} className="size-11" />
+      </ChannelLink>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-medium">{r.name}</p>
-        <p className="truncate text-xs text-zinc-500">{r.sub ?? r.office}</p>
+        <ChannelLink
+          r={r}
+          className={`block truncate text-sm font-medium ${LINK_HOVER}`}
+        >
+          {r.name}
+        </ChannelLink>
+        <SubLine r={r} className="text-xs text-zinc-500" />
       </div>
       {isGrowth && r.spark && <Sparkline data={r.spark} />}
-      <div className="shrink-0">
+      <VideoLink r={r} className="shrink-0">
         <Value r={r} align="right" />
-      </div>
-    </RowLink>
+      </VideoLink>
+    </div>
   );
 }
 

@@ -1,10 +1,11 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AUTOFIX-2. VTuber 表示名と旧選択データの移行処理を本来のファイルに移す**（AUTOFIX-1 の次に着手）
+- **タスク**: **AI-20261114. ランキング・急上昇・配信カードのチャンネル名から VTuber 詳細ページへ内部リンクを張る**
 - **変更したファイル**:
-  - `hooks/useSelection.ts`
-  - `components/AppShell.tsx`
-- **仕様書の追記**: `### 6.1 SEO / AIO 方針（2026-11-09 策定）`
-- **改善内容**: `displayVtuberName` は `lib/vtuberName.ts` への移動が済んでいて、`page.tsx` も import して使っているため、表示名まわりは変更していません。
-`migrateLegacyFullSelection` を `AppShell.tsx` から `hooks/useSelection.ts` に移して export しました。localStorage のキーは既存の `CHANNELS_KEY` を使い、`AppShell.tsx` の `SELECTED_IDS_KEY` は削除しました。
-`AppShell.tsx` の呼び出しは今と同じ場所で 1 回です。事前チェックにも `CHANNELS_KEY` が要るため、`CHANNELS_KEY` と `MIGRATED_KEY` を `useSelection.ts` から export しました。
-`FRONTEND_SPEC.md` の 6.1 に、VTuber 詳細ページの title・description の型と、表示名は `displayVtuberName` で作ることを追記します。
+  - `components/RankingTabs.tsx`
+  - `components/GrowthTop3.tsx`
+  - `components/VideoCard.tsx`
+- **仕様書の追記**: `### 5.2 配信タブ（5 サブタブ）`、`### 5.5 ランキング（3 カテゴリのタブ）`
+- **改善内容**: ランキング各タブの行と表彰台、急上昇タブの行、`GrowthTop3` で、サムネイルと VTuber 名だけを `next/link` の `/vtuber/{channelId}` リンクにしました。行全体は包みません。`channelId` が空の行はテキスト表示のままです。
+週間同時視聴者数タブでは、配信タイトルと数値を従来どおり YouTube 動画へのリンクにして、タップ領域を分けています。
+`VideoCard` は、`channelId` がある場合だけチャンネル名を `<Link>` にし、クリック時に `e.stopPropagation()` を呼びます。リンクのネスト（`<a>` の入れ子）を避けるため、カード全体のタップを広げたリンク（ストレッチリンク）方式に変えています。
+`npx tsc --noEmit` と `npm run build` はこの環境では実行していません。
