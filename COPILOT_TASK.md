@@ -2235,7 +2235,7 @@
     - `grep -n "NG_WORDS\|CHAT_TOPICS" components/ChatBoard.tsx` が 0 件。
     - 掲示板の見た目・お題チップ・NG ワードでの投稿拒否と非表示・通報リンクが変更前と同じ。
 
-- [ ] **AUTOFIX-2. VTuber 表示名と旧選択データの移行処理を本来のファイルに移す**（AUTOFIX-1 の次に着手）
+- [x] **AUTOFIX-2. VTuber 表示名と旧選択データの移行処理を本来のファイルに移す**（AUTOFIX-1 の次に着手）
   - **対象ファイル**: `lib/vtuberName.ts`（必要なら）、`app/vtuber/[channelId]/page.tsx`（必要なら）、`hooks/useSelection.ts`、`components/AppShell.tsx`
   - **仕様**:
     - ⚠ `displayVtuberName` の移動は EVTTITLE-1（2026-11-29 追加）で先に済んでいる場合がある。その場合、表示名の部分は何もしなくてよい。
