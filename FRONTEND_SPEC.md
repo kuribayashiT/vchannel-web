@@ -221,6 +221,12 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 - **チャンネル名の内部リンク（AI-20261114）**: `VideoCard` は `channelId` がある場合だけ、チャンネル名を `next/link` の `<Link href={`/vtuber/${channelId}`}>` にする（サムネイル・名前・チャンネル名から `/vtuber/{channelId}` へリンクする）。`channelId` が空ならテキスト表示のまま。
   - リンクを入れ子にしないため、動画リンク（`<a>`）は `after:absolute after:inset-0` でカード全体に広げ、チャンネル名の `<Link>` を `relative z-10` で上に出す。リンクのクリックでは `e.stopPropagation()` を呼ぶ。カード本体のタップは従来どおりプレーヤーで再生する。
   - スタイル: ホバーで下線＋violet 系の文字色（ダーク対応）、名前は `truncate`（行の高さを変えない）。
+- **サブタブの件数バッジと LIVE ドット（AI-20261115）**: `StreamTabs` は、「配信中」「今日の配信」「明日の配信」「明日以降の配信」のラベル右に、選択チャンネルで絞り込んだ後の件数バッジを出す。件数は、一覧の抽出に使う `groups[tab].length` から求める（二重のフィルタ処理はしない）。「過去アーカイブ」は、サーバーで最大 60 件に絞っていて件数が実態を表さないため、バッジを付けない。
+  - 件数 0 のタブはバッジを出さず、非選択時のラベルを `text-zinc-400` 系にする（選択中は通常色）。100 件以上は `99+` と表示する。
+  - 「配信中」タブは、件数が 1 以上のときにラベルの左へ赤いドット（`size-2 rounded-full bg-red-500 animate-pulse motion-reduce:animate-none`）を出す。
+  - バッジの色は、非選択が `bg-zinc-100 text-zinc-600`（ダーク `dark:bg-zinc-800 dark:text-zinc-300`）、選択中が `bg-white/20 text-white`。`text-[10px] font-semibold tabular-nums` で、タブは `whitespace-nowrap shrink-0` にして、横スクロール列で高さが変わらず折り返さないようにする。
+  - アクセシビリティ: 件数のあるタブの `aria-label` は `配信中 3件` の形にする。バッジとドットは `aria-hidden="true"`。
+  - 新しい props やサーバーからのデータは追加しない。
 
 ### 5.3 ニュース（2026-11-19 改訂: P1-NEWS）
 
