@@ -1692,7 +1692,7 @@
     - ヘッダーのフィルターを開くと、事務所の一覧が出て、今までどおり選択・解除ができる。
     - `FRONTEND_SPEC.md` は PM が更新済みなので、変更不要。
 
-- [ ] 【Copilot】**SEO-META-1. Googlebot に返す HTML で、title・description・canonical を `<head>` に出す（`next.config.ts` の `htmlLimitedBots`）**（🚨最優先。パイプラインは `next.config.ts` を変更できないので、運営者が Copilot に頼むか、運営者の許可を得て PM が直す）
+- [x] 【Copilot】**SEO-META-1. Googlebot に返す HTML で、title・description・canonical を `<head>` に出す（`next.config.ts` の `htmlLimitedBots`）**（🚨最優先。パイプラインは `next.config.ts` を変更できないので、運営者が Copilot に頼むか、運営者の許可を得て PM が直す）
   - **症状（PM が 2026-11-30 に本番で確認）**:
     - Googlebot の UA で取得すると、次のページは `<title>`・`<meta name="description">`・`<link rel="canonical">` が `<head>` に無く、`<body>` の中に出ている。
       - `/vtuber/[channelId]`（約 1,550 ページ）
