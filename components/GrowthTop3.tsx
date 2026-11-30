@@ -9,6 +9,34 @@ import type { SubscriberGrowthItem } from "@/types";
 
 const MEDALS = ["🥇", "🥈", "🥉"];
 
+/** VTuber 詳細への内部リンク。channelId が空ならリンクにせずテキスト表示のまま */
+function ChannelLink({
+  channelId,
+  className,
+  decorative = false,
+  children,
+}: {
+  channelId: string;
+  className: string;
+  /** 名前リンクと重複するサムネイル側は読み上げ・Tab 移動から外す */
+  decorative?: boolean;
+  children: React.ReactNode;
+}) {
+  if (!channelId) {
+    return <span className={className}>{children}</span>;
+  }
+  return (
+    <Link
+      href={`/vtuber/${encodeURIComponent(channelId)}`}
+      className={className}
+      tabIndex={decorative ? -1 : undefined}
+      aria-hidden={decorative ? true : undefined}
+    >
+      {children}
+    </Link>
+  );
+}
+
 /** 週間の登録者増加数 TOP3。選択中の事務所があればその中で集計する */
 export function GrowthTop3({ items }: { items: SubscriberGrowthItem[] }) {
   const { channelIds } = useSelectedChannels();
@@ -31,23 +59,31 @@ export function GrowthTop3({ items }: { items: SubscriberGrowthItem[] }) {
       <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         {top.map((i, idx) => (
           <li key={i.channelId}>
-            <Link
-              href={`/vtuber/${encodeURIComponent(i.channelId)}`}
-              className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-white p-3 shadow-sm transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900"
-            >
+            <div className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-white p-3 shadow-sm transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900">
               <span className="text-xl">{MEDALS[idx]}</span>
               {i.thumbnail && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={smallAvatar(i.thumbnail)}
-                  referrerPolicy="no-referrer"
-                  alt=""
-                  loading="lazy"
-                  className="size-10 shrink-0 rounded-full object-cover"
-                />
+                <ChannelLink
+                  channelId={i.channelId}
+                  className="flex shrink-0"
+                  decorative
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={smallAvatar(i.thumbnail)}
+                    referrerPolicy="no-referrer"
+                    alt=""
+                    loading="lazy"
+                    className="size-10 shrink-0 rounded-full object-cover"
+                  />
+                </ChannelLink>
               )}
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium">{i.name}</p>
+                <ChannelLink
+                  channelId={i.channelId}
+                  className="block truncate text-sm font-medium hover:text-violet-600 hover:underline dark:hover:text-violet-300"
+                >
+                  {i.name}
+                </ChannelLink>
                 <p
                   className="text-xs font-bold text-emerald-600 dark:text-emerald-400"
                   title={`+${formatNumber(i.growth)}人`}
@@ -58,7 +94,7 @@ export function GrowthTop3({ items }: { items: SubscriberGrowthItem[] }) {
                   </span>
                 </p>
               </div>
-            </Link>
+            </div>
           </li>
         ))}
       </ul>
