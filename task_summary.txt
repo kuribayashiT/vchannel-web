@@ -1,9 +1,10 @@
 ### 🚀 自動実装の成果
-- **タスク**: **EVTTITLE-1. 日付ページの title に入れる VTuber 名を、チャンネル名ではなく短い表示名にする**（CRAWL-2 の次に着手）
+- **タスク**: **AUTOFIX-2. VTuber 表示名と旧選択データの移行処理を本来のファイルに移す**（AUTOFIX-1 の次に着手）
 - **変更したファイル**:
-  - `lib/vtuberName.ts`
-  - `app/events/[date]/page.tsx`
-  - `app/vtuber/[channelId]/page.tsx`
-- **改善内容**: `displayVtuberName` を `app/vtuber/[channelId]/page.tsx` から `lib/vtuberName.ts` へ中身を変えずに移して export し、`page.tsx` は import して使うようにしました。
-`app/events/[date]/page.tsx` の `topNames` で `displayVtuberName(event.name)` を使うようにしました。重複判定（`channelId`）は元のままです。title・OG title・h1・description（`titleWithNames` / `descriptionWithNames` 経由）が表示名になります。本文の一覧カードの名前は変えていません。
-`npx tsc --noEmit` と `npm run build` は実行していません。
+  - `hooks/useSelection.ts`
+  - `components/AppShell.tsx`
+- **仕様書の追記**: `### 6.1 SEO / AIO 方針（2026-11-09 策定）`
+- **改善内容**: `displayVtuberName` は `lib/vtuberName.ts` への移動が済んでいて、`page.tsx` も import して使っているため、表示名まわりは変更していません。
+`migrateLegacyFullSelection` を `AppShell.tsx` から `hooks/useSelection.ts` に移して export しました。localStorage のキーは既存の `CHANNELS_KEY` を使い、`AppShell.tsx` の `SELECTED_IDS_KEY` は削除しました。
+`AppShell.tsx` の呼び出しは今と同じ場所で 1 回です。事前チェックにも `CHANNELS_KEY` が要るため、`CHANNELS_KEY` と `MIGRATED_KEY` を `useSelection.ts` から export しました。
+`FRONTEND_SPEC.md` の 6.1 に、VTuber 詳細ページの title・description の型と、表示名は `displayVtuberName` で作ることを追記します。
