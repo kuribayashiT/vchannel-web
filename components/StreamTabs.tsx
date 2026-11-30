@@ -41,6 +41,13 @@ const updatedAtFmt = new Intl.DateTimeFormat("ja-JP", {
   minute: "2-digit",
 });
 
+/** 件数バッジを付けないタブ（サーバーで最大 60 件に絞っており件数が実態を表さないため） */
+const NO_COUNT_TABS: ReadonlySet<StreamTab> = new Set<StreamTab>(["past"]);
+
+function formatBadgeCount(count: number): string {
+  return count >= 100 ? "99+" : String(count);
+}
+
 export function StreamTabs() {
   const [data, setData] = useState<StreamData | null>(null);
   const [refreshing, setRefreshing] = useState(false);
@@ -194,21 +201,49 @@ function StreamTabsInner({
     <div>
       <div className="mb-4 flex items-center gap-2">
         <div role="tablist" className="flex min-w-0 flex-1 gap-2 overflow-x-auto">
-          {STREAM_TABS.map((t) => (
-            <button
-              key={t.key}
-              role="tab"
-              aria-selected={t.key === tab}
-              onClick={() => setTab(t.key)}
-              className={`shrink-0 rounded-full px-4 py-2 text-sm ${
-                t.key === tab
-                  ? "bg-blue-600 text-white"
-                  : "bg-zinc-200 dark:bg-zinc-800"
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
+          {STREAM_TABS.map((t) => {
+            const selected = t.key === tab;
+            const hasCount = !NO_COUNT_TABS.has(t.key);
+            const count = hasCount ? groups[t.key].length : 0;
+            const empty = hasCount && count === 0;
+            const showLiveDot = t.key === "live" && count > 0;
+            return (
+              <button
+                key={t.key}
+                role="tab"
+                aria-selected={selected}
+                aria-label={hasCount ? `${t.label} ${count}件` : undefined}
+                onClick={() => setTab(t.key)}
+                className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-sm ${
+                  selected
+                    ? "bg-blue-600 text-white"
+                    : `bg-zinc-200 dark:bg-zinc-800 ${
+                        empty ? "text-zinc-400 dark:text-zinc-500" : ""
+                      }`
+                }`}
+              >
+                {showLiveDot && (
+                  <span
+                    aria-hidden="true"
+                    className="size-2 shrink-0 animate-pulse rounded-full bg-red-500 motion-reduce:animate-none"
+                  />
+                )}
+                <span>{t.label}</span>
+                {hasCount && count > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className={`shrink-0 whitespace-nowrap rounded-full px-1.5 text-[10px] font-semibold leading-4 tabular-nums ${
+                      selected
+                        ? "bg-white/20 text-white"
+                        : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                    }`}
+                  >
+                    {formatBadgeCount(count)}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
         <button
           type="button"
