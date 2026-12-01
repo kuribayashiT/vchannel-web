@@ -2417,7 +2417,7 @@
     - 375px 幅でチップ列が横スクロールし、ページ全体の横スクロールが出ない。ダークモードで読める。
     - `curl -s <URL>/news -o news.html && wc -c news.html` が変更前から +2KB 以内。
 
-- [ ] **AI-20261118. 配信中タブに並び替えチップ（視聴者数順／開始が新しい順）を付ける**
+- [x] **AI-20261118. 配信中タブに並び替えチップ（視聴者数順／開始が新しい順）を付ける**
   - **対象ファイル**:
     `components/StreamTabs.tsx`
     `lib/stream.ts`（並び替えの純粋関数 `sortLiveVideos` を追加。`toStreamCardVideo` に `actualStartTime` が無い場合のみ追加）

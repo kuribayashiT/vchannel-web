@@ -1,6 +1,6 @@
 "use client";
 
-import { RotateCw } from "lucide-react";
+import { ArrowDownWideNarrow, RotateCw } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PullToRefresh } from "@/components/PullToRefresh";
 import { useSelectedChannels } from "@/hooks/useSelection";
@@ -9,6 +9,8 @@ import {
   STREAM_TABS,
   groupByHour,
   groupByTab,
+  sortLiveVideos,
+  type LiveSortMode,
   type StreamCardVideo,
   type StreamTab,
 } from "@/lib/stream";
@@ -43,6 +45,12 @@ const updatedAtFmt = new Intl.DateTimeFormat("ja-JP", {
 
 /** 件数バッジを付けないタブ（サーバーで最大 60 件に絞っており件数が実態を表さないため） */
 const NO_COUNT_TABS: ReadonlySet<StreamTab> = new Set<StreamTab>(["past"]);
+
+const LIVE_SORT_OPTIONS: { mode: LiveSortMode; label: string }[] = [
+  { mode: "default", label: "おすすめ" },
+  { mode: "viewers", label: "視聴者数順" },
+  { mode: "newest", label: "開始が新しい順" },
+];
 
 function formatBadgeCount(count: number): string {
   return count >= 100 ? "99+" : String(count);
@@ -177,6 +185,8 @@ function StreamTabsInner({
   onRefresh: () => Promise<void>;
 }) {
   const [tab, setTab] = useState<StreamTab>("live");
+  // 保存しない。load() の再実行では変わらず、タブを切り替えても維持する
+  const [liveSort, setLiveSort] = useState<LiveSortMode>("default");
   const { channelIds } = useSelectedChannels();
 
   const groups = useMemo(() => {
@@ -189,8 +199,15 @@ function StreamTabsInner({
     return grouped;
   }, [allVideos, channelIds, liveVideos]);
 
+  // 選択チャンネルの絞り込み後に並び替える（再 fetch はしない）
+  const sortedLive = useMemo(
+    () => sortLiveVideos(groups.live, liveSort),
+    [groups.live, liveSort],
+  );
+
   const current = STREAM_TABS.find((t) => t.key === tab)!;
-  const list = groups[tab];
+  const list = tab === "live" ? sortedLive : groups[tab];
+  const showSortChips = tab === "live" && groups.live.length >= 2;
   const updatedLabel = refreshFailed
     ? "更新に失敗しました"
     : updatedAt
@@ -263,6 +280,36 @@ function StreamTabsInner({
           </span>
         </button>
       </div>
+      {showSortChips && (
+        <div
+          role="group"
+          aria-label="並び替え"
+          className="mb-4 flex min-w-0 items-center gap-2 overflow-x-auto"
+        >
+          <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs text-zinc-500">
+            <ArrowDownWideNarrow size={12} aria-hidden />
+            並び替え
+          </span>
+          {LIVE_SORT_OPTIONS.map((o) => {
+            const selected = liveSort === o.mode;
+            return (
+              <button
+                key={o.mode}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => setLiveSort(o.mode)}
+                className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-1 text-xs ${
+                  selected
+                    ? "border-violet-600 bg-violet-600 text-white"
+                    : "border-zinc-200 text-zinc-600 dark:border-zinc-700 dark:text-zinc-300"
+                }`}
+              >
+                {o.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
       {list.length === 0 ? (
         <p className="py-16 text-center text-zinc-500">{current.empty}</p>
       ) : tab === "today" || tab === "tomorrow" ? (

@@ -227,6 +227,11 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - バッジの色は、非選択が `bg-zinc-100 text-zinc-600`（ダーク `dark:bg-zinc-800 dark:text-zinc-300`）、選択中が `bg-white/20 text-white`。`text-[10px] font-semibold tabular-nums` で、タブは `whitespace-nowrap shrink-0` にして、横スクロール列で高さが変わらず折り返さないようにする。
   - アクセシビリティ: 件数のあるタブの `aria-label` は `配信中 3件` の形にする。バッジとドットは `aria-hidden="true"`。
   - 新しい props やサーバーからのデータは追加しない。
+- **配信中の並び替えチップ（AI-20261118）**: 「配信中」の一覧は、初期は JSON の順序。一覧の上の並び替えチップで `視聴者数順` / `開始が新しい順` に切り替えられる（保存しない）。
+  - チップは `おすすめ`（= `default`、従来の順序）/ `視聴者数順` / `開始が新しい順` の 3 つ。先頭に `ArrowDownWideNarrow`（`size={12}`）付きの `並び替え` ラベルを置く。配信中が（選択チャンネル絞り込み後に）2 件未満のときはチップ列を出さない。「配信中」タブだけに出し、他のタブの並び順と表示は変えない。
+  - 並び替えは `lib/stream.ts` の純粋関数 `sortLiveVideos(items, mode)`（元の配列は変更しない）。`viewers` は同時視聴者数の降順（数値化できない値・空は 0 で最後、同数は元の順序）、`newest` は `actualStartTime` の新しい順（日時が無い・不正は最後、同時刻は元の順序）。`StreamCardVideo` のフィールド名は `concurrentViewers` のため、`concurrent_viewers` が無ければそちらを読む。
+  - 選択状態は `StreamTabsInner` の `useState`（保存しない）。タブを切り替えても、`load()`（更新ボタン・引っ張って更新・自動更新）が再実行されても変わらない。並び替えは選択チャンネルの絞り込み後の配列に `useMemo` で行い、再 fetch はしない。
+  - 見た目は `rounded-full border px-3 py-1 text-xs whitespace-nowrap shrink-0`。非選択は `border-zinc-200 text-zinc-600`（ダーク `dark:border-zinc-700 dark:text-zinc-300`）、選択中は `bg-violet-600 text-white border-violet-600`。チップ列は `overflow-x-auto` でページ全体の横スクロールを出さず、`aria-pressed` のトグルボタンにする（`role="tablist"` にしない）。
 
 ### 5.3 ニュース（2026-11-19 改訂: P1-NEWS）
 
