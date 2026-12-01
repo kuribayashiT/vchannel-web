@@ -11,7 +11,15 @@ export type StreamCardVideo = Pick<
   | "thumbnail"
   | "comparisonDay"
 > &
-  Partial<Pick<Video, "concurrentViewers">>;
+  Partial<
+    Pick<
+      Video,
+      | "concurrentViewers"
+      | "scheduledStartTime"
+      | "actualStartTime"
+      | "actualEndTime"
+    >
+  >;
 
 export const STREAM_TABS: { key: StreamTab; label: string; empty: string }[] = [
   { key: "past", label: "過去アーカイブ", empty: "配信済みの動画はありません" },
@@ -81,8 +89,12 @@ export function trimStreamVideos(
   return [...upcoming, ...past.slice(0, 60)];
 }
 
+/**
+ * カード表示用に絞り込む。開始時刻の 3 項目は、値がある場合だけ載せる
+ * （空文字は省略して HTML の増加を抑える。actualEndTime は省略 = 未終了）。
+ */
 export function toStreamCardVideo(video: Video): StreamCardVideo {
-  return {
+  const card: StreamCardVideo = {
     videoId: video.videoId,
     title: video.title,
     channelId: video.channelId,
@@ -90,6 +102,16 @@ export function toStreamCardVideo(video: Video): StreamCardVideo {
     thumbnail: video.thumbnail,
     comparisonDay: video.comparisonDay,
   };
+  if (video.scheduledStartTime) {
+    card.scheduledStartTime = video.scheduledStartTime;
+  }
+  if (video.actualStartTime) {
+    card.actualStartTime = video.actualStartTime;
+  }
+  if (video.actualEndTime) {
+    card.actualEndTime = video.actualEndTime;
+  }
+  return card;
 }
 
 export function toLiveStreamCardVideo(video: Video): StreamCardVideo {

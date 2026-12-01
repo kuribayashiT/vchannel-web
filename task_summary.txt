@@ -1,10 +1,14 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-20261115. 配信タブのサブタブに件数バッジと「配信中」LIVE インジケーターを付ける**
+- **タスク**: **AI-20261116. 配信カードに「あと N 分で開始」「開始から N 時間」の相対時刻バッジを付ける**
 - **変更したファイル**:
-  - `components/StreamTabs.tsx`
-- **仕様書の追記**: `### 5.2 配信タブ（5 サブタブ）`
-- **改善内容**: `components/StreamTabs.tsx` の配信タブ（5 サブタブ）のうち、「配信中」「今日の配信」「明日の配信」「明日以降の配信」に件数バッジを付けました。「配信中」は 1 件以上のとき、ラベルの左に赤いドットも出します。件数は、既存の `groups[t.key].length` を使います。二重のフィルタ処理は書いていません。
-「過去アーカイブ」にはバッジを付けず、通常色のままです。
-`tsc` と `npm run build` は実行していません。
-新しい props の追加と、タブの順序・初期表示・空表示の文言・タップのみの挙動の変更はありません。
-`FRONTEND_SPEC.md` 5.2 に追記する内容を SPEC ブロックで出します。
+  - `lib/relative-time.ts`
+  - `components/RelativeStartBadge.tsx`
+  - `lib/stream.ts`
+  - `components/VideoCard.tsx`
+- **改善内容**: 配信カードに相対時刻バッジ（`あと N分`、`あと N時間M分`、`開始から N分/N時間M分`）を追加しました。`npx tsc --noEmit` と `npm run build` は実行していません。
+- `lib/relative-time.ts` に、`now` だけを使う純粋関数 `getStreamRelativeLabel` を新規作成しました。
+- `components/RelativeStartBadge.tsx` を新規作成しました。時刻は `useSyncExternalStore` とモジュール共有の 60 秒タイマーで更新し、購読者が 0 になるとタイマーを止めます。タブが非表示の間は更新せず、復帰時に即更新します。サーバーとハイドレーション時は `null` を返すので、マウント後にだけ描画されます。
+- `components/VideoCard.tsx` の日時行を `flex min-h-5 flex-wrap gap-x-2 gap-y-1` にして、日時の横にバッジを置きました。動画リンク、チャンネルリンク、お気に入り、`この配信のスレ` は変えていません。
+- `lib/stream.ts` では、`StreamCardVideo` に開始時刻 3 項目を任意で追加し、`toStreamCardVideo` が空でないときだけ値を載せます。HTML の増加を抑えるためです。
+- `/api/streams` が返すデータ（`streamVideos.json` 由来）に開始時刻が入っていなければ、バッジは出ません。`stream-data` 側は見ていないので未確認です。
+- お気に入り画面と VTuber 詳細でバッジを出さない制御は入れていません。`VideoCard` に任意 props `showRelative`（既定 true）は追加しましたが、`FavoritesList` と `VTuberTabs` は変更対象外のため渡していません。もし開始前の動画がそこで `VideoCard` に表示されるなら、バッジが出ます。

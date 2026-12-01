@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { MessageSquare, Star } from "lucide-react";
+import { RelativeStartBadge } from "@/components/RelativeStartBadge";
 import { SafeImage } from "@/components/SafeImage";
 import { useFavorites } from "@/hooks/useFavorites";
 import { playVideo } from "@/hooks/usePlayer";
@@ -30,13 +31,17 @@ function buildTopicHref(v: StreamCardVideo): string {
  * サムネイル・タイトル押下でページ下部のプレーヤーで再生。右上の★でお気に入りを切り替える。
  * リンクの入れ子を避けるため、動画リンクはカード全体に広げ（after:absolute）、
  * チャンネル名の内部リンクだけをその上（relative z-10）に出す。
+ * 日時の横に相対時刻バッジ（マウント後にだけ描画。表示するかは getStreamRelativeLabel が判定）。
  */
 export function VideoCard({
   v,
   live = false,
+  showRelative = true,
 }: {
   v: StreamCardVideo;
   live?: boolean;
+  /** false にすると相対時刻バッジを出さない */
+  showRelative?: boolean;
 }) {
   const { ids, toggle } = useFavorites();
   const fav = ids.includes(v.videoId);
@@ -93,7 +98,19 @@ export function VideoCard({
             v.channelTitle
           )}
         </p>
-        <p className="text-xs text-zinc-500">{formatTime(v.comparisonDay)}</p>
+        <div className="flex min-h-5 flex-wrap items-center gap-x-2 gap-y-1">
+          <p className="text-xs text-zinc-500">{formatTime(v.comparisonDay)}</p>
+          {showRelative && (
+            <RelativeStartBadge
+              video={{
+                scheduledStartTime: v.scheduledStartTime,
+                actualStartTime: v.actualStartTime,
+                actualEndTime: v.actualEndTime,
+              }}
+              live={live}
+            />
+          )}
+        </div>
       </div>
       {live && (
         <Link
