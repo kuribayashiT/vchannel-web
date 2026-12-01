@@ -2453,6 +2453,27 @@
     - 375px 幅でチップ列が横スクロールし、ページ全体の横スクロールが出ない。ダークモードで読める。
     - `curl -s <URL>/ -o top.html && wc -c top.html` が変更前から +3KB 以内。
 
+### P0-ADSENSE2: AdSense 再申請に向けた整理（2026-12-01 追加・最優先。次の未完了タスクより先に着手）
+
+> **背景**: 2026-12-01、AdSense の審査で「有用性の低いコンテンツ」により不合格になった（ads.txt は承認済み）。もしもアフィリエイトでも「ほぼ引用や他メディアへのリンクで占められている」と指摘されている。`/news` は外部記事へのリンク集で、検索からの流入もほぼない（Search Console で平均約 50 位）。利用者向けの機能としては残しつつ、検索の評価対象からは外す。再申請は 2027 年 1 月中旬〜下旬の予定。
+
+- [ ] **ADS2-1. `/news` を noindex にし、sitemap と llms.txt から外す**
+  - **対象ファイル**:
+    `app/news/page.tsx`
+    `app/sitemap.ts`
+    `app/llms.txt/route.ts`
+  - **仕様**:
+    - `app/news/page.tsx` の `metadata` に `robots: { index: false, follow: true }` を追加する。`title` と `alternates.canonical` は残す。
+    - `app/sitemap.ts` の静的ページ一覧から `/news` の行を削除する。
+    - `app/llms.txt/route.ts` の主要ページ一覧から `- ニュース: ${SITE_URL}/news` の行を削除する。
+    - 上部・下部のナビ、トップページなどにある `/news` へのリンクは**残す**（利用者がニュースを見られなくならないように）。
+    - `robots.txt`（`app/robots.ts`）では `/news` を Disallow に**しない**（noindex を Google に読ませるため）。
+  - **完了条件**:
+    - `npx tsc --noEmit` がエラーなし。`npm run build` が成功する。
+    - `curl -s https://www.vchannel.net/news` の `<head>` に `<meta name="robots" content="noindex, follow"/>` が含まれる。
+    - `curl -s https://www.vchannel.net/sitemap.xml | grep -c '/news<'` が 0、`curl -s https://www.vchannel.net/llms.txt | grep -c '/news'` が 0。
+    - `FRONTEND_SPEC.md` の 6.1（SEO / AIO 方針）に「`/news` は外部記事のリンク集のため noindex（2026-12-01）」を追記している。
+
 - [ ] **AI-20261119-15. トップページ最上部に「今日が誕生日のVTuber」帯を出し、詳細・日付ページへの回遊を作る**
   - **対象ファイル**:
     `lib/events-data.ts`（`getUpcomingBirthdays` を追加）
