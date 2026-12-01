@@ -700,6 +700,7 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - title: `{表示名}の登録者数{・誕生日}{・デビュー日}｜{事務所}`（`｜` の後ろは事務所名。`個人` または空なら `個人勢VTuber`）。誕生日・デビュー日は値があるときだけ付ける。42 字を超える場合は `｜{事務所}` を外す。ルートの title テンプレートで ` | Vちゃんねる` が付く。
   - description: `{表示名}（{チャンネル名}）は{事務所}所属のVTuber。YouTube登録者数約{N}人（{日付}時点）、誕生日{M}月{D}日、デビュー日{Y}年{M}月{D}日。登録者数の推移や最新動画、関連VTuberをまとめています。` 個人は `…は個人勢のVTuber。`。表示名とチャンネル名が同じなら `（{チャンネル名}）` は省く。誕生日・デビュー日は値があるときだけ入れる。
   - 表示名（title・description・h1・JSON-LD の名前）は `lib/vtuberName.ts` の `displayVtuberName` で作る。ページ側に同名の関数を持たず、必ず import して使う。
+- **`/news` は noindex（2026-12-01）**: `/news` は外部記事のリンク集のため、`app/news/page.tsx` の `metadata` に `robots: { index: false, follow: true }` を設定する（`title` と `alternates.canonical` は残す）。`/sitemap.xml` の静的ページと `/llms.txt` の主要ページからは外す。ナビ・トップなどの `/news` への内部リンクは残す。`app/robots.ts` では `/news` を Disallow にしない（noindex を Google に読ませるため）。
 
 ### 6.2 画面遷移の体感速度（2026-11-14 策定）
 

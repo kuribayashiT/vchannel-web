@@ -1,11 +1,8 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-20261118. 配信中タブに並び替えチップ（視聴者数順／開始が新しい順）を付ける**
+- **タスク**: **ADS2-1. `/news` を noindex にし、sitemap と llms.txt から外す**
 - **変更したファイル**:
-  - `lib/stream.ts`
-  - `components/StreamTabs.tsx`
-- **仕様書の追記**: `### 5.2 配信タブ（5 サブタブ）`
-- **改善内容**: `lib/stream.ts` に純粋関数 `sortLiveVideos`（`default` / `viewers` / `newest`）を追加しました。`StreamTabs` の「配信中」タブには、並び替えチップ（`おすすめ` / `視聴者数順` / `開始が新しい順`）を追加しました。
-並び替えは絞り込み後の配列に `useMemo` で行うので、再 fetch はしません。選択状態は `useState` で持ち、`load()` が再実行されても変わりません。配信中が 2 件未満のときはチップ列を出しません。
-`toStreamCardVideo` には `actualStartTime` がすでにあるため、変更していません。
-`npx tsc --noEmit` と `npm run build` は実行していません。
-`StreamCardVideo` のフィールド名は `concurrentViewers`（camelCase）で、仕様の `concurrent_viewers` と異なります。そのため `sortLiveVideos` は両方の名前を読み、`concurrent_viewers` を優先します。
+  - `app/news/page.tsx`
+  - `app/sitemap.ts`
+  - `app/llms.txt/route.ts`
+- **仕様書の追記**: `### 6.1 SEO / AIO 方針（2026-11-09 策定）`
+- **改善内容**: `/news` を noindex（`robots: { index: false, follow: true }`）にし、title と canonical は維持しました。sitemap の静的ページ一覧と llms.txt の主要ページ一覧から `/news` を削除しました。ナビなどの `/news` へのリンクと robots.ts は変更していません。FRONTEND_SPEC.md の 6.1 に方針を追記します。
