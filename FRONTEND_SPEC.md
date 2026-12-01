@@ -684,6 +684,9 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - JSON-LD は `<` をエスケープして出力する。
 - **内部リンク**: 詳細ページ同士（同じ事務所のメンバー）、日付ページの前日・翌日、一覧から詳細へ、をすべて `<Link>`（`<a href>`）でつなぐ。`onClick` だけの遷移にはしない。
 - **sitemap**: 静的ページ＋全 VTuber 詳細＋日付ページ（366 URL）を載せる。
+- **Vercel のビルド省略（2026-12-01）**:
+  - `vercel.json` の `ignoreCommand` で、直前のコミットからの変更が「ルート直下の `*.md`」と「`.github/` 配下」だけのときは、ビルドを省略する。
+  - `content/` 配下の記事（`*.md`）はサイトに出るので、ビルドする。
 - **metadata の出力位置（SEO-META-1）**:
   - Googlebot には、title・description・canonical を必ず `<head>` に出す。
   - Next.js 16 は既定で Googlebot にストリーミング metadata（body に後から出す）を返し、Google は body 内の canonical を無視するため、`next.config.ts` の `htmlLimitedBots` に `Googlebot` を含める。
