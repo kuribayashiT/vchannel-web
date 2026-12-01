@@ -2334,7 +2334,7 @@
     - 375px 幅で 5 つのサブタブが横スクロールのまま崩れず、タブの高さが変わらない。ダークモードでも読める。
     - `curl -s <URL>/ -o top.html && wc -c top.html` が変更前と比べて +2KB 以内。
 
-- [ ] **AI-20261116. 配信カードに「あと N 分で開始」「開始から N 時間」の相対時刻バッジを付ける**
+- [x] **AI-20261116. 配信カードに「あと N 分で開始」「開始から N 時間」の相対時刻バッジを付ける**
   - **対象ファイル**:
     `components/VideoCard.tsx`
     `components/RelativeStartBadge.tsx`（新規・Client Component）
