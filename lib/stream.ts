@@ -176,3 +176,56 @@ export function groupByHour(
     .sort(([a], [b]) => a - b)
     .map(([hour, vs]) => ({ hour, videos: vs }));
 }
+
+/** 配信中タブの並び替えモード */
+export type LiveSortMode = "default" | "viewers" | "newest";
+
+/** 同時視聴者数を数値化する。数値化できない値・空・未設定は 0 */
+function viewersOf(item: object): number {
+  const rec = item as {
+    concurrent_viewers?: unknown;
+    concurrentViewers?: unknown;
+  };
+  // 生データ（concurrent_viewers）を優先し、カード用の concurrentViewers も読む
+  const raw = rec.concurrent_viewers ?? rec.concurrentViewers;
+  if (typeof raw !== "number" && typeof raw !== "string") return 0;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : 0;
+}
+
+/** 開始時刻（ミリ秒）。日時が無い・不正なら null */
+function startOf(item: { actualStartTime?: string }): number | null {
+  const s = item.actualStartTime;
+  if (!s) return null;
+  const t = Date.parse(s);
+  return Number.isNaN(t) ? null : t;
+}
+
+/**
+ * 配信中の動画の並び替え（純粋関数。元の配列は変更しない）。
+ * - default: 渡された順序のまま
+ * - viewers: 同時視聴者数の降順（数値化できない値は 0 で最後。同数は元の順序）
+ * - newest: actualStartTime の新しい順（無い・不正は最後。同時刻は元の順序）
+ */
+export function sortLiveVideos<
+  T extends { concurrent_viewers?: string | number; actualStartTime?: string },
+>(items: readonly T[], mode: LiveSortMode): T[] {
+  if (mode === "default") return [...items];
+
+  if (mode === "viewers") {
+    return items
+      .map((item, index) => ({ item, index, key: viewersOf(item) }))
+      .sort((a, b) => b.key - a.key || a.index - b.index)
+      .map((x) => x.item);
+  }
+
+  return items
+    .map((item, index) => ({ item, index, key: startOf(item) }))
+    .sort((a, b) => {
+      if (a.key === null && b.key === null) return a.index - b.index;
+      if (a.key === null) return 1;
+      if (b.key === null) return -1;
+      return b.key - a.key || a.index - b.index;
+    })
+    .map((x) => x.item);
+}
