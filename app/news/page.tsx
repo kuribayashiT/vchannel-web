@@ -10,6 +10,7 @@ import { getCachedNewsClusters } from "@/lib/server-data";
 export const metadata: Metadata = {
   title: "ニュース",
   alternates: { canonical: "/news" },
+  robots: { index: false, follow: true },
 };
 
 const hhmmFmt = new Intl.DateTimeFormat("ja-JP", {
