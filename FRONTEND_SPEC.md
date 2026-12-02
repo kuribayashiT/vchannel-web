@@ -232,6 +232,12 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - 並び替えは `lib/stream.ts` の純粋関数 `sortLiveVideos(items, mode)`（元の配列は変更しない）。`viewers` は同時視聴者数の降順（数値化できない値・空は 0 で最後、同数は元の順序）、`newest` は `actualStartTime` の新しい順（日時が無い・不正は最後、同時刻は元の順序）。`StreamCardVideo` のフィールド名は `concurrentViewers` のため、`concurrent_viewers` が無ければそちらを読む。
   - 選択状態は `StreamTabsInner` の `useState`（保存しない）。タブを切り替えても、`load()`（更新ボタン・引っ張って更新・自動更新）が再実行されても変わらない。並び替えは選択チャンネルの絞り込み後の配列に `useMemo` で行い、再 fetch はしない。
   - 見た目は `rounded-full border px-3 py-1 text-xs whitespace-nowrap shrink-0`。非選択は `border-zinc-200 text-zinc-600`（ダーク `dark:border-zinc-700 dark:text-zinc-300`）、選択中は `bg-violet-600 text-white border-violet-600`。チップ列は `overflow-x-auto` でページ全体の横スクロールを出さず、`aria-pressed` のトグルボタンにする（`role="tablist"` にしない）。
+- **今日の誕生日帯（AI-20261119-15）**: 配信セクション（`#streams`）の直前に、今日（JST）が誕生日の VTuber の帯を出す（最大 5 人＋`ほかN人`、`/events/MM-DD` への `すべて見る` リンク、0 人の日は枠ごと出さない）。
+  - データは `lib/events-data.ts` の `getUpcomingBirthdays(days = 4)`（`"use cache"` + `cacheLife("hours")`）。JST の今日から 4 日分の誕生日だけを `{ slug, month, day, total, people[最大5人: channelId, name, thumb?] }` で返す。並びは `eventList.json` の順で、既存のイベント集計を再利用し、新しい GCS 取得は増やさない。取得に失敗したときは `[]` を返す。
+  - `app/page.tsx` は `<Suspense>` で包み、ISR が日付をまたいでも動くよう 4 日分（誕生日のいる日だけ）を `TodayBirthdayStrip`（Client Component）へ渡す。
+  - `TodayBirthdayStrip` はマウント後に `todayJstParts()` で今日の `slug` を判定する（マウント前は何も描画しない）。`min-h-14` の枠の中に `rounded-xl border border-amber-200 bg-amber-50 px-3 py-2`（ダーク: `dark:border-amber-900/50 dark:bg-amber-950/20`）の帯を出す。
+  - 左に `Cake`（16px）と `今日は{total}人の誕生日`、中央に `SafeImage`（`ytThumbUrl(thumb, 48)`、`size-8 rounded-full`）のアイコンを `/vtuber/{channelId}` の `<Link>` で並べ、`thumb` が無いときは頭文字（`avatarInitial`）の丸を出す。右端に `すべて見る`（`ChevronRight` 付き）。
+  - アイコン列は `overflow-x-auto`（スクロールバー非表示）で、375px 幅でも 1 行に収める。選択チャンネルの絞り込みの影響は受けない。
 
 ### 5.3 ニュース（2026-11-19 改訂: P1-NEWS）
 
