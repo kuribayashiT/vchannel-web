@@ -2474,7 +2474,7 @@
     - `curl -s https://www.vchannel.net/sitemap.xml | grep -c '/news<'` が 0、`curl -s https://www.vchannel.net/llms.txt | grep -c '/news'` が 0。
     - `FRONTEND_SPEC.md` の 6.1（SEO / AIO 方針）に「`/news` は外部記事のリンク集のため noindex（2026-12-01）」を追記している。
 
-- [ ] **AI-20261119-15. トップページ最上部に「今日が誕生日のVTuber」帯を出し、詳細・日付ページへの回遊を作る**
+- [x] **AI-20261119-15. トップページ最上部に「今日が誕生日のVTuber」帯を出し、詳細・日付ページへの回遊を作る**
   - **対象ファイル**:
     `lib/events-data.ts`（`getUpcomingBirthdays` を追加）
     `components/TodayBirthdayStrip.tsx`（新規・Client Component）

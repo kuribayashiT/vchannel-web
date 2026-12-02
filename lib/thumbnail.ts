@@ -15,3 +15,9 @@ export function ytThumbUrl(shortOrUrl: string, size: number): string {
   }
   return `${YT_THUMBNAIL_PREFIX}${shortOrUrl}=s${size}-c-k-c0x00ffffff-no-rj`;
 }
+
+/** サムネイルが無いときに丸の中へ出す、名前の頭文字（1 文字）。空なら "?" */
+export function avatarInitial(name: string): string {
+  const first = Array.from(name.trim())[0];
+  return first ? first.toUpperCase() : "?";
+}

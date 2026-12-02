@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { BarChart3, Radio, Sparkles, Trophy, Users } from "lucide-react";
 import { GrowthTop3 } from "@/components/GrowthTop3";
 import { GuideCard } from "@/components/GuideCard";
@@ -7,6 +8,8 @@ import { RakutenMotionWidget } from "@/components/RakutenMotionWidget";
 import { ReadingLinks } from "@/components/ReadingLinks";
 import { SectionHeader } from "@/components/SectionHeader";
 import { StreamTabs } from "@/components/StreamTabs";
+import { TodayBirthdayStrip } from "@/components/TodayBirthdayStrip";
+import { getUpcomingBirthdays } from "@/lib/events-data";
 import { GcsFetchError } from "@/lib/gcs";
 import { getGrowthData } from "@/lib/growth-data";
 import { getAllGuides } from "@/lib/guide";
@@ -28,6 +31,17 @@ async function loadWeeklyGrowth(): Promise<SubscriberGrowthItem[]> {
     if (!(e instanceof GcsFetchError)) throw e;
     return [];
   }
+}
+
+/**
+ * 今日が誕生日の VTuber の帯。ISR のキャッシュが日付をまたいでも動くよう、
+ * 今日 1 日分ではなく 4 日分（誕生日のいる日だけ）をクライアントへ渡す。
+ */
+async function TodayBirthday() {
+  const days = await getUpcomingBirthdays(4);
+  const withPeople = days.filter((item) => item.total > 0);
+  if (withPeople.length === 0) return null;
+  return <TodayBirthdayStrip days={withPeople} />;
 }
 
 const CTA_BASE =
@@ -218,6 +232,11 @@ export default async function Home() {
           </div>
         </section>
       )}
+      <div className="mt-8">
+        <Suspense fallback={null}>
+          <TodayBirthday />
+        </Suspense>
+      </div>
       <section id="streams" aria-labelledby="home-streams-title" className="scroll-mt-20">
         <SectionHeader
           id="home-streams-title"
