@@ -1,4 +1,5 @@
 import type { Video } from "@/types";
+import { normalizeForSearch, parseSearchTerms } from "@/lib/search";
 
 export type StreamTab = "past" | "live" | "today" | "tomorrow" | "later";
 
@@ -175,6 +176,26 @@ export function groupByHour(
   return [...map.entries()]
     .sort(([a], [b]) => a - b)
     .map(([hour, vs]) => ({ hour, videos: vs }));
+}
+
+/**
+ * タイトルとチャンネル名をキーワードで絞り込む（純粋関数。元の配列は変更しない）。
+ * - normalizeForSearch() で正規化した語を、title と channelTitle を連結して正規化した文字列に対して部分一致で照合する
+ * - 空白区切りの複数語は AND
+ * - キーワードが空（空白のみを含む）なら、渡された配列をそのまま返す
+ * - 元の並び順を保つ
+ */
+export function filterStreamsByKeyword<
+  T extends { title?: string; channelTitle?: string },
+>(items: readonly T[], keyword: string): T[] {
+  const terms = parseSearchTerms(keyword);
+  if (terms.length === 0) return items as T[];
+  return items.filter((item) => {
+    const haystack = normalizeForSearch(
+      `${item.title ?? ""} ${item.channelTitle ?? ""}`,
+    );
+    return terms.every((term) => haystack.includes(term));
+  });
 }
 
 /** 配信中タブの並び替えモード */
