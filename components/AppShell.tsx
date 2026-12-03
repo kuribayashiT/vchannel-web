@@ -4,10 +4,12 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { X, CalendarDays, Settings, SlidersHorizontal, Star } from "lucide-react";
 import { BottomNav, TopNav } from "@/components/BottomNav";
+import { FavoriteCountBadge } from "@/components/FavoriteCountBadge";
 import { LinkPendingIndicator } from "@/components/LinkPendingIndicator";
 import { YouTubePlayer } from "@/components/YouTubePlayer";
 import { OfficeSelector } from "@/components/OfficeSelector";
 import { SiteFooter } from "@/components/SiteFooter";
+import { useFavoriteCount } from "@/hooks/useFavorites";
 import {
   CHANNELS_KEY,
   MIGRATED_KEY,
@@ -172,6 +174,26 @@ function FilterChip({ onOpen }: { onOpen: () => void }) {
   );
 }
 
+/** ヘッダーのお気に入りリンク（件数バッジ付き） */
+function FavoritesLink() {
+  const count = useFavoriteCount();
+  const label =
+    count !== null && count > 0 ? `お気に入り（${count}件）` : "お気に入り";
+
+  return (
+    <Link
+      href="/favorites"
+      aria-label={label}
+      className="relative rounded-full px-2.5 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+    >
+      <LinkPendingIndicator>
+        <Star size={18} />
+      </LinkPendingIndicator>
+      <FavoriteCountBadge />
+    </Link>
+  );
+}
+
 export function AppShell({
   children,
 }: {
@@ -220,15 +242,7 @@ export function AppShell({
             <TopNav />
           </Suspense>
           <div className="ml-auto flex items-center gap-1 text-sm">
-            <Link
-              href="/favorites"
-              aria-label="お気に入り"
-              className="rounded-full px-2.5 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800"
-            >
-              <LinkPendingIndicator>
-                <Star size={18} />
-              </LinkPendingIndicator>
-            </Link>
+            <FavoritesLink />
             <Link
               href="/events"
               aria-label="イベントカレンダー"
