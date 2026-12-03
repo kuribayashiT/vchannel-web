@@ -1,13 +1,12 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-20261119-15. トップページ最上部に「今日が誕生日のVTuber」帯を出し、詳細・日付ページへの回遊を作る**
+- **タスク**: **AI-20261119-21. お気に入りボタンのハートを一覧側で押しやすくし、「お気に入り件数」をヘッダーのお気に入りリンクに表示する**
 - **変更したファイル**:
-  - `lib/thumbnail.ts`
-  - `lib/events-data.ts`
-  - `components/TodayBirthdayStrip.tsx`
-  - `app/page.tsx`
-- **仕様書の追記**: `### 5.2 配信タブ（5 サブタブ）`
-- **改善内容**: トップページの配信タブの直前に「今日が誕生日のVTuber」帯を追加しました。`lib/events-data.ts` に `getUpcomingBirthdays(days = 4)` を追加し、`"use cache"` と `cacheLife("hours")` を付けています。取得は既存のイベント集計の結果を再利用し、失敗時は `[]` を返します。
-`components/TodayBirthdayStrip.tsx`（Client Component）は、マウント後に JST の今日の `slug` を `useSyncExternalStore` で判定します。マウント前と 0 人の日は枠ごと描画しません。
-`app/page.tsx` では `<Suspense>` で包み、4 日分のうち 0 人の日を除いてクライアントへ渡しています。`lib/thumbnail.ts` には、サムネイルが無い場合の頭文字を取る `avatarInitial` を追加しました。
-`SafeImage` のソースが提示されていないため、`src` / `alt` / `className` / `loading` だけを渡す前提で使っています。`npx tsc --noEmit` と `npm run build` は実行していません。
-配置の判断: タスクのタイトルは「最上部」、対象ファイルの記述は「配信タブの直前」でした。ここでは、画面外で挿入されて CLS が出にくい「配信セクションの直前」にしています。
+  - `hooks/useFavorites.ts`
+  - `components/FavoriteCountBadge.tsx`
+  - `components/AppShell.tsx`
+- **仕様書の追記**: `### 5.0 アプリシェル`、`### 5.8 お気に入り`
+- **改善内容**: ヘッダーのお気に入りリンクに件数バッジ（`FavoriteCountBadge`）を追加しました。件数は既存の `favorites`（localStorage）から取得するため、新しい保存キーやサーバー props は増やしていません。
+`hooks/useFavorites.ts` に読み取り専用の `useFavoriteCount()` を追加しました。マウント前は `null` を返し、マウント後に件数を返します。
+バッジは 0 件で非表示、100 件以上で `99+` 表示です。件数が増えたときだけ 200ms で `scale-125` に拡大して戻し、`motion-reduce:transition-none` で止められます。
+リンクは `relative` にし、`aria-label` に件数を含めました（0 件のときは従来どおり `お気に入り`）。
+`npx tsc --noEmit` と `npm run build` はこの環境では実行していません。`FRONTEND_SPEC.md` の 5.0 と 5.8 への追記を付けています。

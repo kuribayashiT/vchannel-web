@@ -179,6 +179,10 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 - 共通フッター（指標の説明・注意書き・フッターリンク）は表示しない。
 - 動画をタップすると画面下部の **YouTube プレーヤー** が出る（グローバル状態で動画 ID 管理）。YouTube 埋め込み不可時は WebView（Web では新規タブ）に遷移。
 - 通知タップ/受信で動画ダイアログ（ネイティブのみ）。
+- **お気に入り件数バッジ（AI-20261119-21）**: ヘッダーのお気に入りリンク（`/favorites`）のアイコン右上に、件数バッジ（`FavoriteCountBadge`、Client Component）を重ねる。マウント後に表示し、0 件は非表示、100 件以上は `99+` と表記する。
+  - 件数は `hooks/useFavorites.ts` の `useFavoriteCount()`（読み取り専用。マウント前は `null`）から取得し、新しい保存キーは作らない。同じタブ内の追加・削除は独自イベント、別タブの変更は `storage` イベントで反映する。
+  - リンクは `relative`。バッジは `absolute -right-1 -top-1 min-w-4 rounded-full bg-rose-500 px-1 text-center text-[10px] font-semibold leading-4 text-white tabular-nums` で `aria-hidden="true"`。リンクの `aria-label` は `お気に入り（N件）`（0 件は `お気に入り`）。
+  - 件数が増えた瞬間だけ、`transition-transform`（200ms）と `scale-125` で軽く拡大して戻す。`motion-reduce:transition-none` で止められる。
 
 ### 5.1 サイドメニュー「フィルター」
 - 検索: `VTuber名で検索...`（名前の部分一致、結果なし: `該当するVTuberが見つかりません`）。
@@ -477,6 +481,7 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 
 ### 5.8 お気に入り
 - `お気に入り`。`favorites`（videoID）を `allvideos.json` から引いて一覧。個別削除 `お気に入りから削除しますか？`／全削除 `お気に入りを全て削除しますか？`（`はい`/`いいえ`）。空: `お気に入りの動画はありません。`
+- ヘッダーのお気に入りアイコンの件数バッジ（5.0）で、保存した件数をどのページからでも確認できる。追加・削除すると即座に増減し、0 件になるとバッジは消える。
 
 ### 5.9 事務所選択
 - 初回の事務所選択画面は表示しない。フィルターから事務所・個別 VTuber を選択できる。
