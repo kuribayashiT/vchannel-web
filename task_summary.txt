@@ -1,12 +1,10 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-20261119-21. お気に入りボタンのハートを一覧側で押しやすくし、「お気に入り件数」をヘッダーのお気に入りリンクに表示する**
+- **タスク**: **AI-20261120-02. 配信タブにキーワード検索（タイトル・チャンネル名）を付ける**
 - **変更したファイル**:
-  - `hooks/useFavorites.ts`
-  - `components/FavoriteCountBadge.tsx`
-  - `components/AppShell.tsx`
-- **仕様書の追記**: `### 5.0 アプリシェル`、`### 5.8 お気に入り`
-- **改善内容**: ヘッダーのお気に入りリンクに件数バッジ（`FavoriteCountBadge`）を追加しました。件数は既存の `favorites`（localStorage）から取得するため、新しい保存キーやサーバー props は増やしていません。
-`hooks/useFavorites.ts` に読み取り専用の `useFavoriteCount()` を追加しました。マウント前は `null` を返し、マウント後に件数を返します。
-バッジは 0 件で非表示、100 件以上で `99+` 表示です。件数が増えたときだけ 200ms で `scale-125` に拡大して戻し、`motion-reduce:transition-none` で止められます。
-リンクは `relative` にし、`aria-label` に件数を含めました（0 件のときは従来どおり `お気に入り`）。
-`npx tsc --noEmit` と `npm run build` はこの環境では実行していません。`FRONTEND_SPEC.md` の 5.0 と 5.8 への追記を付けています。
+  - `lib/search.ts`
+  - `lib/stream.ts`
+  - `components/StreamTabs.tsx`
+- **仕様書の追記**: `### 5.2 配信タブ（5 サブタブ）`
+- **改善内容**: 配信タブにキーワード検索（タイトル・チャンネル名）を追加しました。`lib/stream.ts` に `filterStreamsByKeyword` を、`lib/search.ts` に空白区切りの語を正規化する `parseSearchTerms` を追加し、`normalizeForSearch` は変更していません。`StreamTabs` では、サブタブ列の下に検索欄を置きました。絞り込みは「選択チャンネル → サブタブ → キーワード」の順で行い、件数バッジは従来のままです。
+結果の件数表示（現在のタブ／他のタブ）、0 件時の文言、`検索をクリア`、過去アーカイブの補足を追加しました。検索欄にフォーカスがある間は、引っ張って更新を無効にしています。
+`npx tsc --noEmit` と `npm run build` は実行していません。

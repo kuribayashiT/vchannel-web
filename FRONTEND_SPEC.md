@@ -242,6 +242,14 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - `TodayBirthdayStrip` はマウント後に `todayJstParts()` で今日の `slug` を判定する（マウント前は何も描画しない）。`min-h-14` の枠の中に `rounded-xl border border-amber-200 bg-amber-50 px-3 py-2`（ダーク: `dark:border-amber-900/50 dark:bg-amber-950/20`）の帯を出す。
   - 左に `Cake`（16px）と `今日は{total}人の誕生日`、中央に `SafeImage`（`ytThumbUrl(thumb, 48)`、`size-8 rounded-full`）のアイコンを `/vtuber/{channelId}` の `<Link>` で並べ、`thumb` が無いときは頭文字（`avatarInitial`）の丸を出す。右端に `すべて見る`（`ChevronRight` 付き）。
   - アイコン列は `overflow-x-auto`（スクロールバー非表示）で、375px 幅でも 1 行に収める。選択チャンネルの絞り込みの影響は受けない。
+- **配信のキーワード検索（AI-20261120-02）**: サブタブ列の下、一覧の上に検索欄を 1 つ置く。5 つのサブタブで共通に使う。
+  - 対象は `title` と `channelTitle`。`lib/stream.ts` の純粋関数 `filterStreamsByKeyword(items, keyword)` で絞り込む。`lib/search.ts` の `normalizeForSearch()` で正規化した語を、`title` と `channelTitle` を連結して正規化した文字列に部分一致で照合する。空白（全角含む）区切りの複数語は AND。キーワードが空（空白のみ含む）なら渡された配列をそのまま返す。元の配列は変更せず、順序も保つ。語の分割は `lib/search.ts` の `parseSearchTerms()`（空白で分けてから各語を正規化）。
+  - 入力値は `useState` で持ち、保存しない。サブタブを切り替えても、`load()` の再実行（更新ボタン・引っ張って更新・自動更新）でも維持する。絞り込みは `useDeferredValue` で遅延させ、取得済みの配列に `useMemo` で適用する（再 fetch はしない）。順序は「選択チャンネルでの絞り込み → サブタブの抽出条件 → キーワード」。今日・明日の時間帯別グルーピングはキーワード適用後の動画で作る。配信中の並び替えもキーワードで絞った結果に適用する。
+  - 検索欄は `type="search"`、左に `Search`（`size={16}`）、placeholder `タイトル・チャンネル名で探す`、`aria-label="配信をキーワードで探す"`、`h-10 text-base`（iOS Safari のズーム防止）。入力があるときだけ右端に `X` のクリアボタンを出し、`Esc` でも空にする。
+  - 件数バッジはキーワードの影響を受けず、選択チャンネル絞り込み後の件数のまま。
+  - 検索欄の下に、キーワードがあるとき `text-xs text-zinc-500` で `現在のタブ N件 / 他のタブ M件`（M は他のサブタブのヒット件数の合計）を出す。現在のタブが 0 件で他のタブにヒットがあれば `「{keyword}」に一致する配信はこのタブにありません（他のタブに M件）`、全タブ 0 件なら `「{keyword}」に一致する配信はありません` と `検索をクリア` ボタンを出す。キーワードなしの空表示は従来どおり。
+  - 「過去アーカイブ」タブでは、検索欄の下に `text-xs text-zinc-400` で `過去アーカイブは直近の最大60件が対象です` を出す（サーバーで 60 件に絞っているため）。
+  - 引っ張って更新（`PullToRefresh`）は、検索欄にフォーカスがある間は `disabled` にして発火させない。
 
 ### 5.3 ニュース（2026-11-19 改訂: P1-NEWS）
 
