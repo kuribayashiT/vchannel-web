@@ -1,12 +1,10 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-20261120-21. 予定の配信カードに「カレンダーに追加」を付ける（Google カレンダー／.ics）**
+- **タスク**: **AI-20261121-02. VTuber 詳細・日付別イベントページに「共有」ボタン（X で共有／リンクをコピー／端末の共有）を付ける**
 - **変更したファイル**:
-  - `lib/calendar-link.ts`
-  - `components/AddToCalendar.tsx`
-  - `components/VideoCard.tsx`
-  - `lib/stream.ts`
-- **仕様書の追記**: `### 5.2 配信タブ（5 サブタブ）`
-- **改善内容**: 予定の配信カードに「カレンダーに追加」を追加しました。Google カレンダーのリンクと .ics ダウンロードの 2 種類です。`lib/calendar-link.ts` に純粋関数 2 つ、`components/AddToCalendar.tsx` に Client Component を新規作成し、`VideoCard.tsx` に組み込みました。
-表示判定はマウント後だけ行うので、ハイドレーションの不一致や `Date.now()` の警告は出ない想定です。
-`toStreamCardVideo` には `scheduledStartTime` と `actualEndTime` がすでにあるため、`lib/stream.ts` はコメントの更新のみです（ロジックは変更なし）。
-`npx tsc --noEmit`、`npm run build`、単体テストの確認、`/` の HTML サイズの確認は実行していません。
+  - `lib/share.ts`
+  - `components/ShareButtons.tsx`
+  - `app/vtuber/[channelId]/page.tsx`
+  - `app/events/[date]/page.tsx`
+- **仕様書の追記**: `### 5.4 VTuber`、`### 5.7 イベントカレンダー`
+- **改善内容**: 共有ボタン（X で共有／リンクをコピー／端末の共有）を追加しました。`lib/share.ts` に `buildXShareUrl` と `appendShareUtm`、`components/ShareButtons.tsx` に Client Component を新規作成し、`/vtuber/[channelId]` と `/events/[date]` の要約文の下に設置しています。`FRONTEND_SPEC.md` の 5.4・5.7 への追記内容は SPEC ブロックで出力します。
+`tsc` と `npm run build`、単体テスト、実機の動作確認は未実施で、既存のテスト方式の有無も確認していません。PR 本文に貼る通常 URL・クエリ付き URL・日本語 `text` の確認結果は用意できていないため、一時スクリプトで確認して貼る必要があります。

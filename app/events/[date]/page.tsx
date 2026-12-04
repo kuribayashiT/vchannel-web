@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cacheLife } from "next/cache";
 import { AffiliateLinks } from "@/components/AffiliateLinks";
+import { ShareButtons } from "@/components/ShareButtons";
 import {
   getCachedSortedEventsByDateSlug,
   getCachedSortedEventsMapByDateSlug,
@@ -161,12 +162,24 @@ export default async function EventDatePage({ params }: PageProps) {
     itemListElement: itemList,
   };
 
+  const shareUrl = `${SITE_URL}/events/${formatDateSlug(parsed.month, parsed.day)}`;
+  const shareTitle = titleText(parsed.month, parsed.day);
+  const shareXText = `${shareTitle}${
+    birthdays.length + anniversaries.length > 0
+      ? `（誕生日${birthdays.length}人・周年${anniversaries.length}人）`
+      : ""
+  } #VTuber`;
+
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-5 md:px-6 md:py-8">
       <h1 className="mb-3 text-2xl font-extrabold tracking-tight">
         {titleWithNames(parsed.month, parsed.day, events)}
       </h1>
-      <p className="mb-4 text-sm text-zinc-600 dark:text-zinc-300">{summary}</p>
+      <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-300">{summary}</p>
+
+      <div className="mb-4">
+        <ShareButtons url={shareUrl} title={shareTitle} xText={shareXText} />
+      </div>
 
       <script
         type="application/ld+json"

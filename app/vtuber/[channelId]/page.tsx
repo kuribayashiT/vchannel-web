@@ -4,6 +4,7 @@ import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { PenLine } from "lucide-react";
 import { NewsExternalLink } from "@/components/NewsExternalLink";
+import { ShareButtons } from "@/components/ShareButtons";
 import { DetailView } from "@/components/VTuberTabs";
 import { VTuberUpcomingStreams } from "@/components/VTuberUpcomingStreams";
 import { formatDateSlug, todayJstParts } from "@/lib/events";
@@ -175,6 +176,27 @@ function latestDateText(latestYmd: string | undefined): string {
   const d = parseYmd(latestYmd);
   if (!d) return "最新";
   return `${jstDate.format(d)}時点`;
+}
+
+/** 共有文面用の日付。最新日付が取れないときは空文字 */
+function shareDateText(latestYmd: string | undefined): string {
+  if (!latestYmd) return "";
+  const d = parseYmd(latestYmd);
+  if (!d) return "";
+  return `${jstDate.format(d)}時点`;
+}
+
+/** X 共有の本文（URL は含めない）。登録者数が 0 のときは登録者数の文を省く */
+function buildShareXText(
+  shown: string,
+  subscriberCount: number,
+  latestYmd: string | undefined,
+): string {
+  const tail = "登録者数の推移・誕生日・デビュー日をまとめています #VTuber";
+  if (!(subscriberCount > 0)) return tail;
+  const date = shareDateText(latestYmd);
+  const paren = date ? `（${date}）` : "";
+  return `${shown}のYouTube登録者数は約${formatCompact(subscriberCount)}人${paren}。${tail}`;
 }
 
 function buildSummary(detail: VTuberDetail, ranks: VTuberRanks | null): string {
@@ -399,6 +421,8 @@ export default async function VTuberDetailPage({ params }: PageProps) {
   const debutYears = detail.debut?.year ? currentYear - detail.debut.year : 0;
 
   const canonicalUrl = `${SITE_URL}/vtuber/${channelId}`;
+  const shareXText = buildShareXText(shown, detail.subscriberCount, latest?.date);
+  const shareTitle = `${shown}の登録者数・配信情報`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -487,9 +511,13 @@ export default async function VTuberDetailPage({ params }: PageProps) {
           YouTube: {detail.name}
         </p>
       )}
-      <p className="mb-5 text-sm leading-7 text-zinc-700 dark:text-zinc-200">
+      <p className="mb-3 text-sm leading-7 text-zinc-700 dark:text-zinc-200">
         {buildSummary({ ...detail, name: shown }, ranks)}
       </p>
+
+      <div className="mb-5">
+        <ShareButtons url={canonicalUrl} title={shareTitle} xText={shareXText} />
+      </div>
 
       <script
         type="application/ld+json"
