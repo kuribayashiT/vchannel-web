@@ -2633,7 +2633,7 @@
     - 詳細ページを開いたまま画面を非表示にした間は、`/api/streams?channelId=` への再取得が発生しない。復帰時に最終取得から 60 秒以上たっていれば再取得される（DevTools の Network で確認）。
     - 375px 幅・ダークモードで崩れない。
 
-- [ ] **AI-20261120-21. 予定の配信カードに「カレンダーに追加」を付ける（Google カレンダー／.ics）**
+- [x] **AI-20261120-21. 予定の配信カードに「カレンダーに追加」を付ける（Google カレンダー／.ics）**
   - **対象ファイル**:
     `lib/calendar-link.ts`（新規・純粋関数）
     `components/AddToCalendar.tsx`（新規・Client Component）

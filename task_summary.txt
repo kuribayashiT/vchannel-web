@@ -1,12 +1,12 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-20261120-15. VTuber 詳細ページに「配信中／次の配信予定」カードを出す**
+- **タスク**: **AI-20261120-21. 予定の配信カードに「カレンダーに追加」を付ける（Google カレンダー／.ics）**
 - **変更したファイル**:
+  - `lib/calendar-link.ts`
+  - `components/AddToCalendar.tsx`
+  - `components/VideoCard.tsx`
   - `lib/stream.ts`
-  - `app/api/streams/route.ts`
-  - `components/VTuberUpcomingStreams.tsx`
-  - `app/vtuber/[channelId]/page.tsx`
-- **仕様書の追記**: `### 5.2 配信タブ（5 サブタブ）`、`### 5.4 VTuber`
-- **改善内容**: VTuber 詳細ページの `DetailView` 直後に、配信中・次の配信予定のカード（`VTuberUpcomingStreams`、クライアント取得のみ）を追加しました。
-`lib/stream.ts` に `pickChannelStreams` を追加し、`/api/streams` に `channelId` クエリ（形式チェックと過去アーカイブの除外）を足しました。
-`VideoCard` のソースは今回渡された資料に含まれていないため、props は既存の使い方（`v`、配信中のみ `live`）から推測しています。型エラーが出る場合は、ここを確認してください。
-`tsc` と `npm run build` は実行していません。
+- **仕様書の追記**: `### 5.2 配信タブ（5 サブタブ）`
+- **改善内容**: 予定の配信カードに「カレンダーに追加」を追加しました。Google カレンダーのリンクと .ics ダウンロードの 2 種類です。`lib/calendar-link.ts` に純粋関数 2 つ、`components/AddToCalendar.tsx` に Client Component を新規作成し、`VideoCard.tsx` に組み込みました。
+表示判定はマウント後だけ行うので、ハイドレーションの不一致や `Date.now()` の警告は出ない想定です。
+`toStreamCardVideo` には `scheduledStartTime` と `actualEndTime` がすでにあるため、`lib/stream.ts` はコメントの更新のみです（ロジックは変更なし）。
+`npx tsc --noEmit`、`npm run build`、単体テストの確認、`/` の HTML サイズの確認は実行していません。
