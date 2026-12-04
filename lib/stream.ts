@@ -91,8 +91,9 @@ export function trimStreamVideos(
 }
 
 /**
- * カード表示用に絞り込む。開始時刻の 3 項目は、値がある場合だけ載せる
- * （空文字は省略して HTML の増加を抑える。actualEndTime は省略 = 未終了）。
+ * カード表示用に絞り込む。開始時刻の 3 項目（scheduledStartTime / actualStartTime / actualEndTime）は、
+ * 値がある場合だけ載せる（空文字は省略して HTML の増加を抑える。actualEndTime は省略 = 未終了）。
+ * scheduledStartTime / actualEndTime は相対時刻バッジと「カレンダーに追加」（AddToCalendar）が使う。
  */
 export function toStreamCardVideo(video: Video): StreamCardVideo {
   const card: StreamCardVideo = {

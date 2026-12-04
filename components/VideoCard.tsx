@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { MessageSquare, Star } from "lucide-react";
+import { AddToCalendar } from "@/components/AddToCalendar";
 import { RelativeStartBadge } from "@/components/RelativeStartBadge";
 import { SafeImage } from "@/components/SafeImage";
 import { useFavorites } from "@/hooks/useFavorites";
@@ -32,6 +33,7 @@ function buildTopicHref(v: StreamCardVideo): string {
  * リンクの入れ子を避けるため、動画リンクはカード全体に広げ（after:absolute）、
  * チャンネル名の内部リンクだけをその上（relative z-10）に出す。
  * 日時の横に相対時刻バッジ（マウント後にだけ描画。表示するかは getStreamRelativeLabel が判定）。
+ * 予定の配信には「カレンダーに追加」を出す（現在時刻の判定は AddToCalendar がマウント後に行う）。
  */
 export function VideoCard({
   v,
@@ -45,6 +47,14 @@ export function VideoCard({
 }) {
   const { ids, toggle } = useFavorites();
   const fav = ids.includes(v.videoId);
+
+  // 現在時刻を使わないデータだけの判定（サーバーとクライアントで同じ結果）。
+  // 終了済みの過去アーカイブなど、出ないことが分かっているカードには領域を確保しない。
+  const mayAddToCalendar =
+    !live &&
+    !v.actualEndTime &&
+    !!v.scheduledStartTime &&
+    !Number.isNaN(Date.parse(v.scheduledStartTime));
 
   return (
     <div className="relative overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900">
@@ -121,6 +131,20 @@ export function VideoCard({
           <MessageSquare size={14} aria-hidden />
           この配信のスレ
         </Link>
+      )}
+      {mayAddToCalendar && (
+        <div className="relative z-10 min-h-9">
+          <AddToCalendar
+            video={{
+              videoId: v.videoId,
+              title: v.title,
+              channelTitle: v.channelTitle,
+              scheduledStartTime: v.scheduledStartTime,
+              actualEndTime: v.actualEndTime,
+            }}
+            live={live}
+          />
+        </div>
       )}
       <button
         type="button"

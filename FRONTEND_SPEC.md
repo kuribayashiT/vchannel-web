@@ -254,6 +254,11 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - 形式は `^[A-Za-z0-9_-]{1,64}$` のみ許可し、不正値（空文字を含む）は 400（`Cache-Control: no-store`）を返す。
   - 指定があるときは、`liveVideos` を `channelId` で絞る。`allVideos` は `comparisonDay` が今日以降（JST）のもので、同じ `channelId` のものだけに絞って返す。過去アーカイブは返さない。絞り込みには `lib/stream.ts` の純粋関数 `pickChannelStreams(live, upcoming, channelId)`（`channelId` 一致のみ・順序維持・元の配列は変更しない・空文字なら両方空）を使う。
   - 指定がないときの挙動とレスポンスの形は従来どおり。`Cache-Control: no-store` を維持する。
+- **カレンダーに追加（AI-20261120-21）**: 予定の配信カード（未来の `scheduledStartTime` があり、終了前（`actualEndTime` が空）で、配信中でないもの）に `カレンダーに追加` を出す。`components/AddToCalendar.tsx`（Client Component）を `VideoCard` の動画リンクの外側（`感想を書く` / `この配信のスレ` と同じ位置・同じ区切り線 `border-t border-zinc-100 dark:border-zinc-800`）に置く。
+  - 種類は 2 つ。`Google カレンダー`（`buildGoogleCalendarUrl` の URL を新しいタブで開く）と `.ics をダウンロード（iPhone・Outlook など）`（`buildIcsContent` の結果を Blob にしてダウンロード。ファイル名 `vtuber-stream-{videoId}.ics`）。どちらも `lib/calendar-link.ts` の純粋関数で、現在時刻は使わない（`.ics` の `DTSTAMP` は `opts.now` で渡す）。
+  - 終了時刻は開始の 1 時間後で固定。`text` は `【{チャンネル名}】{タイトル}`、`details` は YouTube の URL と `Vちゃんねるから追加`。`.ics` のテキスト値は `\`・`;`・`,`・改行をエスケープし、75 オクテットを超える行は折り返す。
+  - 表示の判定（現在より後か）はマウント後にクライアントで行う（マウント前は `null`。ISR の HTML とのハイドレーション不一致を避ける）。`<details>` の項目を押す・外側をタップする・`Esc` で閉じる。
+  - `VideoCard` は、現在時刻を使わないデータ条件（`live` でない・`actualEndTime` が空・`scheduledStartTime` が有効）を満たすカードにだけ `min-h-9` の領域を確保し、レイアウトのずれを防ぐ。終了済みの過去アーカイブには確保しない。過去アーカイブ・お気に入り・VTuber 詳細の終了済み動画には出ない。
 
 ### 5.3 ニュース（2026-11-19 改訂: P1-NEWS）
 
