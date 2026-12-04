@@ -437,6 +437,11 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - 表示は `pickChannelStreams` の結果。配信中があれば最大 2 件、予定は開始が近い順に最大 3 件（配信中と同じ動画は予定から除く）。配信中を上、予定を下に並べる。カードは既存の `VideoCard`（新しい props なし）で、画面幅 600px 以上で 2 列、未満で 1 列。
   - `<section aria-label="配信情報" className="mt-6">`。配信中の見出し `配信中`（`text-base font-bold`）の左に赤いドット（`size-2 rounded-full bg-red-500 animate-pulse motion-reduce:animate-none`）、予定の見出し `次の配信予定`（`text-base font-bold`）の横に `CalendarClock`（`size={16}`）を置く。
   - 画面の表示中は 3 分ごとに再取得し、非表示中は取得しない。`visibilitychange` で復帰したときは最終取得から 60 秒以上たっていれば再取得する（トップの配信タブと同じ方針）。
+- **共有ボタン（AI-20261121-02）**: `/vtuber/[channelId]` の h1 直下の要約文の下に、`components/ShareButtons.tsx`（Client Component）を 1 つ置く。`X で共有`（新しいタブで X の投稿画面を開く。`rel="noopener noreferrer"` のみで `nofollow` は付けない）・`リンクをコピー`・`共有…`（端末の共有シート）の 3 つ。
+  - props は `url`（`SITE_URL` と該当パスから作った canonical と同じ絶対 URL。直書き禁止）・`title`・`xText`。URL とクエリの組み立ては `lib/share.ts` の純粋関数 `buildXShareUrl` / `appendShareUtm` を使う（現在時刻は使わない）。
+  - 文面の型: `xText` は `{表示名}のYouTube登録者数は約{formatCompact(登録者数)}人（{日付}時点）。登録者数の推移・誕生日・デビュー日をまとめています #VTuber`。表示名は `displayVtuberName`、日付は要約文と同じ取得データの最新日付。登録者数が 0 のときは「YouTube登録者数は…」の文を省く。`title` は `{表示名}の登録者数・配信情報`。
+  - UTM は `utm_source=share&utm_medium=x|copy|native`。運営者の X 投稿案（`utm_source=x`）とは区別する。
+  - `共有…` は `navigator.share` が使える端末だけ、マウント後に追加で出す（`useSyncExternalStore`。サーバー HTML とずれないよう行は `min-h-9`）。キャンセル（`AbortError`）では何も表示しない。コピー結果（`コピーしました` / `コピーできませんでした`）は 2 秒表示し、`aria-live="polite"` の領域でも通知する。
 
 ### 5.5 ランキング（3 カテゴリのタブ）
 1. **週間同時視聴者数**（見出し `MM/dd 〜 MM/ddの同時視聴者数`＝今日から 6 日前〜今日、`weeklyLiveViewRanking.json`）
@@ -500,6 +505,7 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 - 日付別ページの `title` / `description` は、その日の VTuber を登録者数の多い順で最大3人入れる（1人なら名前のみ、2人以上なら `名前1・名前2ほか`）。0人の日は従来の文言のまま。
 - ページ末尾に「前後の日の誕生日・記念日」を出し、前後3日（計6日）の日付リンクと VTuber 名（最大5人＋`ほかN人`）を並べる。0人の日は `該当なし` のみ表示する。
 - その日の誕生日・記念日が合計0人の日は `robots` を `noindex,follow` にし、`/sitemap.xml` の日付URLから除外する。イベント取得に失敗したときだけ、`/sitemap.xml` は従来どおり全日付を出す。
+- **共有ボタン（AI-20261121-02）**: `/events/[date]` の見出しと要約文の下にも、5.4 と同じ `ShareButtons` を 1 つ置く。`url` は `SITE_URL` と `/events/{MM-DD}` から作る。`xText` は `{M}月{D}日が誕生日・デビュー記念日のVTuber（誕生日{n}人・周年{m}人） #VTuber`（0 人の日は括弧を省く）、`title` は `{M}月{D}日が誕生日・デビュー記念日のVTuber`。
 
 ### 5.8 お気に入り
 - `お気に入り`。`favorites`（videoID）を `allvideos.json` から引いて一覧。個別削除 `お気に入りから削除しますか？`／全削除 `お気に入りを全て削除しますか？`（`はい`/`いいえ`）。空: `お気に入りの動画はありません。`
