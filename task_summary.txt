@@ -1,10 +1,12 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-20261120-02. 配信タブにキーワード検索（タイトル・チャンネル名）を付ける**
+- **タスク**: **AI-20261120-15. VTuber 詳細ページに「配信中／次の配信予定」カードを出す**
 - **変更したファイル**:
-  - `lib/search.ts`
   - `lib/stream.ts`
-  - `components/StreamTabs.tsx`
-- **仕様書の追記**: `### 5.2 配信タブ（5 サブタブ）`
-- **改善内容**: 配信タブにキーワード検索（タイトル・チャンネル名）を追加しました。`lib/stream.ts` に `filterStreamsByKeyword` を、`lib/search.ts` に空白区切りの語を正規化する `parseSearchTerms` を追加し、`normalizeForSearch` は変更していません。`StreamTabs` では、サブタブ列の下に検索欄を置きました。絞り込みは「選択チャンネル → サブタブ → キーワード」の順で行い、件数バッジは従来のままです。
-結果の件数表示（現在のタブ／他のタブ）、0 件時の文言、`検索をクリア`、過去アーカイブの補足を追加しました。検索欄にフォーカスがある間は、引っ張って更新を無効にしています。
-`npx tsc --noEmit` と `npm run build` は実行していません。
+  - `app/api/streams/route.ts`
+  - `components/VTuberUpcomingStreams.tsx`
+  - `app/vtuber/[channelId]/page.tsx`
+- **仕様書の追記**: `### 5.2 配信タブ（5 サブタブ）`、`### 5.4 VTuber`
+- **改善内容**: VTuber 詳細ページの `DetailView` 直後に、配信中・次の配信予定のカード（`VTuberUpcomingStreams`、クライアント取得のみ）を追加しました。
+`lib/stream.ts` に `pickChannelStreams` を追加し、`/api/streams` に `channelId` クエリ（形式チェックと過去アーカイブの除外）を足しました。
+`VideoCard` のソースは今回渡された資料に含まれていないため、props は既存の使い方（`v`、配信中のみ `live`）から推測しています。型エラーが出る場合は、ここを確認してください。
+`tsc` と `npm run build` は実行していません。

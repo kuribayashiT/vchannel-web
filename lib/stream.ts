@@ -198,6 +198,24 @@ export function filterStreamsByKeyword<
   });
 }
 
+/**
+ * 配信中・予定の配列から、指定チャンネルのものだけを返す（純粋関数）。
+ * - channelId が一致するものだけを残し、元の並び順を保つ
+ * - 元の配列は変更しない
+ * - channelId が空文字なら、両方とも空配列
+ */
+export function pickChannelStreams<T extends { channelId?: string }>(
+  live: readonly T[],
+  upcoming: readonly T[],
+  channelId: string,
+): { live: T[]; upcoming: T[] } {
+  if (channelId === "") return { live: [], upcoming: [] };
+  return {
+    live: live.filter((item) => item.channelId === channelId),
+    upcoming: upcoming.filter((item) => item.channelId === channelId),
+  };
+}
+
 /** 配信中タブの並び替えモード */
 export type LiveSortMode = "default" | "viewers" | "newest";
 

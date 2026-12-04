@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { PenLine } from "lucide-react";
 import { NewsExternalLink } from "@/components/NewsExternalLink";
 import { DetailView } from "@/components/VTuberTabs";
+import { VTuberUpcomingStreams } from "@/components/VTuberUpcomingStreams";
 import { formatDateSlug, todayJstParts } from "@/lib/events";
 import { listThreads } from "@/lib/firestore";
 import { formatCompact, formatNumber } from "@/lib/format";
@@ -498,6 +499,8 @@ export default async function VTuberDetailPage({ params }: PageProps) {
       />
 
       <DetailView detail={detail} />
+
+      <VTuberUpcomingStreams channelId={channelId} />
 
       {hasBoard && (
         <section

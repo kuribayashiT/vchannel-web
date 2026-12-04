@@ -250,6 +250,10 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - 検索欄の下に、キーワードがあるとき `text-xs text-zinc-500` で `現在のタブ N件 / 他のタブ M件`（M は他のサブタブのヒット件数の合計）を出す。現在のタブが 0 件で他のタブにヒットがあれば `「{keyword}」に一致する配信はこのタブにありません（他のタブに M件）`、全タブ 0 件なら `「{keyword}」に一致する配信はありません` と `検索をクリア` ボタンを出す。キーワードなしの空表示は従来どおり。
   - 「過去アーカイブ」タブでは、検索欄の下に `text-xs text-zinc-400` で `過去アーカイブは直近の最大60件が対象です` を出す（サーバーで 60 件に絞っているため）。
   - 引っ張って更新（`PullToRefresh`）は、検索欄にフォーカスがある間は `disabled` にして発火させない。
+- **`/api/streams?channelId=`（AI-20261120-15）**: 任意のクエリ `channelId` を受け付ける。VTuber 詳細ページの「配信中／次の配信予定」カードが使う。
+  - 形式は `^[A-Za-z0-9_-]{1,64}$` のみ許可し、不正値（空文字を含む）は 400（`Cache-Control: no-store`）を返す。
+  - 指定があるときは、`liveVideos` を `channelId` で絞る。`allVideos` は `comparisonDay` が今日以降（JST）のもので、同じ `channelId` のものだけに絞って返す。過去アーカイブは返さない。絞り込みには `lib/stream.ts` の純粋関数 `pickChannelStreams(live, upcoming, channelId)`（`channelId` 一致のみ・順序維持・元の配列は変更しない・空文字なら両方空）を使う。
+  - 指定がないときの挙動とレスポンスの形は従来どおり。`Cache-Control: no-store` を維持する。
 
 ### 5.3 ニュース（2026-11-19 改訂: P1-NEWS）
 
@@ -423,6 +427,11 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - 移動したら、その人のタブを選択状態にし、`scrollIntoView` で見える位置に出す。PC はその事務所の見出しを開く。スマホは事務所チップをその事務所に切り替える。
   - 表示中の人の前後 1 人ずつを先読みする（`prefetchDetail`）。
   - ナビは `VTuberTabs` 側で `Detail` の外に描画する。`DetailView` は変更せず、`/vtuber/[channelId]` には出さない。
+- **配信中・次の配信予定カード（AI-20261120-15）**: `/vtuber/[channelId]` の `DetailView` の直後（掲示板カードの前）に `VTuberUpcomingStreams`（Client Component、props は `channelId`）を置く。`/vtuber` のタブ UI の詳細には出さない。
+  - サーバー描画の HTML には含めない。マウント後に `/api/streams?channelId=` を `cache: "no-store"` で取得する（`"use cache"` の詳細ページと配信の鮮度を分けるため）。取得失敗、または配信中・予定とも 0 件のときは `null` を返し、エラー文言も空の枠も出さない。
+  - 表示は `pickChannelStreams` の結果。配信中があれば最大 2 件、予定は開始が近い順に最大 3 件（配信中と同じ動画は予定から除く）。配信中を上、予定を下に並べる。カードは既存の `VideoCard`（新しい props なし）で、画面幅 600px 以上で 2 列、未満で 1 列。
+  - `<section aria-label="配信情報" className="mt-6">`。配信中の見出し `配信中`（`text-base font-bold`）の左に赤いドット（`size-2 rounded-full bg-red-500 animate-pulse motion-reduce:animate-none`）、予定の見出し `次の配信予定`（`text-base font-bold`）の横に `CalendarClock`（`size={16}`）を置く。
+  - 画面の表示中は 3 分ごとに再取得し、非表示中は取得しない。`visibilitychange` で復帰したときは最終取得から 60 秒以上たっていれば再取得する（トップの配信タブと同じ方針）。
 
 ### 5.5 ランキング（3 カテゴリのタブ）
 1. **週間同時視聴者数**（見出し `MM/dd 〜 MM/ddの同時視聴者数`＝今日から 6 日前〜今日、`weeklyLiveViewRanking.json`）

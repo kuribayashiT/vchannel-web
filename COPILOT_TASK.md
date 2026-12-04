@@ -2586,7 +2586,7 @@
     - 375px 幅・ダークモードで崩れない。iOS Safari で入力時にページが拡大されない。
     - `curl -s <URL>/ -o top.html && wc -c top.html` が変更前から +2KB 以内。
 
-- [ ] **AI-20261120-15. VTuber 詳細ページに「配信中／次の配信予定」カードを出す**
+- [x] **AI-20261120-15. VTuber 詳細ページに「配信中／次の配信予定」カードを出す**
   - **対象ファイル**:
     `components/VTuberUpcomingStreams.tsx`（新規・Client Component）
     `app/api/streams/route.ts`（`channelId` クエリの追加のみ）
