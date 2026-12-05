@@ -13,6 +13,7 @@ import { formatDateSlug, todayJstParts } from "@/lib/events";
 import { listThreads } from "@/lib/firestore";
 import { formatCompact, formatNumber } from "@/lib/format";
 import { estimateMilestone, getTransitionSpanDays } from "@/lib/milestone";
+import { getIndexableVTuberIds } from "@/lib/seo-index";
 import {
   getCachedVTuberRelatedNews,
   getCachedVTuberDetail,
@@ -362,6 +363,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const description = buildDescription(detail, shown);
   const canonical = `/vtuber/${channelId}`;
 
+  // 検索に見せるのは登録者数の上位 N 人だけ。判定の取得に失敗したら noindex にしない
+  let noindex = false;
+  try {
+    const indexableIds = await getIndexableVTuberIds();
+    noindex = !indexableIds.has(channelId);
+  } catch (error) {
+    console.error("Failed to load indexable VTuber ids", error);
+  }
+
   return {
     title,
     description,
@@ -378,6 +388,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description,
       images: [`/vtuber/${channelId}/opengraph-image`],
     },
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
   };
 }
 

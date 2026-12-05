@@ -4,6 +4,7 @@ import { allDateSlugs } from "@/lib/events";
 import { getCachedSortedEventsMapByDateSlug } from "@/lib/events-data";
 import { getAllGuides } from "@/lib/guide";
 import { getCurrentReportContext, getReportMonths } from "@/lib/reports";
+import { getIndexableVTuberIds } from "@/lib/seo-index";
 import { loadVTuberIndex } from "@/lib/server-data";
 import { SITE_URL } from "@/lib/site";
 
@@ -73,13 +74,18 @@ function parseYmd(ymd: string | undefined): Date | undefined {
 async function vtuberEntries(): Promise<MetadataRoute.Sitemap> {
   "use cache";
   cacheLife("days");
-  const { index, latestTransitionDate } = await loadVTuberIndex();
-  return index.map((item) => ({
-    url: `${SITE_URL}/vtuber/${item.channelId}`,
-    changeFrequency: "daily" as const,
-    priority: 0.6,
-    lastModified: parseYmd(latestTransitionDate[item.channelId]),
-  }));
+  const [{ index, latestTransitionDate }, indexableIds] = await Promise.all([
+    loadVTuberIndex(),
+    getIndexableVTuberIds(),
+  ]);
+  return index
+    .filter((item) => indexableIds.has(item.channelId))
+    .map((item) => ({
+      url: `${SITE_URL}/vtuber/${item.channelId}`,
+      changeFrequency: "daily" as const,
+      priority: 0.6,
+      lastModified: parseYmd(latestTransitionDate[item.channelId]),
+    }));
 }
 
 async function eventDateEntries(): Promise<MetadataRoute.Sitemap> {

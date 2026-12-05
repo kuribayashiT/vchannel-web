@@ -756,6 +756,7 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - 月ごとの一覧（`/events/month/1`〜`12`）: 月の誕生日・周年をまとめたページで、こちらを検索の入口にする。
   - 共有画像（`/vtuber/*/opengraph-image`）: `robots.txt` の Googlebot 専用グループで Disallow（Googlebot は `*` のグループを読まないので、共通の Disallow も同じグループに含める）。X などの共有カードには影響しない。
   - VTuber 詳細の「最新動画」欄は、動画データがないときは見出しごと出さない。動画データがあるときは、要約文の下に「直近30日間の動画・配信の本数と最新の 1 本」の段落をサーバーで描画する（`lib/vtuber-activity.ts`）。
+- **QUAL-1 実装済み**: `lib/seo-index.ts` に `INDEXABLE_VTUBER_LIMIT`（300）・`ALWAYS_INDEX_CHANNEL_IDS`（上位 300 人に入らなくても検索に見せるチャンネル。PM が Search Console の実績を見て追加する）・`getIndexableVTuberIds()`（`"use cache"` + `cacheLife("days")`。`officeFlg !== true` を登録者数の降順に並べた先頭 300 件と `ALWAYS_INDEX_CHANNEL_IDS` の Set）を置いた。`/vtuber/[channelId]` の `generateMetadata` は、この Set に含まれないとき `robots: { index: false, follow: true }` を加える（title・description・canonical・openGraph・twitter は残す）。取得に失敗したときは `robots` を付けない。`app/sitemap.ts` の VTuber 詳細は、この Set に含まれる channelId だけを載せる。ページ本文・リンク・一覧・ランキングは変えない。
 
 ### 6.2 画面遷移の体感速度（2026-11-14 策定）
 
