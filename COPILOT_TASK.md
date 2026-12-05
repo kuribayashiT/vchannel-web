@@ -2739,7 +2739,7 @@
     - `curl -s <URL>/vtuber/<id> -o d.html && wc -c d.html` が変更前から +2KB 以内。ブラウザのコンソールにハイドレーションの警告が出ない。
     - 375px 幅・ダークモードで崩れず、ページ全体の横スクロールが出ない。
 
-- [ ] **AI-20261121-09. VTuber 詳細ページの先頭に「登録者数 全体◯位／事務所内◯位」の順位チップを出す**
+- [x] **AI-20261121-09. VTuber 詳細ページの先頭に「登録者数 全体◯位／事務所内◯位」の順位チップを出す**
   - **対象ファイル**:
     `components/RankChips.tsx`（新規・Server Component 可。hooks を使わない純粋な表示コンポーネント）
     `app/vtuber/[channelId]/page.tsx`

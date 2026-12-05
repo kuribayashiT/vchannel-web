@@ -1,10 +1,10 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-20261121-02. VTuber 詳細・日付別イベントページに「共有」ボタン（X で共有／リンクをコピー／端末の共有）を付ける**
+- **タスク**: **AI-20261121-09. VTuber 詳細ページの先頭に「登録者数 全体◯位／事務所内◯位」の順位チップを出す**
 - **変更したファイル**:
-  - `lib/share.ts`
-  - `components/ShareButtons.tsx`
+  - `components/RankChips.tsx`
   - `app/vtuber/[channelId]/page.tsx`
-  - `app/events/[date]/page.tsx`
-- **仕様書の追記**: `### 5.4 VTuber`、`### 5.7 イベントカレンダー`
-- **改善内容**: 共有ボタン（X で共有／リンクをコピー／端末の共有）を追加しました。`lib/share.ts` に `buildXShareUrl` と `appendShareUtm`、`components/ShareButtons.tsx` に Client Component を新規作成し、`/vtuber/[channelId]` と `/events/[date]` の要約文の下に設置しています。`FRONTEND_SPEC.md` の 5.4・5.7 への追記内容は SPEC ブロックで出力します。
-`tsc` と `npm run build`、単体テスト、実機の動作確認は未実施で、既存のテスト方式の有無も確認していません。PR 本文に貼る通常 URL・クエリ付き URL・日本語 `text` の確認結果は用意できていないため、一時スクリプトで確認して貼る必要があります。
+- **仕様書の追記**: `### 5.4 VTuber`
+- **改善内容**: `components/RankChips.tsx` を新規作成し、全体順位チップと事務所内順位チップを実装しました。いずれも `/ranking` へのリンクで、1〜3 位は amber で強調します。
+`app/vtuber/[channelId]/page.tsx` では、要約文の直下に既存の `ranks` を渡してチップを置きました。`ranks` が `null` のときは出しません。要約文と同じ値なので順位は一致し、新しいデータ取得は追加していません。
+FRONTEND_SPEC.md の 5.4 に追記しました。
+`npx tsc --noEmit` と `npm run build` は実行していません。

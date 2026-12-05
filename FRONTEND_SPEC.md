@@ -442,6 +442,10 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - 文面の型: `xText` は `{表示名}のYouTube登録者数は約{formatCompact(登録者数)}人（{日付}時点）。登録者数の推移・誕生日・デビュー日をまとめています #VTuber`。表示名は `displayVtuberName`、日付は要約文と同じ取得データの最新日付。登録者数が 0 のときは「YouTube登録者数は…」の文を省く。`title` は `{表示名}の登録者数・配信情報`。
   - UTM は `utm_source=share&utm_medium=x|copy|native`。運営者の X 投稿案（`utm_source=x`）とは区別する。
   - `共有…` は `navigator.share` が使える端末だけ、マウント後に追加で出す（`useSyncExternalStore`。サーバー HTML とずれないよう行は `min-h-9`）。キャンセル（`AbortError`）では何も表示しない。コピー結果（`コピーしました` / `コピーできませんでした`）は 2 秒表示し、`aria-live="polite"` の領域でも通知する。
+- **順位チップ（AI-20261121-09）**: `/vtuber/[channelId]` の h1 直下の要約文の下、`ShareButtons` と `DetailView` の上に、`components/RankChips.tsx`（Server Component、hooks なし）で順位チップ（全体順位・事務所内順位）を出す。1〜3 位は amber で強調し、どちらも `/ranking` へリンクする。事務所公式チャンネル（`ranks` が `null`）と `個人` の事務所内順位は出さない。
+  - props は `overall`・`total`・`office?`・`inOffice?`・`officeTotal?`。ページでは要約文と同じ `ranks`（既存の `getCachedRanks`）を渡し、順位の数値を要約文と一致させる。新しいデータ取得は追加しない。
+  - 全体チップは `Trophy`（14px）＋`登録者数 全体{N}位`＋小さく `/{total}人`。事務所内チップは `Building2`（14px）＋`{事務所}内 {N}位`＋小さく `/{officeTotal}人`。事務所名は `truncate max-w-[14rem]` で省略し、375px 幅でも崩れない。
+  - チップは `flex flex-wrap gap-2` で横並び。共通は `inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold`、通常は zinc 系、1〜3 位は amber 系（ダーク対応）、ホバーで `hover:border-violet-400`。サーバー HTML に含め、`Date.now()` は使わない。`/vtuber` 一覧のタブ UI 内の詳細には出さない。
 
 ### 5.5 ランキング（3 カテゴリのタブ）
 1. **週間同時視聴者数**（見出し `MM/dd 〜 MM/ddの同時視聴者数`＝今日から 6 日前〜今日、`weeklyLiveViewRanking.json`）
