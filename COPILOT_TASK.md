@@ -1,6 +1,6 @@
 # COPILOT_TASK: ランキングへの「登録者 急上昇」タブ追加および UI 改善バックログ
 
-> 最終更新: 2026-12-01 / 担当: プロダクトデザイナー → 実装: GitHub Copilot
+> 最終更新: 2026-12-05 / 担当: プロダクトデザイナー → 実装: GitHub Copilot
 
 ---
 
@@ -18,6 +18,95 @@
 **対象ファイルの検査（2026-11-23〜）**: パイプラインは完了にする前に、「対象ファイル」欄のファイルがすべて変更・新規作成されたかを `scripts/verify-task-files.mjs` で検査する。1 つでも変わっていなければ変更を捨て、タスクに失敗メモを書く。変更しなくてよいファイルには、パスの後ろに `（任意）` か `（必要なら）` を付けるか、`または` の後に書くこと。
 
 上から順に着手すること（P0 → P1 → P2）。タスク行に `【Copilot】` がある項目（backend-repo の変更など）は、自動パイプラインは飛ばし、運営者が GitHub Copilot に依頼して実装する。1タスク = 1PR を目安とし、実装完了時は `[ ]` を `[x]`（または ✅）に更新すること。
+
+### 🔎 P0-QUALITY: 検索に見せるページを「中身のあるページ」に絞る（2026-12-05 追加・**最優先。未完了タスクの中で最初に着手。QUAL-1 → QUAL-5 の順**）
+
+> **背景**: 2026-11-20 ごろから Google 検索の表示回数が落ち、11/27 以降はほぼ 0 になった。メタデータの位置（SEO-META-1）は 11/30 に直り、本番で正しいことも確認済み。それでも 12/1〜12/2 にクロールされたページは「クロール済み - インデックス未登録」のまま。sitemap の約 2,190 URL のうち、VTuber ページが 1,790、誕生日ページが 365 で、オリジナル記事は約 23 しかない。VTuber ページの本文は約 1,000 字で、うち約 3 分の 1 は全ページ共通、残りもほぼ数字。小さいチャンネルは「動画データがありません」になっている。AdSense も「有用性の低いコンテンツ」で不合格だった。Google がサイト全体を「テンプレートの薄いページが大半」と判断していると考え、検索に見せるページを中身のあるものに絞り、残すページを厚くする。**ページ自体は消さない**（利用者は今まで通り見られる。noindex のページも `follow` にしてリンクはたどらせる）。
+
+- [ ] **QUAL-1. VTuber ページは登録者数の上位 300 人だけを検索に見せる（それ以外は noindex・sitemap から外す）**
+  - **対象ファイル**:
+    `lib/seo-index.ts`（新規）
+    `app/vtuber/[channelId]/page.tsx`
+    `app/sitemap.ts`
+  - **仕様**:
+    - `lib/seo-index.ts` を新規作成し、次を export する。
+      - `INDEXABLE_VTUBER_LIMIT = 300`
+      - `ALWAYS_INDEX_CHANNEL_IDS: readonly string[] = []`（上位 300 人に入らなくても検索に見せるチャンネル。PM が Search Console の実績を見て追加する。コメントでそう書く）
+      - `async function getIndexableVTuberIds(): Promise<Set<string>>` — `"use cache"` と `cacheLife("days")` を付ける。`loadVTuberIndex()`（`lib/server-data.ts`）の `index` から、`officeFlg !== true` のものを `subscriberCount` の降順に並べた先頭 `INDEXABLE_VTUBER_LIMIT` 件の `channelId` と、`ALWAYS_INDEX_CHANNEL_IDS` を合わせた Set を返す。
+    - `app/vtuber/[channelId]/page.tsx` の `generateMetadata`: VTuber が見つかったとき、`getIndexableVTuberIds()` に `channelId` が含まれなければ、返す Metadata に `robots: { index: false, follow: true }` を加える。`title`・`description`・`alternates.canonical`・`openGraph`・`twitter` はそのまま残す。`getIndexableVTuberIds()` が例外を投げたときは `robots` を付けない（取得失敗で全ページが noindex にならないように。try/catch で囲む）。
+    - `app/sitemap.ts` の `vtuberEntries()`: `getIndexableVTuberIds()` に含まれる `channelId` だけを返す。
+    - ページ本文・リンク・`/vtuber` 一覧・ランキングなどの表示は変えない。
+  - **完了条件**:
+    - `npx tsc --noEmit` がエラーなし。`npm run build` が成功する。
+    - `curl -s https://www.vchannel.net/sitemap.xml | grep -c '/vtuber/UC'` が 300 前後（`ALWAYS_INDEX_CHANNEL_IDS` の件数を足した数以下）。
+    - 登録者数の多い VTuber（例: `/vtuber/UC1DCedRgGHBdm81E1llLhOQ`）の `<head>` に `noindex` が**含まれない**。上位 300 人に入らない VTuber（例: `/vtuber/UCWRgyZ7sllnMwli-9IeouTQ`）の `<head>` に `<meta name="robots" content="noindex, follow"/>` が含まれる。どちらも Googlebot の UA（`Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)`）で確認する。
+
+- [ ] **QUAL-2. 誕生日・記念日ページは 3 人以上いる日だけを検索に見せる**
+  - **対象ファイル**:
+    `lib/seo-index.ts`
+    `app/events/[date]/page.tsx`
+    `app/sitemap.ts`
+  - **仕様**:
+    - `lib/seo-index.ts` に `MIN_EVENT_COUNT_FOR_INDEX = 3` と `function isIndexableEventCount(count: number): boolean`（`count >= MIN_EVENT_COUNT_FOR_INDEX`）を追加する。
+    - `app/events/[date]/page.tsx` の `generateMetadata`: いまの `loaded && events.length === 0` の条件を `loaded && !isIndexableEventCount(events.length)` に変える（`robots: { index: false, follow: true }` はそのまま）。取得に失敗した（`loaded === false`）ときは今まで通り robots を付けない。
+    - `app/sitemap.ts` の `eventDateEntries()`: `.filter((date) => (sortedEventsMap.get(date)?.length ?? 0) > 0)` を `isIndexableEventCount(sortedEventsMap.get(date)?.length ?? 0)` に変える。catch 側のフォールバック（全日付を返す部分）は、全日付ではなく誕生日ページを含めない（`[...staticPages, ...guides]` だけを返す）ように変える。
+    - ページ本文と前後の日付へのリンクは変えない。
+  - **完了条件**:
+    - `npx tsc --noEmit` がエラーなし。`npm run build` が成功する。
+    - `curl -s https://www.vchannel.net/sitemap.xml | grep -c '/events/[0-9]'` が 365 より少ない。
+    - sitemap に載っていない日付のページの `<head>` に `noindex, follow` が含まれ、載っている日付のページ（例: `/events/07-07`）には含まれない（Googlebot の UA で確認）。
+
+- [ ] **QUAL-3. 共有画像（opengraph-image）を Googlebot にクロールさせない**
+  - **対象ファイル**:
+    `app/robots.ts`
+  - **仕様**:
+    - `rules` の先頭に、Googlebot 専用のグループ `{ userAgent: "Googlebot", allow: "/", disallow: [...DISALLOW, "/vtuber/*/opengraph-image"] }` を追加する。Googlebot は自分専用のグループがあると `*` のグループを読まないので、`DISALLOW` を必ず含めること。
+    - `*` のグループと AI ボットのグループは変えない（X の Twitterbot などは共有画像を取得できるままにする）。
+    - `<meta property="og:image">` などのメタデータは変えない。
+  - **完了条件**:
+    - `npx tsc --noEmit` がエラーなし。`npm run build` が成功する。
+    - `curl -s https://www.vchannel.net/robots.txt` に `User-Agent: Googlebot` と `Disallow: /vtuber/*/opengraph-image` があり、同じグループに `/api/`・`/settings`・`/favorites`・`/admin`・`/chat?` の Disallow もある。
+
+- [ ] **QUAL-4. VTuber ページに「最近の活動」の文章を足し、中身のない「最新動画」欄は出さない**
+  - **対象ファイル**:
+    `lib/vtuber-activity.ts`（新規）
+    `app/vtuber/[channelId]/page.tsx`
+    `components/VTuberTabs.tsx`
+  - **仕様**:
+    - `lib/vtuber-activity.ts` に `summarizeRecentActivity(videos: Video[], now: Date): { count30d: number; liveCount30d: number; latestAt: Date | null; latestTitle: string | null }` を作る。`videos` は `VTuberDetail.videos`（新しい順・最大 30 件）。日時は `actualStartTime` → `publishedAt` → `scheduledStartTime` の順で最初に有効なものを使う。`count30d` は `now` から 30 日以内の件数、`liveCount30d` はそのうち `actualStartTime` が有効なもの（配信）の件数。`latestAt`/`latestTitle` は最も新しい 1 件。
+    - `app/vtuber/[channelId]/page.tsx`: 冒頭の要約文（`buildSummary`）の下に「最近の活動」の段落（`<p>`）を足す。`count30d > 0` のときだけ出す。文例:「{名前}は直近30日間に{count30d}本の動画・配信を公開しました（うち配信{liveCount30d}本）。最新は{M月D日}の「{latestTitle}」です。」日付は JST。`liveCount30d` が 0 のときは「（うち配信…）」を省く。
+    - `components/VTuberTabs.tsx`: `DetailView` の「最新動画」の `<section>` は、`d.videos.length === 0` のときは**見出しごと出さない**（「動画データがありません」の表示をやめる）。
+    - 文章はサーバーで描画し、HTML に含まれるようにする（Client Component の中で作らない）。
+  - **完了条件**:
+    - `npx tsc --noEmit` がエラーなし。`npm run build` が成功する。
+    - 動画データのある VTuber（例: `/vtuber/UC1DCedRgGHBdm81E1llLhOQ`）の HTML に「直近30日間に」の文が含まれる。
+    - 動画データのない VTuber（例: `/vtuber/UCWRgyZ7sllnMwli-9IeouTQ`）の HTML に「動画データがありません」が含まれない。
+
+- [ ] **QUAL-5. 月ごとの「◯月生まれのVTuber一覧」ページを作る（`/events/month/1`〜`/events/month/12`）**
+  - **対象ファイル**:
+    `app/events/month/[month]/page.tsx`（新規）
+    `app/sitemap.ts`
+    `app/events/page.tsx`
+    `app/events/[date]/page.tsx`
+  - **背景**: 日ごとのページは 1 日数人で薄いが、「12月 誕生日 VTuber」のように月単位で探す人は多い。365 の薄いページの代わりに、12 の厚いページを検索に見せる。
+  - **仕様**:
+    - `app/events/month/[month]/page.tsx`（Server Component）: `month` が 1〜12 の整数でなければ `notFound()`。`getCachedSortedEventsMapByDateSlug()`（`lib/events-data.ts`）から、その月の日付（`allDateSlugs()` のうち `MM-` で始まるもの）を順に取り出し、人がいる日だけを表示する。
+      - h1: `{M}月が誕生日・デビュー記念日のVTuber一覧`
+      - h1 の下に要約文: `{M}月に誕生日を迎えるVTuberは{誕生日の人数}人、デビュー記念日を迎えるVTuberは{周年の人数}人です。`（数は月全体の合計）
+      - 日ごとに h2（`{M}月{D}日`。`/events/MM-DD` へのリンク）と、その日の VTuber の名前（`displayVtuberName`、`/vtuber/{channelId}` へのリンク）・事務所・誕生日か周年か、を並べる。並びは `getCachedSortedEventsMapByDateSlug` の順（登録者数順）のまま。
+      - ページ下部に、前月・翌月（12 月の次は 1 月）へのリンクと、12 か月すべてへのリンク。
+      - `generateMetadata`: title は `{M}月が誕生日のVTuber一覧（{上位3人の名前}ほか）`（名前は `displayVtuberName`）、description は要約文、`alternates.canonical` は `/events/month/{M}`。取得に失敗したときは title だけ返し、ページには「読み込みに失敗しました」を出す（`GcsFetchError` を catch。`app/events/[date]/page.tsx` と同じ扱い）。
+      - スタイルは `app/events/[date]/page.tsx` に合わせる（Tailwind、`max-w-4xl`）。
+    - `app/sitemap.ts`: 12 の月ページを `changeFrequency: "daily"`・`priority: 0.6` で追加する（catch 側のフォールバックにも入れる）。
+    - `app/events/page.tsx`: カレンダーの下に「月ごとの一覧」として 1 月〜12 月の 12 個のリンクを置く（`/events/month/{M}`）。
+    - `app/events/[date]/page.tsx`: ページ内（パンくずか本文の下）に「{M}月の一覧を見る」のリンク（`/events/month/{M}`）を足す。
+  - **完了条件**:
+    - `npx tsc --noEmit` がエラーなし。`npm run build` が成功する。
+    - `curl -s https://www.vchannel.net/events/month/12` が 200 で、h1 と、`/events/12-` で始まるリンクと `/vtuber/UC` で始まるリンクが含まれる。`/events/month/13` は 404。
+    - sitemap に `/events/month/1`〜`/events/month/12` が含まれる。
+    - `FRONTEND_SPEC.md` の 6.1 に月ページの URL と役割を追記している。
+
+---
 
 ### P0-GSC: Google Search Console 所有権確認（最優先・P0-AFF より先に着手）
 

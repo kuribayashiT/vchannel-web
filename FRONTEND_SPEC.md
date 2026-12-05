@@ -750,6 +750,12 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - description: `{表示名}（{チャンネル名}）は{事務所}所属のVTuber。YouTube登録者数約{N}人（{日付}時点）、誕生日{M}月{D}日、デビュー日{Y}年{M}月{D}日。登録者数の推移や最新動画、関連VTuberをまとめています。` 個人は `…は個人勢のVTuber。`。表示名とチャンネル名が同じなら `（{チャンネル名}）` は省く。誕生日・デビュー日は値があるときだけ入れる。
   - 表示名（title・description・h1・JSON-LD の名前）は `lib/vtuberName.ts` の `displayVtuberName` で作る。ページ側に同名の関数を持たず、必ず import して使う。
 - **`/news` は noindex（2026-12-01）**: `/news` は外部記事のリンク集のため、`app/news/page.tsx` の `metadata` に `robots: { index: false, follow: true }` を設定する（`title` と `alternates.canonical` は残す）。`/sitemap.xml` の静的ページと `/llms.txt` の主要ページからは外す。ナビ・トップなどの `/news` への内部リンクは残す。`app/robots.ts` では `/news` を Disallow にしない（noindex を Google に読ませるため）。
+- **検索に見せるページの絞り込み（P0-QUALITY・2026-12-05）**: テンプレートの薄いページが sitemap の 98% を占め、検索の表示がほぼ 0 になったため、検索に見せるページを絞る。判定は `lib/seo-index.ts` にまとめる。ページ自体は消さず、noindex は `{ index: false, follow: true }` にする。
+  - VTuber 詳細: 公式チャンネルを除いた登録者数の上位 `INDEXABLE_VTUBER_LIMIT`（300）人と `ALWAYS_INDEX_CHANNEL_IDS` だけを index・sitemap に載せる。判定の取得に失敗したときは noindex にしない。バックエンドの自動登録で人数が増えても、検索に見せる数は増やさない。
+  - 誕生日・記念日（`/events/MM-DD`）: その日の人数が `MIN_EVENT_COUNT_FOR_INDEX`（3）人以上の日だけを index・sitemap に載せる。
+  - 月ごとの一覧（`/events/month/1`〜`12`）: 月の誕生日・周年をまとめたページで、こちらを検索の入口にする。
+  - 共有画像（`/vtuber/*/opengraph-image`）: `robots.txt` の Googlebot 専用グループで Disallow（Googlebot は `*` のグループを読まないので、共通の Disallow も同じグループに含める）。X などの共有カードには影響しない。
+  - VTuber 詳細の「最新動画」欄は、動画データがないときは見出しごと出さない。動画データがあるときは、要約文の下に「直近30日間の動画・配信の本数と最新の 1 本」の段落をサーバーで描画する（`lib/vtuber-activity.ts`）。
 
 ### 6.2 画面遷移の体感速度（2026-11-14 策定）
 
