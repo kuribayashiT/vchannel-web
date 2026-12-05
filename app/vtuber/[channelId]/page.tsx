@@ -4,6 +4,7 @@ import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { PenLine } from "lucide-react";
 import { NewsExternalLink } from "@/components/NewsExternalLink";
+import { RankChips } from "@/components/RankChips";
 import { ShareButtons } from "@/components/ShareButtons";
 import { DetailView } from "@/components/VTuberTabs";
 import { VTuberUpcomingStreams } from "@/components/VTuberUpcomingStreams";
@@ -514,6 +515,18 @@ export default async function VTuberDetailPage({ params }: PageProps) {
       <p className="mb-3 text-sm leading-7 text-zinc-700 dark:text-zinc-200">
         {buildSummary({ ...detail, name: shown }, ranks)}
       </p>
+
+      {ranks && (
+        <div className="mb-3">
+          <RankChips
+            overall={ranks.overall}
+            total={ranks.total}
+            office={detail.office}
+            inOffice={ranks.inOffice}
+            officeTotal={ranks.officeTotal}
+          />
+        </div>
+      )}
 
       <div className="mb-5">
         <ShareButtons url={canonicalUrl} title={shareTitle} xText={shareXText} />
