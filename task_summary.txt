@@ -1,11 +1,11 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-20261121-13. VTuber 詳細ページに「次の登録者数の節目まであと約N日」の予測カードを出す**
+- **タスク**: **QUAL-1. VTuber ページは登録者数の上位 300 人だけを検索に見せる（それ以外は noindex・sitemap から外す）**
 - **変更したファイル**:
-  - `lib/milestone.ts`
-  - `components/MilestoneForecast.tsx`
+  - `lib/seo-index.ts`
+  - `app/sitemap.ts`
   - `app/vtuber/[channelId]/page.tsx`
-- **仕様書の追記**: `### 5.4 VTuber`
-- **改善内容**: VTuber 詳細ページに「次の節目」予測カードを追加しました。節目の判定と日数の計算は `lib/milestone.ts` の純粋関数で、`Date.now()` は使わず推移の最新日付を基準にしています。
-カードは `components/MilestoneForecast.tsx`（Server Component）で、`app/vtuber/[channelId]/page.tsx` の `DetailView` の上に置いています。事務所公式チャンネルには出さず、推定できるときだけ「よくある質問」に節目の項目を 1 つ足します。
-仕様の戻り値型に「日数差」が含まれていないため、`getTransitionSpanDays` を別関数として追加しました。`estimateMilestone` の戻り値は仕様どおりです。
-`npx tsc --noEmit`・`npm run build`・各検証ケースの実行は、この環境では行っていません。
+- **仕様書の追記**: `### 6.1 SEO / AIO 方針（2026-11-09 策定）`
+- **改善内容**: `lib/seo-index.ts` を新規作成し、`INDEXABLE_VTUBER_LIMIT`・`ALWAYS_INDEX_CHANNEL_IDS`・`getIndexableVTuberIds()` を export しました。
+`generateMetadata` は、上位 300 人と `ALWAYS_INDEX_CHANNEL_IDS` のどちらにも入らない VTuber に `robots: { index: false, follow: true }` を付けます。判定の取得に失敗したときは `robots` を付けません。
+`app/sitemap.ts` の `vtuberEntries()` は、検索に見せる対象の VTuber だけを返します。
+`npx tsc --noEmit` と `npm run build` は実行していません。
