@@ -446,6 +446,12 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - props は `overall`・`total`・`office?`・`inOffice?`・`officeTotal?`。ページでは要約文と同じ `ranks`（既存の `getCachedRanks`）を渡し、順位の数値を要約文と一致させる。新しいデータ取得は追加しない。
   - 全体チップは `Trophy`（14px）＋`登録者数 全体{N}位`＋小さく `/{total}人`。事務所内チップは `Building2`（14px）＋`{事務所}内 {N}位`＋小さく `/{officeTotal}人`。事務所名は `truncate max-w-[14rem]` で省略し、375px 幅でも崩れない。
   - チップは `flex flex-wrap gap-2` で横並び。共通は `inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold`、通常は zinc 系、1〜3 位は amber 系（ダーク対応）、ホバーで `hover:border-violet-400`。サーバー HTML に含め、`Date.now()` は使わない。`/vtuber` 一覧のタブ UI 内の詳細には出さない。
+- **次の節目カード（AI-20261121-13）**: `/vtuber/[channelId]` の h1 直下の要約文・順位チップ・共有ボタンの下、`DetailView` の上に、`components/MilestoneForecast.tsx`（Server Component、hooks なし）で「次の節目」カードを出す。`/vtuber` 一覧のタブ UI 内の詳細（`VTuberTabs`）には出さない。
+  - 節目は `lib/milestone.ts` の `MILESTONES`（1万, 2万, 3万, 5万, 10万, 15万, 20万, 30万, 40万, 50万, 60万, 80万, 100万, 150万, 200万, 300万, 500万, 1000万）。`getNextMilestone(current)` は `current` より大きい最小の節目（最大超えは `null`）。
+  - `estimateMilestone(transition, current)` は純粋関数。`transition` のキー `YYYYMMDD` と数値だけを日付順に並べ、最古〜最新の日付差が 7 日未満または 2 点未満なら `null`。`dailyGain = (最新値 − 最古値) ÷ 日数差`（0 以下は `null`）、`remaining = milestone − current`、`days = Math.ceil(remaining / dailyGain)`（730 日超は `null`）。`eta` は基準日 `asOf`（推移の最新日付）に `days` 日を足した日の年月（UTC の暦計算）。`Date.now()` は使わず、現在時刻との差は表示しない。日数差は `getTransitionSpanDays()` で得る。
+  - カードは `rounded-xl border border-zinc-200 bg-white p-3`（ダーク対応）。`Target`（16px）＋`次の節目`、本文 `登録者数{節目}人まで、あと{N}人`、violet の進捗バー（`role="progressbar"`、直前の節目から次の節目までの達成率）、目安の文（日数差・1日あたりの増加・`{年}年{月}月ごろ（約{days}日後）`・`あくまで目安です。`）を表示する。推定できないとき（横ばい・減少・7 日未満・730 日超）は何も出さない。
+  - 事務所公式チャンネル（`officeFlg === true`）のページには出さない。
+  - 「よくある質問」に、推定できるときだけ `{name}のYouTube登録者数が{節目}人になるのはいつ？`（回答は `直近{日数差}日の増加ペースが続いた場合、{年}年{月}月ごろの見込みです（目安）。`）を 1 項目追加する（FAQPage の JSON-LD は追加しない）。カードと FAQ の `eta` は同じ値を使う。
 
 ### 5.5 ランキング（3 カテゴリのタブ）
 1. **週間同時視聴者数**（見出し `MM/dd 〜 MM/ddの同時視聴者数`＝今日から 6 日前〜今日、`weeklyLiveViewRanking.json`）

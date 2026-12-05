@@ -3,6 +3,7 @@ import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { PenLine } from "lucide-react";
+import { MilestoneForecast } from "@/components/MilestoneForecast";
 import { NewsExternalLink } from "@/components/NewsExternalLink";
 import { RankChips } from "@/components/RankChips";
 import { ShareButtons } from "@/components/ShareButtons";
@@ -11,6 +12,7 @@ import { VTuberUpcomingStreams } from "@/components/VTuberUpcomingStreams";
 import { formatDateSlug, todayJstParts } from "@/lib/events";
 import { listThreads } from "@/lib/firestore";
 import { formatCompact, formatNumber } from "@/lib/format";
+import { estimateMilestone, getTransitionSpanDays } from "@/lib/milestone";
 import {
   getCachedVTuberRelatedNews,
   getCachedVTuberDetail,
@@ -421,6 +423,17 @@ export default async function VTuberDetailPage({ params }: PageProps) {
     : null;
   const debutYears = detail.debut?.year ? currentYear - detail.debut.year : 0;
 
+  // 次の節目の予測（事務所公式チャンネルには出さない）
+  const transitionRecord: Record<string, number> = Object.fromEntries(
+    detail.transition.map((t) => [t.date, t.count]),
+  );
+  const forecast =
+    detail.officeFlg === true
+      ? null
+      : estimateMilestone(transitionRecord, detail.subscriberCount);
+  const forecastSpanDays = forecast ? getTransitionSpanDays(transitionRecord) : null;
+  const showForecast = forecast !== null && forecastSpanDays !== null;
+
   const canonicalUrl = `${SITE_URL}/vtuber/${channelId}`;
   const shareXText = buildShareXText(shown, detail.subscriberCount, latest?.date);
   const shareTitle = `${shown}の登録者数・配信情報`;
@@ -532,6 +545,16 @@ export default async function VTuberDetailPage({ params }: PageProps) {
         <ShareButtons url={canonicalUrl} title={shareTitle} xText={shareXText} />
       </div>
 
+      {showForecast && (
+        <div className="mb-5">
+          <MilestoneForecast
+            name={shown}
+            current={detail.subscriberCount}
+            transition={transitionRecord}
+          />
+        </div>
+      )}
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -638,6 +661,17 @@ export default async function VTuberDetailPage({ params }: PageProps) {
               <dd className="mt-1">
                 {latestDateText(latest?.date)}で{formatNumber(detail.subscriberCount)}
                 人（全体{formatNumber(ranks.overall)}位）です。
+              </dd>
+            </div>
+          )}
+          {showForecast && forecast && (
+            <div className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
+              <dt className="font-bold text-zinc-900 dark:text-zinc-100">
+                {shown}のYouTube登録者数が{formatCompact(forecast.milestone)}人になるのはいつ？
+              </dt>
+              <dd className="mt-1">
+                直近{forecastSpanDays}日の増加ペースが続いた場合、{forecast.eta.year}年
+                {forecast.eta.month}月ごろの見込みです（目安）。
               </dd>
             </div>
           )}
