@@ -520,6 +520,12 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 ### 5.8 お気に入り
 - `お気に入り`。`favorites`（videoID）を `allvideos.json` から引いて一覧。個別削除 `お気に入りから削除しますか？`／全削除 `お気に入りを全て削除しますか？`（`はい`/`いいえ`）。空: `お気に入りの動画はありません。`
 - ヘッダーのお気に入りアイコンの件数バッジ（5.0）で、保存した件数をどのページからでも確認できる。追加・削除すると即座に増減し、0 件になるとバッジは消える。
+- FAV-1 実装済み: localStorage に `favoriteVideos`（`Record<string, StreamCardVideo>`）を追加した。`favorites`（string[]）が並び順と件数の正で、`favoriteVideos` は表示用のスナップショット。
+  - `useFavorites()` は `snapshots` を返し、`toggle(id, video?)` は追加時に `video` があれば保存する。外す・`remove`・`clear` では `favoriteVideos` からも消す。読み取りは `favorites` と同じ `useSyncExternalStore`・同じイベント（`vchannel:favorites` と `storage`）で、raw 文字列でキャッシュして同じ参照を返す。壊れた値は空として扱う。
+  - `VideoCard` は `StreamCardVideo` のフィールドだけを保存し、古い視聴者数を出さないため `concurrentViewers` は保存しない。
+  - `FavoritesList` は `ids` の順に、`/api/videos` の結果があればそれを、無ければ `snapshots[id]` を表示する。取得中・再取得中・API 失敗時も、前回の結果とスナップショットで表示を続ける。エラー文は全件出せないときだけ出す。
+  - どちらにも無い ID が 1 件以上あるときは、一覧の上に `text-sm text-zinc-500` で「N 件の動画は情報を取得できませんでした（少し時間をおくと表示されます）」と、確認ダイアログ付きの「取得できない動画を削除」ボタンを出す。表示できる動画が 0 件でも出す。取得中は出さない。
+  - `favoriteVideos` が無い既存の ID は、従来どおり API の結果で表示する。
 
 ### 5.9 事務所選択
 - 初回の事務所選択画面は表示しない。フィルターから事務所・個別 VTuber を選択できる。
