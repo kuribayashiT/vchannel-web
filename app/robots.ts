@@ -15,9 +15,14 @@ const AI_BOTS = [
 
 const DISALLOW = ["/api/", "/settings", "/favorites", "/admin", "/chat?"];
 
+/** Googlebot にだけ共有画像（動的 OGP 画像）をクロールさせない。 */
+const GOOGLEBOT_DISALLOW = [...DISALLOW, "/vtuber/*/opengraph-image"];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
+      // Googlebot は自分専用のグループがあると "*" を読まないため、DISALLOW を必ず含める
+      { userAgent: "Googlebot", allow: "/", disallow: GOOGLEBOT_DISALLOW },
       { userAgent: "*", allow: "/", disallow: DISALLOW },
       ...AI_BOTS.map((userAgent) => ({
         userAgent,

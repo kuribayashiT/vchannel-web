@@ -758,6 +758,7 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - VTuber 詳細の「最新動画」欄は、動画データがないときは見出しごと出さない。動画データがあるときは、要約文の下に「直近30日間の動画・配信の本数と最新の 1 本」の段落をサーバーで描画する（`lib/vtuber-activity.ts`）。
 - **QUAL-1 実装済み**: `lib/seo-index.ts` に `INDEXABLE_VTUBER_LIMIT`（300）・`ALWAYS_INDEX_CHANNEL_IDS`（上位 300 人に入らなくても検索に見せるチャンネル。PM が Search Console の実績を見て追加する）・`getIndexableVTuberIds()`（`"use cache"` + `cacheLife("days")`。`officeFlg !== true` を登録者数の降順に並べた先頭 300 件と `ALWAYS_INDEX_CHANNEL_IDS` の Set）を置いた。`/vtuber/[channelId]` の `generateMetadata` は、この Set に含まれないとき `robots: { index: false, follow: true }` を加える（title・description・canonical・openGraph・twitter は残す）。取得に失敗したときは `robots` を付けない。`app/sitemap.ts` の VTuber 詳細は、この Set に含まれる channelId だけを載せる。ページ本文・リンク・一覧・ランキングは変えない。
 - **QUAL-2 実装済み**: `lib/seo-index.ts` に `MIN_EVENT_COUNT_FOR_INDEX`（3）と `isIndexableEventCount(count)`（`count >= 3`）を追加した。`/events/[date]` の `generateMetadata` は、取得に成功し（`loaded`）かつ `!isIndexableEventCount(events.length)` のとき `robots: { index: false, follow: true }` を付ける（取得失敗時は付けない）。`app/sitemap.ts` の `eventDateEntries()` は 3 人以上の日だけを載せ、取得失敗時のフォールバックは全日付ではなく `[...staticPages, ...guides]` のみを返す。ページ本文と前後の日付リンクは変えない。
+- **QUAL-3 実装済み**: `app/robots.ts` の `rules` の先頭に Googlebot 専用グループ（`allow: "/"`、`disallow: [...DISALLOW, "/vtuber/*/opengraph-image"]`）を追加した。`*` グループと AI ボットのグループは変えず、`<meta property="og:image">` などのメタデータも変えない。X の Twitterbot などは共有画像を取得できるまま。
 
 ### 6.2 画面遷移の体感速度（2026-11-14 策定）
 

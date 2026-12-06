@@ -56,7 +56,7 @@
     - `curl -s https://www.vchannel.net/sitemap.xml | grep -c '/events/[0-9]'` が 365 より少ない。
     - sitemap に載っていない日付のページの `<head>` に `noindex, follow` が含まれ、載っている日付のページ（例: `/events/07-07`）には含まれない（Googlebot の UA で確認）。
 
-- [ ] **QUAL-3. 共有画像（opengraph-image）を Googlebot にクロールさせない**
+- [x] **QUAL-3. 共有画像（opengraph-image）を Googlebot にクロールさせない**
   - **対象ファイル**:
     `app/robots.ts`
   - **仕様**:
