@@ -1,6 +1,6 @@
 # COPILOT_TASK: ランキングへの「登録者 急上昇」タブ追加および UI 改善バックログ
 
-> 最終更新: 2026-12-05 / 担当: プロダクトデザイナー → 実装: GitHub Copilot
+> 最終更新: 2026-12-06 / 担当: プロダクトデザイナー → 実装: GitHub Copilot
 
 ---
 
@@ -18,6 +18,33 @@
 **対象ファイルの検査（2026-11-23〜）**: パイプラインは完了にする前に、「対象ファイル」欄のファイルがすべて変更・新規作成されたかを `scripts/verify-task-files.mjs` で検査する。1 つでも変わっていなければ変更を捨て、タスクに失敗メモを書く。変更しなくてよいファイルには、パスの後ろに `（任意）` か `（必要なら）` を付けるか、`または` の後に書くこと。
 
 上から順に着手すること（P0 → P1 → P2）。タスク行に `【Copilot】` がある項目（backend-repo の変更など）は、自動パイプラインは飛ばし、運営者が GitHub Copilot に依頼して実装する。1タスク = 1PR を目安とし、実装完了時は `[ ]` を `[x]`（または ✅）に更新すること。
+
+### 🐞 P0-FAV: お気に入りしても一覧に出ない不具合（2026-12-06 追加・**最優先。P0-QUALITY より先に着手**）
+
+> **背景**: 運営者から「お気に入りしてもすぐに一覧に反映されない。ヘッダーのバッジに件数が出ているのに `/favorites` に何も出ない」と報告があった。原因: `FavoritesList` は localStorage の videoID だけを持ち、`/api/videos` → `getVideosByIds()` → `videoShards/{NN}.json` から動画を引き直している。`videoShards` は 30 分ごとのバッチでしか更新されず、さらに `fetchGcsJson` の既定キャッシュ（3600 秒）がかかる。ライブ中・配信予定の動画（Holodex 由来）は `videoShards` にまだ無いことが多い。見つからない ID は `shown = videos.filter(...)` で黙って消えるため、「バッジは 1 件なのに一覧は空（「全て削除」ボタンだけ）」になる。
+
+- [ ] **FAV-1. お気に入り登録時に動画情報も保存し、サーバーに無い動画も一覧に出す**
+  - **対象ファイル**:
+    `hooks/useFavorites.ts`
+    `components/VideoCard.tsx`
+    `components/FavoritesList.tsx`
+  - **仕様**:
+    - `hooks/useFavorites.ts`:
+      - localStorage に新しいキー `favoriteVideos`（`Record<string, StreamCardVideo>`。`StreamCardVideo` は `lib/stream.ts` の型）を追加する。既存の `favorites`（string[]）はそのまま使い続ける（並び順と件数の正はこちら）。
+      - `toggle(id: string, video?: StreamCardVideo)` にする。追加するときに `video` があれば `favoriteVideos[id]` に保存する。削除（toggle で外す・`remove`）では `favoriteVideos[id]` も消す。`clear` では `favoriteVideos` も空にする。
+      - `useFavorites()` の戻り値に `snapshots: Record<string, StreamCardVideo>` を追加する。読み取りは `favorites` と同じく `useSyncExternalStore`・同じイベント（`vchannel:favorites` と `storage`）で、raw 文字列でキャッシュして同じ参照を返す（無限再レンダーを防ぐ）。壊れた値は空として扱う。
+      - 既存の呼び出し元（`NewsList` など、`ids` だけを使う側）は変更不要のまま動くこと。
+    - `components/VideoCard.tsx`: お気に入りボタンの `onClick` を `toggle(v.videoId, v)` にする。保存するのは `v`（`StreamCardVideo`）のフィールドだけで、`concurrentViewers` は保存しない（古い視聴者数を出さないため。`{ ...v, concurrentViewers: undefined }` などで外す）。
+    - `components/FavoritesList.tsx`:
+      - 表示する一覧は `ids` の順に、`/api/videos` の結果があればそれを、無ければ `snapshots[id]` を使う。どちらも無い ID だけを除く。
+      - 取得中（`status === "loading"`）でも、スナップショットがある分は先に表示する（API の結果が来たら差し替え）。API が失敗しても、スナップショットがあればそれを出し、エラー文は全件出せないときだけ出す。
+      - `ids` が変わって再取得している間も、前回の結果とスナップショットで表示を続ける（一覧を「読み込み中…」に戻さない）。
+      - どちらにも無い ID が 1 件以上あるときは、一覧の上に `text-sm text-zinc-500` で「N 件の動画は情報を取得できませんでした（少し時間をおくと表示されます）」と出し、その横に「取得できない動画を削除」ボタン（確認ダイアログあり、該当 ID を `remove`）を置く。表示できる動画が 0 件でも、この案内は出す（空の一覧に「全て削除」だけが出る状態をなくす）。
+  - **完了条件**:
+    - `npx tsc --noEmit` がエラーなし。`npm run build` が成功する。
+    - 配信スケジュールの「ライブ中」または「予定」タブの動画をお気に入りにして、すぐ `/favorites` を開くと、その動画のカードが表示される。
+    - お気に入りを外す・「全て削除」すると、localStorage の `favoriteVideos` からも消える。
+    - 以前から登録済み（`favoriteVideos` が無い）の ID は、今まで通り API の結果で表示される。
 
 ### 🔎 P0-QUALITY: 検索に見せるページを「中身のあるページ」に絞る（2026-12-05 追加・**最優先。未完了タスクの中で最初に着手。QUAL-1 → QUAL-5 の順**）
 
