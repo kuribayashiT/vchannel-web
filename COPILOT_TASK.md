@@ -46,6 +46,23 @@
     - お気に入りを外す・「全て削除」すると、localStorage の `favoriteVideos` からも消える。
     - 以前から登録済み（`favoriteVideos` が無い）の ID は、今まで通り API の結果で表示される。
 
+- [ ] **FAV-2. ニュースの「♥ お気に入り」絞り込みを、お気に入り動画の VTuber で動くようにする（FAV-1 の後に着手）**
+  - **背景**: `components/NewsList.tsx` の `hasFavoriteVtuber` は、お気に入りの **videoID**（localStorage `favorites`）を VTuber の **channelId** と比べているため、一致することがなく、`♥ お気に入り` チップもカードの `♥` も一度も出ない。「お気に入り VTuber」の登録機能は作らず、**お気に入りにした動画のチャンネル**をお気に入り VTuber とみなす。
+  - **対象ファイル**:
+    `hooks/useFavorites.ts`
+    `components/FavoritesList.tsx`
+    `components/NewsList.tsx`
+  - **仕様**:
+    - `hooks/useFavorites.ts`:
+      - `useFavorites()` の戻り値に `saveSnapshots(videos: StreamCardVideo[])` を追加する。`ids` に含まれ、まだ `favoriteVideos` に無い動画だけを追記する（既存の値は上書きしない。`concurrentViewers` は保存しない。追記が 0 件なら書き込まずイベントも出さない）。
+      - 読み取り専用フック `useFavoriteChannelIds(): Set<string>` を追加する。`ids` に含まれる ID の `favoriteVideos[id].channelId`（空文字は除く）の Set を返す。`useMemo` で、`ids` と `snapshots` が変わったときだけ作り直す。マウント前（SSR・ハイドレーション中）は空の Set を返す。
+    - `components/FavoritesList.tsx`: `/api/videos` の結果を受け取ったら `saveSnapshots(結果)` を呼ぶ（FAV-1 より前に登録したお気に入りにも、一覧を一度開けばチャンネル情報が入るようにする）。
+    - `components/NewsList.tsx`: `useFavorites()` の `ids` で作っている `favoriteIds` をやめ、`useFavoriteChannelIds()` の結果を `hasFavoriteVtuber` に渡す。チップの出し方（該当 1 件以上のときだけ）・`NewsClusterCard` の `isFavorite`・`mounted` の扱いはそのまま。
+  - **完了条件**:
+    - `npx tsc --noEmit` がエラーなし。`npm run build` が成功する。
+    - `/news` に記事が載っている VTuber の動画をお気に入りにしてから `/news` を開くと、`♥ お気に入り N` チップが出る。押すとその VTuber に紐づく記事だけになり、カードに `♥` が付く。
+    - お気に入りを全て削除すると、チップが消える。
+
 ### 🔎 P0-QUALITY: 検索に見せるページを「中身のあるページ」に絞る（2026-12-05 追加・**最優先。未完了タスクの中で最初に着手。QUAL-1 → QUAL-5 の順**）
 
 > **背景**: 2026-11-20 ごろから Google 検索の表示回数が落ち、11/27 以降はほぼ 0 になった。メタデータの位置（SEO-META-1）は 11/30 に直り、本番で正しいことも確認済み。それでも 12/1〜12/2 にクロールされたページは「クロール済み - インデックス未登録」のまま。sitemap の約 2,190 URL のうち、VTuber ページが 1,790、誕生日ページが 365 で、オリジナル記事は約 23 しかない。VTuber ページの本文は約 1,000 字で、うち約 3 分の 1 は全ページ共通、残りもほぼ数字。小さいチャンネルは「動画データがありません」になっている。AdSense も「有用性の低いコンテンツ」で不合格だった。Google がサイト全体を「テンプレートの薄いページが大半」と判断していると考え、検索に見せるページを中身のあるものに絞り、残すページを厚くする。**ページ自体は消さない**（利用者は今まで通り見られる。noindex のページも `follow` にしてリンクはたどらせる）。
