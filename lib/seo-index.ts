@@ -4,6 +4,14 @@ import { loadVTuberIndex } from "@/lib/server-data";
 /** 検索に見せる VTuber 詳細ページの人数（公式チャンネルを除く登録者数の上位） */
 export const INDEXABLE_VTUBER_LIMIT = 300;
 
+/** 検索に見せる誕生日・記念日ページの最小人数（その日の人数がこの値以上なら index） */
+export const MIN_EVENT_COUNT_FOR_INDEX = 3;
+
+/** その日の誕生日・記念日の人数が、検索に見せる基準を満たすか */
+export function isIndexableEventCount(count: number): boolean {
+  return count >= MIN_EVENT_COUNT_FOR_INDEX;
+}
+
 /**
  * 上位 INDEXABLE_VTUBER_LIMIT 人に入らなくても、検索に見せるチャンネル ID。
  * PM が Search Console の実績（表示・クリックがあるページ）を見て追加する。

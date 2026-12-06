@@ -41,7 +41,7 @@
     - `curl -s https://www.vchannel.net/sitemap.xml | grep -c '/vtuber/UC'` が 300 前後（`ALWAYS_INDEX_CHANNEL_IDS` の件数を足した数以下）。
     - 登録者数の多い VTuber（例: `/vtuber/UC1DCedRgGHBdm81E1llLhOQ`）の `<head>` に `noindex` が**含まれない**。上位 300 人に入らない VTuber（例: `/vtuber/UCWRgyZ7sllnMwli-9IeouTQ`）の `<head>` に `<meta name="robots" content="noindex, follow"/>` が含まれる。どちらも Googlebot の UA（`Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)`）で確認する。
 
-- [ ] **QUAL-2. 誕生日・記念日ページは 3 人以上いる日だけを検索に見せる**
+- [x] **QUAL-2. 誕生日・記念日ページは 3 人以上いる日だけを検索に見せる**
   - **対象ファイル**:
     `lib/seo-index.ts`
     `app/events/[date]/page.tsx`

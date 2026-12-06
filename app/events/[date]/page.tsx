@@ -16,6 +16,7 @@ import {
   shiftDateSlug,
   todayJstParts,
 } from "@/lib/events";
+import { isIndexableEventCount } from "@/lib/seo-index";
 import { SITE_URL } from "@/lib/site";
 import { displayVtuberName } from "@/lib/vtuberName";
 import type { VEvent } from "@/types";
@@ -121,7 +122,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title,
     description: descriptionWithNames(parsed.month, parsed.day, events),
     alternates: { canonical },
-    ...(loaded && events.length === 0
+    ...(loaded && !isIndexableEventCount(events.length)
       ? { robots: { index: false, follow: true } }
       : {}),
     openGraph: { title, url: canonical },

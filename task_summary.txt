@@ -1,11 +1,8 @@
 ### 🚀 自動実装の成果
-- **タスク**: **QUAL-1. VTuber ページは登録者数の上位 300 人だけを検索に見せる（それ以外は noindex・sitemap から外す）**
+- **タスク**: **QUAL-2. 誕生日・記念日ページは 3 人以上いる日だけを検索に見せる**
 - **変更したファイル**:
   - `lib/seo-index.ts`
+  - `app/events/[date]/page.tsx`
   - `app/sitemap.ts`
-  - `app/vtuber/[channelId]/page.tsx`
 - **仕様書の追記**: `### 6.1 SEO / AIO 方針（2026-11-09 策定）`
-- **改善内容**: `lib/seo-index.ts` を新規作成し、`INDEXABLE_VTUBER_LIMIT`・`ALWAYS_INDEX_CHANNEL_IDS`・`getIndexableVTuberIds()` を export しました。
-`generateMetadata` は、上位 300 人と `ALWAYS_INDEX_CHANNEL_IDS` のどちらにも入らない VTuber に `robots: { index: false, follow: true }` を付けます。判定の取得に失敗したときは `robots` を付けません。
-`app/sitemap.ts` の `vtuberEntries()` は、検索に見せる対象の VTuber だけを返します。
-`npx tsc --noEmit` と `npm run build` は実行していません。
+- **改善内容**: 誕生日・記念日ページを 3 人以上いる日だけ検索に見せるよう変更。lib/seo-index.ts に MIN_EVENT_COUNT_FOR_INDEX と isIndexableEventCount を追加し、events/[date] の noindex 条件と sitemap の日付絞り込みに使用。sitemap の catch 側フォールバックは誕生日ページを含めない。
