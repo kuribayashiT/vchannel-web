@@ -1,6 +1,11 @@
 ### 🚀 自動実装の成果
-- **タスク**: **QUAL-3. 共有画像（opengraph-image）を Googlebot にクロールさせない**
+- **タスク**: **FAV-1. お気に入り登録時に動画情報も保存し、サーバーに無い動画も一覧に出す**
 - **変更したファイル**:
-  - `app/robots.ts`
-- **仕様書の追記**: `### 6.1 SEO / AIO 方針（2026-11-09 策定）`
-- **改善内容**: `app/robots.ts` の `rules` の先頭に Googlebot 専用グループを追加しました。`DISALLOW` に `/vtuber/*/opengraph-image` を足した内容です。`*` グループと AI ボットのグループ、メタデータは変更していません。
+  - `hooks/useFavorites.ts`
+  - `components/VideoCard.tsx`
+  - `components/FavoritesList.tsx`
+- **仕様書の追記**: `### 5.8 お気に入り`
+- **改善内容**: お気に入り登録時に動画情報を localStorage の `favoriteVideos` に保存するようにしました。`/favorites` は、API の結果が無い動画もスナップショットで表示します。
+`useFavorites` は `toggle(id, video?)` と `snapshots` に対応し、`VideoCard` は視聴者数を除いた動画情報を保存します。
+`FavoritesList` は、取得中・再取得中・API 失敗時もスナップショットで表示を続けます。どちらにも情報が無い ID は、案内文と「取得できない動画を削除」ボタンで扱えます。
+`npx tsc --noEmit` と `npm run build` はまだ実行していません。

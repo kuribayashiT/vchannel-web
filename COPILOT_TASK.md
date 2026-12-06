@@ -23,7 +23,7 @@
 
 > **背景**: 運営者から「お気に入りしてもすぐに一覧に反映されない。ヘッダーのバッジに件数が出ているのに `/favorites` に何も出ない」と報告があった。原因: `FavoritesList` は localStorage の videoID だけを持ち、`/api/videos` → `getVideosByIds()` → `videoShards/{NN}.json` から動画を引き直している。`videoShards` は 30 分ごとのバッチでしか更新されず、さらに `fetchGcsJson` の既定キャッシュ（3600 秒）がかかる。ライブ中・配信予定の動画（Holodex 由来）は `videoShards` にまだ無いことが多い。見つからない ID は `shown = videos.filter(...)` で黙って消えるため、「バッジは 1 件なのに一覧は空（「全て削除」ボタンだけ）」になる。
 
-- [ ] **FAV-1. お気に入り登録時に動画情報も保存し、サーバーに無い動画も一覧に出す**
+- [x] **FAV-1. お気に入り登録時に動画情報も保存し、サーバーに無い動画も一覧に出す**
   - **対象ファイル**:
     `hooks/useFavorites.ts`
     `components/VideoCard.tsx`

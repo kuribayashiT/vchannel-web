@@ -29,6 +29,25 @@ function buildTopicHref(v: StreamCardVideo): string {
 }
 
 /**
+ * お気に入りに保存する動画情報。StreamCardVideo のフィールドだけを取り出し、
+ * 古い視聴者数を出さないよう concurrentViewers は保存しない。
+ */
+function toSnapshot(v: StreamCardVideo): StreamCardVideo {
+  const snap: StreamCardVideo = {
+    videoId: v.videoId,
+    title: v.title,
+    channelId: v.channelId,
+    channelTitle: v.channelTitle,
+    thumbnail: v.thumbnail,
+    comparisonDay: v.comparisonDay,
+  };
+  if (v.scheduledStartTime) snap.scheduledStartTime = v.scheduledStartTime;
+  if (v.actualStartTime) snap.actualStartTime = v.actualStartTime;
+  if (v.actualEndTime) snap.actualEndTime = v.actualEndTime;
+  return snap;
+}
+
+/**
  * サムネイル・タイトル押下でページ下部のプレーヤーで再生。右上の★でお気に入りを切り替える。
  * リンクの入れ子を避けるため、動画リンクはカード全体に広げ（after:absolute）、
  * チャンネル名の内部リンクだけをその上（relative z-10）に出す。
@@ -148,7 +167,7 @@ export function VideoCard({
       )}
       <button
         type="button"
-        onClick={() => toggle(v.videoId)}
+        onClick={() => toggle(v.videoId, toSnapshot(v))}
         aria-pressed={fav}
         aria-label={fav ? "お気に入りから削除" : "お気に入りに追加"}
         className="absolute right-2 top-2 z-10 flex size-8 items-center justify-center rounded-full bg-black/60 text-lg text-white"
