@@ -4,7 +4,7 @@ import { allDateSlugs } from "@/lib/events";
 import { getCachedSortedEventsMapByDateSlug } from "@/lib/events-data";
 import { getAllGuides } from "@/lib/guide";
 import { getCurrentReportContext, getReportMonths } from "@/lib/reports";
-import { getIndexableVTuberIds } from "@/lib/seo-index";
+import { getIndexableVTuberIds, isIndexableEventCount } from "@/lib/seo-index";
 import { loadVTuberIndex } from "@/lib/server-data";
 import { SITE_URL } from "@/lib/site";
 
@@ -93,7 +93,9 @@ async function eventDateEntries(): Promise<MetadataRoute.Sitemap> {
   cacheLife("days");
   const sortedEventsMap = await getCachedSortedEventsMapByDateSlug();
   return allDateSlugs()
-    .filter((date) => (sortedEventsMap.get(date)?.length ?? 0) > 0)
+    .filter((date) =>
+      isIndexableEventCount(sortedEventsMap.get(date)?.length ?? 0),
+    )
     .map((date) => ({
       url: `${SITE_URL}/events/${date}`,
       changeFrequency: "daily" as const,
@@ -115,11 +117,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // 現在は 1 ファイル運用。5万 URL を超えたら sitemap 分割ルートへ移行する。
     return all.slice(0, SITEMAP_PAGE_SIZE);
   } catch {
-    const fallbackEventDates = allDateSlugs().map((date) => ({
-      url: `${SITE_URL}/events/${date}`,
-      changeFrequency: "daily" as const,
-      priority: 0.5,
-    }));
-    return [...staticPages, ...guides, ...fallbackEventDates];
+    // 取得失敗時は誕生日・記念日ページを含めない（薄いページを載せないため）
+    return [...staticPages, ...guides];
   }
 }
