@@ -3,7 +3,7 @@
 import { type ReactNode, useMemo, useState, useSyncExternalStore } from "react";
 import { Heart } from "lucide-react";
 import { NewsClusterCard } from "@/components/NewsClusterCard";
-import { useFavorites } from "@/hooks/useFavorites";
+import { useFavoriteChannelIds } from "@/hooks/useFavorites";
 import {
   NEWS_CATEGORY_LABELS,
   type NewsCategory,
@@ -54,13 +54,13 @@ function hasFavoriteVtuber(cluster: NewsCluster, favorites: Set<string>): boolea
 
 export function NewsList({ clusters }: { clusters: NewsCluster[] }) {
   const [filter, setFilter] = useState<FilterKey>("all");
-  const { ids } = useFavorites();
+  // お気に入り動画のチャンネルをお気に入り VTuber とみなす（マウント前は空の Set）
+  const favoriteChannelIds = useFavoriteChannelIds();
   const mounted = useSyncExternalStore(
     noopSubscribe,
     () => true,
     () => false,
   );
-  const favoriteIds = useMemo(() => new Set((mounted ? ids : []).filter(Boolean)), [ids, mounted]);
 
   const categoryCounts = useMemo(() => {
     const counts = new Map<NewsCategory, number>();
@@ -73,18 +73,22 @@ export function NewsList({ clusters }: { clusters: NewsCluster[] }) {
   const favoriteCount = useMemo(
     () =>
       mounted
-        ? clusters.filter((cluster) => hasFavoriteVtuber(cluster, favoriteIds)).length
+        ? clusters.filter((cluster) =>
+            hasFavoriteVtuber(cluster, favoriteChannelIds),
+          ).length
         : 0,
-    [clusters, favoriteIds, mounted],
+    [clusters, favoriteChannelIds, mounted],
   );
 
   const filtered = useMemo(() => {
     if (filter === "all") return clusters;
     if (filter === "favorites") {
-      return clusters.filter((cluster) => hasFavoriteVtuber(cluster, favoriteIds));
+      return clusters.filter((cluster) =>
+        hasFavoriteVtuber(cluster, favoriteChannelIds),
+      );
     }
     return clusters.filter((cluster) => cluster.category === filter);
-  }, [clusters, favoriteIds, filter]);
+  }, [clusters, favoriteChannelIds, filter]);
 
   const chips: Array<{ key: FilterKey; label: ReactNode; count?: number }> = [
     { key: "all", label: "すべて", count: clusters.length },
@@ -164,7 +168,7 @@ export function NewsList({ clusters }: { clusters: NewsCluster[] }) {
                 )}
                 <NewsClusterCard
                   cluster={cluster}
-                  isFavorite={hasFavoriteVtuber(cluster, favoriteIds)}
+                  isFavorite={hasFavoriteVtuber(cluster, favoriteChannelIds)}
                 />
               </div>
             );

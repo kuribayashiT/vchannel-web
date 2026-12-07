@@ -46,7 +46,7 @@
     - お気に入りを外す・「全て削除」すると、localStorage の `favoriteVideos` からも消える。
     - 以前から登録済み（`favoriteVideos` が無い）の ID は、今まで通り API の結果で表示される。
 
-- [ ] **FAV-2. ニュースの「♥ お気に入り」絞り込みを、お気に入り動画の VTuber で動くようにする（FAV-1 の後に着手）**
+- [x] **FAV-2. ニュースの「♥ お気に入り」絞り込みを、お気に入り動画の VTuber で動くようにする（FAV-1 の後に着手）**
   - **背景**: `components/NewsList.tsx` の `hasFavoriteVtuber` は、お気に入りの **videoID**（localStorage `favorites`）を VTuber の **channelId** と比べているため、一致することがなく、`♥ お気に入り` チップもカードの `♥` も一度も出ない。「お気に入り VTuber」の登録機能は作らず、**お気に入りにした動画のチャンネル**をお気に入り VTuber とみなす。
   - **対象ファイル**:
     `hooks/useFavorites.ts`

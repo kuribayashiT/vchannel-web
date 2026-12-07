@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useSyncExternalStore } from "react";
+import { useCallback, useMemo, useSyncExternalStore } from "react";
 import type { StreamCardVideo } from "@/lib/stream";
 
 const KEY = "favorites";
@@ -97,6 +97,22 @@ function withoutSnapshot(
   return copy;
 }
 
+/** 保存用に StreamCardVideo のフィールドだけを取り出す（concurrentViewers は保存しない） */
+function pickSnapshot(v: StreamCardVideo): StreamCardVideo {
+  const snap: StreamCardVideo = {
+    videoId: v.videoId,
+    title: v.title,
+    channelId: v.channelId,
+    channelTitle: v.channelTitle,
+    thumbnail: v.thumbnail,
+    comparisonDay: v.comparisonDay,
+  };
+  if (v.scheduledStartTime) snap.scheduledStartTime = v.scheduledStartTime;
+  if (v.actualStartTime) snap.actualStartTime = v.actualStartTime;
+  if (v.actualEndTime) snap.actualEndTime = v.actualEndTime;
+  return snap;
+}
+
 /** お気に入り動画の videoID（localStorage `favorites`）と動画情報（`favoriteVideos`） */
 export function useFavorites() {
   const ids = useSyncExternalStore(subscribe, read, () => EMPTY);
@@ -124,7 +140,36 @@ export function useFavorites() {
     );
   }, []);
   const clear = useCallback(() => write([], {}), []);
-  return { ids, snapshots, toggle, remove, clear };
+  /**
+   * ids に含まれ、まだ favoriteVideos に無い動画だけを追記する。
+   * 既存の値は上書きしない。追記が 0 件なら書き込まずイベントも出さない。
+   */
+  const saveSnapshots = useCallback((videos: StreamCardVideo[]) => {
+    const cur = read();
+    const snaps = readSnapshots();
+    const idSet = new Set(cur);
+    const additions: Record<string, StreamCardVideo> = {};
+    let count = 0;
+    for (const v of videos) {
+      const id = v.videoId;
+      if (typeof id !== "string" || typeof v.title !== "string") continue;
+      if (!idSet.has(id) || id in snaps || id in additions) continue;
+      additions[id] = pickSnapshot(v);
+      count += 1;
+    }
+    if (count === 0) return;
+    try {
+      localStorage.setItem(
+        VIDEOS_KEY,
+        JSON.stringify({ ...snaps, ...additions }),
+      );
+    } catch {
+      // 容量超過などでは何もしない
+      return;
+    }
+    window.dispatchEvent(new Event(EVENT));
+  }, []);
+  return { ids, snapshots, toggle, remove, clear, saveSnapshots };
 }
 
 function noopSubscribe() {
@@ -144,4 +189,34 @@ export function useFavoriteCount(): number | null {
     () => false,
   );
   return mounted ? ids.length : null;
+}
+
+const EMPTY_CHANNEL_IDS: Set<string> = new Set();
+
+/**
+ * お気に入り動画のチャンネル ID（= お気に入り VTuber とみなす）の読み取り専用フック。
+ * ids に含まれる ID の favoriteVideos[id].channelId（空文字は除く）の Set を返す。
+ * マウント前（SSR・ハイドレーション中）は空の Set を返す。
+ */
+export function useFavoriteChannelIds(): Set<string> {
+  const ids = useSyncExternalStore(subscribe, read, () => EMPTY);
+  const snapshots = useSyncExternalStore(
+    subscribe,
+    readSnapshots,
+    () => EMPTY_SNAPSHOTS,
+  );
+  const mounted = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
+  return useMemo(() => {
+    if (!mounted) return EMPTY_CHANNEL_IDS;
+    const out = new Set<string>();
+    for (const id of ids) {
+      const channelId = snapshots[id]?.channelId;
+      if (typeof channelId === "string" && channelId !== "") out.add(channelId);
+    }
+    return out;
+  }, [ids, snapshots, mounted]);
 }
