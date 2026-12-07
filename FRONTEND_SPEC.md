@@ -526,6 +526,11 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - `FavoritesList` は `ids` の順に、`/api/videos` の結果があればそれを、無ければ `snapshots[id]` を表示する。取得中・再取得中・API 失敗時も、前回の結果とスナップショットで表示を続ける。エラー文は全件出せないときだけ出す。
   - どちらにも無い ID が 1 件以上あるときは、一覧の上に `text-sm text-zinc-500` で「N 件の動画は情報を取得できませんでした（少し時間をおくと表示されます）」と、確認ダイアログ付きの「取得できない動画を削除」ボタンを出す。表示できる動画が 0 件でも出す。取得中は出さない。
   - `favoriteVideos` が無い既存の ID は、従来どおり API の結果で表示する。
+- FAV-2 実装済み: 「お気に入り VTuber」の登録機能は作らず、お気に入りにした動画のチャンネルをお気に入り VTuber とみなす。
+  - `useFavorites()` に `saveSnapshots(videos)` を追加した。`ids` に含まれ、まだ `favoriteVideos` に無い動画だけを追記する（既存の値は上書きしない。`concurrentViewers` は保存しない）。追記が 0 件なら書き込まず、イベントも出さない。
+  - 読み取り専用フック `useFavoriteChannelIds(): Set<string>` を追加した。`ids` に含まれる ID の `favoriteVideos[id].channelId`（空文字は除く）の Set を返す。`useMemo` で `ids` と `snapshots` が変わったときだけ作り直し、マウント前は空の Set を返す。
+  - `FavoritesList` は `/api/videos` の結果を受け取ったら `saveSnapshots(結果)` を呼ぶ。FAV-1 より前に登録したお気に入りも、一覧を一度開けばチャンネル情報が入る。
+  - `NewsList` は `useFavoriteChannelIds()` の結果を `hasFavoriteVtuber` に渡す。`♥ お気に入り` チップは該当 1 件以上のときだけ出し、お気に入りをすべて削除すると消える。
 
 ### 5.9 事務所選択
 - 初回の事務所選択画面は表示しない。フィルターから事務所・個別 VTuber を選択できる。

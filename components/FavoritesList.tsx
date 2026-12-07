@@ -11,7 +11,7 @@ type Status = "loading" | "error" | "ready";
 type FetchResult = { key: string; videos: Video[]; failed: boolean };
 
 export function FavoritesList() {
-  const { ids, snapshots, remove, clear } = useFavorites();
+  const { ids, snapshots, remove, clear, saveSnapshots } = useFavorites();
   // 前回の結果は ids が変わっても保持する（再取得中も表示を続けるため）
   const [result, setResult] = useState<FetchResult | null>(null);
 
@@ -26,7 +26,10 @@ export function FavoritesList() {
       )
       .then((v) => {
         if (ctrl.signal.aborted) return;
-        setResult({ key, videos: Array.isArray(v) ? v : [], failed: false });
+        const videos = Array.isArray(v) ? v : [];
+        setResult({ key, videos, failed: false });
+        // FAV-1 より前に登録したお気に入りにもチャンネル情報を入れる
+        saveSnapshots(videos);
       })
       .catch((e) => {
         if (ctrl.signal.aborted) return;
@@ -39,7 +42,7 @@ export function FavoritesList() {
         }));
       });
     return () => ctrl.abort();
-  }, [key]);
+  }, [key, saveSnapshots]);
 
   if (ids.length === 0) {
     return (
