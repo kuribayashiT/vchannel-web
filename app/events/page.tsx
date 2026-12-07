@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { connection } from "next/server";
 import { EventCalendar } from "@/components/EventCalendar";
 import { GcsFetchError, getEventList } from "@/lib/gcs";
@@ -9,6 +10,8 @@ export const metadata: Metadata = {
   title: "イベントカレンダー",
   alternates: { canonical: "/events" },
 };
+
+const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
 
 export default async function EventsPage() {
   await connection();
@@ -40,6 +43,22 @@ export default async function EventsPage() {
           イベントの読み込みに失敗しました。
         </p>
       )}
+
+      <section className="mt-10">
+        <h2 className="mb-3 text-base font-bold">月ごとの一覧</h2>
+        <ul className="flex flex-wrap gap-2">
+          {MONTHS.map((m) => (
+            <li key={m}>
+              <Link
+                href={`/events/month/${m}`}
+                className="inline-flex min-h-9 items-center rounded-full border border-zinc-200 px-3 text-xs text-zinc-600 hover:border-violet-400 dark:border-zinc-700 dark:text-zinc-300"
+              >
+                {m}月
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }

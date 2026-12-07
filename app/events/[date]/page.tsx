@@ -189,7 +189,7 @@ export default async function EventDatePage({ params }: PageProps) {
         }}
       />
 
-      <nav className="mb-6 flex items-center justify-between text-sm">
+      <nav className="mb-3 flex items-center justify-between text-sm">
         <Link href={`/events/${prev}`} className="text-blue-600 hover:underline dark:text-blue-400">
           ← 前日を見る
         </Link>
@@ -200,6 +200,15 @@ export default async function EventDatePage({ params }: PageProps) {
           翌日を見る →
         </Link>
       </nav>
+
+      <p className="mb-6 text-sm">
+        <Link
+          href={`/events/month/${parsed.month}`}
+          className="text-blue-600 hover:underline dark:text-blue-400"
+        >
+          {parsed.month}月の一覧を見る
+        </Link>
+      </p>
 
       <section className="mb-8">
         <h2 className="mb-2 text-base font-bold">誕生日</h2>

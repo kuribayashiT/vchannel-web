@@ -1,11 +1,13 @@
 ### 🚀 自動実装の成果
-- **タスク**: **QUAL-4. VTuber ページに「最近の活動」の文章を足し、中身のない「最新動画」欄は出さない**
+- **タスク**: **QUAL-5. 月ごとの「◯月生まれのVTuber一覧」ページを作る（`/events/month/1`〜`/events/month/12`）**
 - **変更したファイル**:
-  - `lib/vtuber-activity.ts`
-  - `app/vtuber/[channelId]/page.tsx`
-  - `components/VTuberTabs.tsx`
-- **仕様書の追記**: `### 5.4 VTuber`
-- **改善内容**: `lib/vtuber-activity.ts` を新規作成し、`summarizeRecentActivity` で直近30日の件数・配信数・最新1件を集計するようにした。
-VTuber 詳細ページの要約文の下に「最近の活動」の `<p>` を追加した。サーバーで描画し、30日以内の本数が 0 のときは出さない。
-`DetailView` の「最新動画」は動画が 0 件のとき見出しごと出さない。
-ビルドと型チェック、指定の 2 つの VTuber ページの HTML 確認は実行していない。
+  - `app/events/month/[month]/page.tsx`
+  - `app/events/month/[month]/loading.tsx`
+  - `app/sitemap.ts`
+  - `app/events/page.tsx`
+  - `app/events/[date]/page.tsx`
+- **仕様書の追記**: `### 6.1 SEO / AIO 方針（2026-11-09 策定）`
+- **改善内容**: 月別ページ `/events/month/1`〜`/events/month/12` を新規作成しました。`month` が 1〜12 の整数でなければ `notFound()` を返します。ページには h1、要約文、日ごとの h2 と VTuber 一覧、前月・翌月リンク、12 か月へのリンクを置いています。`generateMetadata` では、title・description・canonical を設定し、取得に失敗したときは title だけ返します。
+`app/sitemap.ts` に 12 の月ページ（`daily`・0.6）を追加し、catch 側のフォールバックにも入れました。`app/events/page.tsx` にはカレンダーの下の「月ごとの一覧」に 1〜12 月のリンクを置き、`app/events/[date]/page.tsx` には「{M}月の一覧を見る」を足しました。
+読み込み中表示のため `app/events/month/[month]/loading.tsx` も追加しています（`PageSkeleton` を `variant="list"`・`maxWidth="4xl"` で呼ぶだけです）。
+`npx tsc --noEmit` と `npm run build` は実行していません。
