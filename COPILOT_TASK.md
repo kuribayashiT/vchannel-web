@@ -111,7 +111,7 @@
     - `npx tsc --noEmit` がエラーなし。`npm run build` が成功する。
     - `curl -s https://www.vchannel.net/robots.txt` に `User-Agent: Googlebot` と `Disallow: /vtuber/*/opengraph-image` があり、同じグループに `/api/`・`/settings`・`/favorites`・`/admin`・`/chat?` の Disallow もある。
 
-- [ ] **QUAL-4. VTuber ページに「最近の活動」の文章を足し、中身のない「最新動画」欄は出さない**
+- [x] **QUAL-4. VTuber ページに「最近の活動」の文章を足し、中身のない「最新動画」欄は出さない**
   - **対象ファイル**:
     `lib/vtuber-activity.ts`（新規）
     `app/vtuber/[channelId]/page.tsx`

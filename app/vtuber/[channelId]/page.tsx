@@ -21,6 +21,7 @@ import {
 } from "@/lib/server-data";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { smallAvatar } from "@/lib/url";
+import { summarizeRecentActivity } from "@/lib/vtuber-activity";
 import { displayVtuberName } from "@/lib/vtuberName";
 import type { VTuberDetail, VTuberIndexItem } from "@/types";
 
@@ -51,6 +52,42 @@ const jstMonthDay = new Intl.DateTimeFormat("ja-JP", {
   month: "numeric",
   day: "numeric",
 });
+const jstMonthDayParts = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Tokyo",
+  month: "numeric",
+  day: "numeric",
+});
+
+/** JST の「M月D日」 */
+function formatJstMonthDay(date: Date): string {
+  const parts = jstMonthDayParts.formatToParts(date);
+  const month = parts.find((p) => p.type === "month")?.value ?? "";
+  const day = parts.find((p) => p.type === "day")?.value ?? "";
+  return `${month}月${day}日`;
+}
+
+/**
+ * 「最近の活動」の文章。直近 30 日に動画・配信がなければ null。
+ * 現在時刻を使うため、"use cache"（1 時間）の中で組み立てる。
+ */
+async function getCachedRecentActivityText(
+  channelId: string,
+  shown: string,
+): Promise<string | null> {
+  "use cache";
+  cacheLife("hours");
+  const detail = await getCachedVTuberDetail(channelId);
+  if (!detail) return null;
+  const activity = summarizeRecentActivity(detail.videos, new Date());
+  if (activity.count30d <= 0) return null;
+  const live =
+    activity.liveCount30d > 0 ? `（うち配信${activity.liveCount30d}本）` : "";
+  let text = `${shown}は直近30日間に${activity.count30d}本の動画・配信を公開しました${live}。`;
+  if (activity.latestAt && activity.latestTitle) {
+    text += `最新は${formatJstMonthDay(activity.latestAt)}の「${activity.latestTitle}」です。`;
+  }
+  return text;
+}
 
 async function getCachedOfficeMembers(
   office: string,
@@ -402,21 +439,32 @@ export default async function VTuberDetailPage({ params }: PageProps) {
   const pageTitle = buildTitle(detail, shown);
 
   const isPersonal = detail.office === "個人";
-  const [officeMembers, nearby, ranks, currentYear, relatedNews, threadNames] =
-    await Promise.all([
-      getCachedOfficeMembers(detail.office, detail.channelId, 12),
-      getCachedNearby(detail.channelId, isPersonal ? 12 : 24),
-      getCachedRanks(detail.channelId),
-      getCurrentJstYear(),
-      getCachedVTuberRelatedNews(detail.channelId, 5).catch((error) => {
-        console.error("Failed to load related news", error);
-        return null;
-      }),
-      getCachedThreadNames().catch((error) => {
-        console.error("Failed to load chat threads", error);
-        return null;
-      }),
-    ]);
+  const [
+    officeMembers,
+    nearby,
+    ranks,
+    currentYear,
+    relatedNews,
+    threadNames,
+    activityText,
+  ] = await Promise.all([
+    getCachedOfficeMembers(detail.office, detail.channelId, 12),
+    getCachedNearby(detail.channelId, isPersonal ? 12 : 24),
+    getCachedRanks(detail.channelId),
+    getCurrentJstYear(),
+    getCachedVTuberRelatedNews(detail.channelId, 5).catch((error) => {
+      console.error("Failed to load related news", error);
+      return null;
+    }),
+    getCachedThreadNames().catch((error) => {
+      console.error("Failed to load chat threads", error);
+      return null;
+    }),
+    getCachedRecentActivityText(detail.channelId, shown).catch((error) => {
+      console.error("Failed to build recent activity", error);
+      return null;
+    }),
+  ]);
   const hasBoard =
     threadNames !== null &&
     threadNames.includes(detail.office.trim().toLowerCase());
@@ -536,9 +584,16 @@ export default async function VTuberDetailPage({ params }: PageProps) {
           YouTube: {detail.name}
         </p>
       )}
-      <p className="mb-3 text-sm leading-7 text-zinc-700 dark:text-zinc-200">
+      <p
+        className={`${activityText ? "mb-2" : "mb-3"} text-sm leading-7 text-zinc-700 dark:text-zinc-200`}
+      >
         {buildSummary({ ...detail, name: shown }, ranks)}
       </p>
+      {activityText && (
+        <p className="mb-3 text-sm leading-7 text-zinc-700 dark:text-zinc-200">
+          {activityText}
+        </p>
+      )}
 
       {ranks && (
         <div className="mb-3">

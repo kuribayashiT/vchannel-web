@@ -1,11 +1,11 @@
 ### 🚀 自動実装の成果
-- **タスク**: **FAV-2. ニュースの「♥ お気に入り」絞り込みを、お気に入り動画の VTuber で動くようにする（FAV-1 の後に着手）**
+- **タスク**: **QUAL-4. VTuber ページに「最近の活動」の文章を足し、中身のない「最新動画」欄は出さない**
 - **変更したファイル**:
-  - `hooks/useFavorites.ts`
-  - `components/FavoritesList.tsx`
-  - `components/NewsList.tsx`
-- **仕様書の追記**: `### 5.8 お気に入り`
-- **改善内容**: お気に入り動画のチャンネルをお気に入り VTuber とみなし、ニュースの `♥ お気に入り` 絞り込みが動くようにしました。`npx tsc --noEmit` と `npm run build` は実行していません。
-- `hooks/useFavorites.ts`: `saveSnapshots(videos)` と `useFavoriteChannelIds()` を追加しました。
-- `components/FavoritesList.tsx`: `/api/videos` の結果を受け取ったら `saveSnapshots` を呼びます。
-- `components/NewsList.tsx`: `useFavoriteChannelIds()` の結果を `hasFavoriteVtuber` に渡します。
+  - `lib/vtuber-activity.ts`
+  - `app/vtuber/[channelId]/page.tsx`
+  - `components/VTuberTabs.tsx`
+- **仕様書の追記**: `### 5.4 VTuber`
+- **改善内容**: `lib/vtuber-activity.ts` を新規作成し、`summarizeRecentActivity` で直近30日の件数・配信数・最新1件を集計するようにした。
+VTuber 詳細ページの要約文の下に「最近の活動」の `<p>` を追加した。サーバーで描画し、30日以内の本数が 0 のときは出さない。
+`DetailView` の「最新動画」は動画が 0 件のとき見出しごと出さない。
+ビルドと型チェック、指定の 2 つの VTuber ページの HTML 確認は実行していない。
