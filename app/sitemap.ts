@@ -36,6 +36,14 @@ function staticEntries(): MetadataRoute.Sitemap {
   }));
 }
 
+function monthEntries(): MetadataRoute.Sitemap {
+  return Array.from({ length: 12 }, (_, i) => ({
+    url: `${SITE_URL}/events/month/${i + 1}`,
+    changeFrequency: "daily" as const,
+    priority: 0.6,
+  }));
+}
+
 function guideEntries(): MetadataRoute.Sitemap {
   return getAllGuides().map((guide) => ({
     url: `${SITE_URL}/guide/${guide.slug}`,
@@ -105,10 +113,12 @@ async function eventDateEntries(): Promise<MetadataRoute.Sitemap> {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages = staticEntries();
+  const months = monthEntries();
   const guides = guideEntries();
   try {
     const all = [
       ...staticPages,
+      ...months,
       ...guides,
       ...(await reportEntries()),
       ...(await eventDateEntries()),
@@ -118,6 +128,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return all.slice(0, SITEMAP_PAGE_SIZE);
   } catch {
     // 取得失敗時は誕生日・記念日ページを含めない（薄いページを載せないため）
-    return [...staticPages, ...guides];
+    return [...staticPages, ...months, ...guides];
   }
 }

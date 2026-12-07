@@ -126,7 +126,7 @@
     - 動画データのある VTuber（例: `/vtuber/UC1DCedRgGHBdm81E1llLhOQ`）の HTML に「直近30日間に」の文が含まれる。
     - 動画データのない VTuber（例: `/vtuber/UCWRgyZ7sllnMwli-9IeouTQ`）の HTML に「動画データがありません」が含まれない。
 
-- [ ] **QUAL-5. 月ごとの「◯月生まれのVTuber一覧」ページを作る（`/events/month/1`〜`/events/month/12`）**
+- [x] **QUAL-5. 月ごとの「◯月生まれのVTuber一覧」ページを作る（`/events/month/1`〜`/events/month/12`）**
   - **対象ファイル**:
     `app/events/month/[month]/page.tsx`（新規）
     `app/sitemap.ts`
