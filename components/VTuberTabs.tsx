@@ -298,25 +298,21 @@ export function DetailView({ detail: d }: { detail: VTuberDetail }) {
 
       <AffiliateLinks keyword={`${d.name} グッズ`} />
 
-      <section>
-        <h3 className="mb-2 font-bold">最新動画</h3>
-        {latestVideoTitle && (
-          <p className="mb-2 text-sm text-zinc-600 dark:text-zinc-300">
-            最新動画: {latestVideoTitle}
-          </p>
-        )}
-        {d.videos.length === 0 ? (
-          <p className="py-6 text-center text-sm text-zinc-500">
-            動画データがありません
-          </p>
-        ) : (
+      {d.videos.length > 0 && (
+        <section>
+          <h3 className="mb-2 font-bold">最新動画</h3>
+          {latestVideoTitle && (
+            <p className="mb-2 text-sm text-zinc-600 dark:text-zinc-300">
+              最新動画: {latestVideoTitle}
+            </p>
+          )}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {d.videos.map((v) => (
               <VideoCard key={v.videoId} v={v} />
             ))}
           </div>
-        )}
-      </section>
+        </section>
+      )}
     </div>
   );
 }

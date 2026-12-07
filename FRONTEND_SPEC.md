@@ -452,6 +452,9 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - カードは `rounded-xl border border-zinc-200 bg-white p-3`（ダーク対応）。`Target`（16px）＋`次の節目`、本文 `登録者数{節目}人まで、あと{N}人`、violet の進捗バー（`role="progressbar"`、直前の節目から次の節目までの達成率）、目安の文（日数差・1日あたりの増加・`{年}年{月}月ごろ（約{days}日後）`・`あくまで目安です。`）を表示する。推定できないとき（横ばい・減少・7 日未満・730 日超）は何も出さない。
   - 事務所公式チャンネル（`officeFlg === true`）のページには出さない。
   - 「よくある質問」に、推定できるときだけ `{name}のYouTube登録者数が{節目}人になるのはいつ？`（回答は `直近{日数差}日の増加ペースが続いた場合、{年}年{月}月ごろの見込みです（目安）。`）を 1 項目追加する（FAQPage の JSON-LD は追加しない）。カードと FAQ の `eta` は同じ値を使う。
+- **最近の活動の文章と「最新動画」欄の出し分け（QUAL-4）**: `lib/vtuber-activity.ts` の純粋関数 `summarizeRecentActivity(videos, now)` が `{ count30d, liveCount30d, latestAt, latestTitle }` を返す。日時は `actualStartTime` → `publishedAt` → `scheduledStartTime` の順で最初に有効なものを使い、`now` より未来の日時は数えない。`count30d` は `now` から 30 日以内の件数、`liveCount30d` はそのうち `actualStartTime` が有効なもの。
+  - `/vtuber/[channelId]` は、要約文（`buildSummary`）の下に `<p>` で「{名前}は直近30日間に{count30d}本の動画・配信を公開しました（うち配信{liveCount30d}本）。最新は{M月D日}の「{latestTitle}」です。」を出す。`count30d` が 0 のときは出さない。`liveCount30d` が 0 のときは「（うち配信…）」を省く。日付は JST。現在時刻を使うため `"use cache"`（`cacheLife("hours")`）の関数の中で組み立て、サーバーで描画して HTML に含める。
+  - `DetailView` の「最新動画」の `<section>` は、`videos.length === 0` のとき見出しごと出さない（`動画データがありません` の表示は廃止）。
 
 ### 5.5 ランキング（3 カテゴリのタブ）
 1. **週間同時視聴者数**（見出し `MM/dd 〜 MM/ddの同時視聴者数`＝今日から 6 日前〜今日、`weeklyLiveViewRanking.json`）
