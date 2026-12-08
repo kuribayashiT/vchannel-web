@@ -38,8 +38,12 @@ function monthLabel(month: string): string {
   return `${year}年${value}月`;
 }
 
-function formattedDate(ymd: string | null): string {
-  return ymd ?? "記録なし";
+/** YYYY-MM-DD（JST の暦日）を `M月D日` にする。不正なら null */
+function monthDayLabel(ymd: string | null): string | null {
+  if (!ymd) return null;
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd);
+  if (!match) return null;
+  return `${Number(match[2])}月${Number(match[3])}日`;
 }
 
 export default async function MonthlyReportPage({ params }: PageProps) {
@@ -47,6 +51,11 @@ export default async function MonthlyReportPage({ params }: PageProps) {
   const { month: currentMonth, date } = await getCurrentReportContext();
   const report = await getMonthlyReport(month, currentMonth, date);
   if (!report) notFound();
+
+  const fromLabel = monthDayLabel(report.dataFrom);
+  const throughLabel = monthDayLabel(report.dataThrough);
+  const periodLabel =
+    fromLabel && throughLabel ? `${fromLabel}〜${throughLabel}` : null;
 
   const commentHtml = getReportComment(month);
   const articleUrl = `${SITE_URL}/reports/${month}`;
@@ -95,8 +104,8 @@ export default async function MonthlyReportPage({ params }: PageProps) {
               : "公開データをもとに、月内のVTuberの活動を振り返ります。"}
           </p>
           <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
-            データ確認日：{formattedDate(report.dataThrough)} ・ 運営者：
-            {OPERATOR_NAME}
+            {periodLabel && <>集計期間：{periodLabel} ・ </>}
+            運営者：{OPERATOR_NAME}
           </p>
         </header>
 
