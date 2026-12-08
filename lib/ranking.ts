@@ -244,7 +244,11 @@ export function buildGrowthItems(
   return { week: w, month: m };
 }
 
-/** 指定した暦月の登録者増加を、月初前と月内の最新スナップショットで集計する */
+/**
+ * 指定した暦月の登録者増加を集計する。
+ * 基準は月初より前の最新の点。無いチャンネルは、その月の最初の点を基準にする
+ * （その月に 2 点以上あり、基準の日付が終わりの点より前であること）。
+ */
 export function buildCalendarMonthGrowth(
   transitions: SubscriberTransitionMap,
   master: YoutubeSubscriberRankingItem[],
@@ -278,31 +282,45 @@ export function buildCalendarMonthGrowth(
   const info = new Map(master.map((item) => [item.channelId, item]));
   const items: SubscriberGrowthItem[] = [];
   let latest = "";
+  let usedPreMonthBase = false;
+  let earliestBase = "";
 
   for (const [channelId, points] of Object.entries(transitions)) {
     const meta = info.get(channelId);
     if (!meta) continue;
 
     let baseIndex = -1;
+    let firstIndex = -1;
     let endIndex = -1;
     for (let i = 0; i < points.length; i += 1) {
       const date = points[i].date;
       if (date < monthStart) baseIndex = i;
       else if (date <= endDate) {
+        if (firstIndex < 0) firstIndex = i;
         endIndex = i;
         if (date > latest) latest = date;
       }
     }
-    if (baseIndex < 0 || endIndex < 0) continue;
+    if (endIndex < 0) continue;
 
-    const base = points[baseIndex];
     const end = points[endIndex];
-    if (
-      ymdToMs(monthStart) - ymdToMs(base.date) >
-      MAX_MONTH_BASELINE_GAP_DAYS * DAY_MS
-    ) {
-      continue;
+    const hasPreMonthBase = baseIndex >= 0;
+    let startIndex: number;
+    if (hasPreMonthBase) {
+      if (
+        ymdToMs(monthStart) - ymdToMs(points[baseIndex].date) >
+        MAX_MONTH_BASELINE_GAP_DAYS * DAY_MS
+      ) {
+        continue;
+      }
+      startIndex = baseIndex;
+    } else {
+      if (firstIndex < 0 || firstIndex >= endIndex) continue;
+      if (points[firstIndex].date >= end.date) continue;
+      startIndex = firstIndex;
     }
+
+    const base = points[startIndex];
     const growth = end.count - base.count;
     if (growth <= 0) continue;
 
@@ -314,13 +332,15 @@ export function buildCalendarMonthGrowth(
       current: end.count,
       growth,
       rate: base.count > 0 ? (growth / base.count) * 100 : 0,
-      spark: points.slice(baseIndex, endIndex + 1).map((point) => point.count),
+      spark: points.slice(startIndex, endIndex + 1).map((point) => point.count),
     });
+    if (hasPreMonthBase) usedPreMonthBase = true;
+    if (!earliestBase || base.date < earliestBase) earliestBase = base.date;
   }
 
   items.sort(byGrowth);
   return {
-    from: monthStart,
+    from: usedPreMonthBase || !earliestBase ? monthStart : earliestBase,
     to: latest,
     items,
   };

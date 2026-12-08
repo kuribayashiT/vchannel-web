@@ -817,6 +817,11 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 - 掲示板は NG ワードで投稿・表示を制限し、通報リンクを付ける。掲示板には広告を置かない。
 - AdSense 審査用のサイト確認は実装済み（ADS-9）。`app/layout.tsx` の共通 `metadata.other["google-adsense-account"]` と `public/ads.txt` を維持する。
 - AdSense の広告スクリプト（`adsbygoogle.js`）と広告枠は、審査合格後に ADS-10 で導入する。
+- 過去の月は `content/reports/YYYY-MM.json` の保存データで表示する。推移データは 30 日分しか残らないため。
+  - `getMonthlyReport` は `month < asOfMonth` かつ JSON があれば計算せずその内容を返す（`isCurrentMonth: false`、`dataFrom` が無ければ `null`）。JSON が壊れていれば計算する。
+  - `getReportMonths` は今月と `content/reports/*.json` がある月だけを返す。データのない過去の月は一覧・sitemap に出ず、URL は 404 になる。
+  - `MonthlyReport.dataFrom`（YYYY-MM-DD）を追加し、ページでは `集計期間：M月D日〜M月D日` と表示する（`dataFrom` と `dataThrough` のどちらかが `null` なら表示しない）。
+  - `buildCalendarMonthGrowth` は、月初より前の点がないチャンネルはその月の最初の点を基準にする（月内に 2 点以上必要）。`from` は月初より前の基準を使ったチャンネルがあれば月初、なければ実際に使った基準のうち最も早い日付。`MAX_MONTH_BASELINE_GAP_DAYS` の判定は月初より前の基準を使うときだけ行う。
 
 ## 7. SPEC.md との差異（コード基準）
 1. 下部ナビは 4 項目（ランキングは画面内タブバー）。SPEC.md は 5 タブ。

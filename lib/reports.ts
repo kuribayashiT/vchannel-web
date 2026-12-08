@@ -1,10 +1,10 @@
 import "server-only";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { cacheLife } from "next/cache";
 import { marked } from "marked";
 import { getCachedSortedEventsMapByDateSlug } from "@/lib/events-data";
-import { getSubscriberTransitionList, getWeeklyLiveViewRanking } from "@/lib/gcs";
+import { getWeeklyLiveViewRanking } from "@/lib/gcs";
 import { getCalendarMonthGrowth } from "@/lib/growth-data";
 import { eventLabel, formatDateSlug, todayJstParts } from "@/lib/events";
 import { getCachedVTuberPageData } from "@/lib/server-data";
@@ -33,6 +33,8 @@ export type MonthlyReport = {
   birthdays: number;
   debutAnniversaries: number;
   eventPeople: ReportEventPerson[];
+  /** 集計の開始日（YYYY-MM-DD） */
+  dataFrom: string | null;
   dataThrough: string | null;
 };
 
@@ -66,10 +68,6 @@ export async function getCurrentReportContext(): Promise<{
   return { month: currentReportMonth(), date: todayReportDate() };
 }
 
-function monthOfDate(ymd: string): string {
-  return `${ymd.slice(0, 4)}-${ymd.slice(4, 6)}`;
-}
-
 function isValidDate(ymd: string): boolean {
   if (!/^\d{8}$/.test(ymd)) return false;
   const date = new Date(
@@ -82,6 +80,53 @@ function isValidDate(ymd: string): boolean {
   );
 }
 
+function reportsDir(): string {
+  return path.join(process.cwd(), "content", "reports");
+}
+
+function ymdToDashed(ymd: string): string | null {
+  return ymd
+    ? `${ymd.slice(0, 4)}-${ymd.slice(4, 6)}-${ymd.slice(6, 8)}`
+    : null;
+}
+
+/** 保存済みレポート（content/reports/YYYY-MM.json）を読む。無い・壊れていれば null */
+function readSavedReport(month: string): MonthlyReport | null {
+  const filename = path.join(reportsDir(), `${month}.json`);
+  try {
+    if (!existsSync(filename)) return null;
+    const data: unknown = JSON.parse(readFileSync(filename, "utf8"));
+    if (!data || typeof data !== "object" || Array.isArray(data)) return null;
+    const r = data as Record<string, unknown>;
+    if (
+      typeof r.title !== "string" ||
+      !Array.isArray(r.growth) ||
+      !Array.isArray(r.officeGrowth) ||
+      !Array.isArray(r.liveVideos) ||
+      !Array.isArray(r.eventPeople) ||
+      typeof r.birthdays !== "number" ||
+      typeof r.debutAnniversaries !== "number"
+    ) {
+      return null;
+    }
+    return {
+      month,
+      title: r.title,
+      isCurrentMonth: false,
+      growth: r.growth as SubscriberGrowthItem[],
+      officeGrowth: r.officeGrowth as MonthlyReport["officeGrowth"],
+      liveVideos: r.liveVideos as Video[],
+      birthdays: r.birthdays,
+      debutAnniversaries: r.debutAnniversaries,
+      eventPeople: r.eventPeople as ReportEventPerson[],
+      dataFrom: typeof r.dataFrom === "string" ? r.dataFrom : null,
+      dataThrough: typeof r.dataThrough === "string" ? r.dataThrough : null,
+    };
+  } catch {
+    return null;
+  }
+}
+
 export async function getReportMonths(asOfMonth: string): Promise<string[]> {
   "use cache";
   cacheLife("hours");
@@ -89,14 +134,19 @@ export async function getReportMonths(asOfMonth: string): Promise<string[]> {
     throw new Error(`Invalid report month: ${asOfMonth}`);
   }
 
-  const transitions = await getSubscriberTransitionList();
   const months = new Set<string>([asOfMonth]);
-  for (const points of Object.values(transitions)) {
-    for (const point of points) {
-      if (!isValidDate(point.date)) continue;
-      const month = monthOfDate(point.date);
-      if (month <= asOfMonth) months.add(month);
+  try {
+    const dir = reportsDir();
+    if (existsSync(dir)) {
+      for (const file of readdirSync(dir)) {
+        const match = /^(\d{4}-\d{2})\.json$/.exec(file);
+        if (!match) continue;
+        const month = match[1];
+        if (parseMonth(month) && month <= asOfMonth) months.add(month);
+      }
     }
+  } catch {
+    // 読み込めなければ今月だけにする
   }
   return [...months].sort((a, b) => b.localeCompare(a));
 }
@@ -213,6 +263,13 @@ export async function getMonthlyReport(
   cacheLife("hours");
   const parsed = parseMonth(month);
   if (!parsed || month > asOfMonth || !isValidDate(asOfDate)) return null;
+
+  // 過去の月は保存データがあればそのまま返す（推移データは 30 日分しか残らないため）
+  if (month < asOfMonth) {
+    const saved = readSavedReport(month);
+    if (saved) return saved;
+  }
+
   if (!(await getReportMonths(asOfMonth)).includes(month)) return null;
 
   const [growthPeriod, weeklyVideos, eventsByDate, pageData] =
@@ -238,9 +295,8 @@ export async function getMonthlyReport(
     officeGrowth: getOfficeGrowth(growth),
     liveVideos: getMonthlyLiveVideos(weeklyVideos, month),
     ...events,
-    dataThrough: growthPeriod.to
-      ? `${growthPeriod.to.slice(0, 4)}-${growthPeriod.to.slice(4, 6)}-${growthPeriod.to.slice(6, 8)}`
-      : null,
+    dataFrom: ymdToDashed(growthPeriod.from),
+    dataThrough: ymdToDashed(growthPeriod.to),
   };
 }
 
