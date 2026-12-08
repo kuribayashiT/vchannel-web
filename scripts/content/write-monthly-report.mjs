@@ -206,7 +206,15 @@ async function main() {
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   const marker = `<!-- auto-generated: dataThrough=${fetched.report.dataThrough} -->`;
   fs.writeFileSync(outFile, `${marker}\n${markdown}\n`, "utf8");
-  console.log(`✅ ${outFile} を書きました。\n\n${markdown}`);
+  // 登録者数の推移は直近 30 日分しか残らないため、月が終わると伸びの表を作り直せない。
+  // 文章と同じ時点の数字を保存しておき、過去の月はこれを表示する（REPORT-1）。
+  const snapshotFile = path.join("content", "reports", `${month}.json`);
+  fs.writeFileSync(
+    snapshotFile,
+    `${JSON.stringify({ ...fetched.report, isCurrentMonth: false }, null, 2)}\n`,
+    "utf8",
+  );
+  console.log(`✅ ${outFile} と ${snapshotFile} を書きました。\n\n${markdown}`);
 }
 
 export { slimReport, validate };

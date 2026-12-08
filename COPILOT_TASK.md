@@ -65,7 +65,7 @@
 
 ### 🏷 P0-BRAND: サイト名で検索したときに見つけてもらう（2026-12-08 追加・**最優先**）
 
-- [ ] **BRAND-1. 構造化データで「Vちゃんねる」のサイトと iOS アプリを結びつける**（2026-12-08 追加・小粒なので次の未完了タスクより先に着手）
+- [x] **BRAND-1. 構造化データで「Vちゃんねる」のサイトと iOS アプリを結びつける**（2026-12-08 追加・小粒なので次の未完了タスクより先に着手）
   - **背景**: Google で「Vちゃんねる VTuber」と検索すると、App Store のアプリは 1 位に出るが、サイト（www.vchannel.net）は出てこない。手動による対策・セキュリティの問題はなし（2026-12-08 運営者が確認）。サイトの Organization にロゴとアプリへのつながり（`sameAs`）がなく、Google がサイトとアプリを同じ「Vちゃんねる」だと結びつけにくい。
   - **対象ファイル**:
     `app/layout.tsx`
@@ -79,6 +79,72 @@
     - `npx tsc --noEmit` がエラーなし。`npm run build` が成功する。
     - `curl -s https://www.vchannel.net/` の JSON-LD に `"sameAs":["https://apps.apple.com/jp/app/id1611900581"]` と `"logo":"https://www.vchannel.net/logo.png"` が含まれる。
     - `FRONTEND_SPEC.md` の 6.1 に「Organization の logo と sameAs（iOS アプリ）」を追記している。
+
+---
+
+### 💰 P0-ADSENSE3: AdSense 審査で「中身の薄い・壊れた」ページに見えるところをなくす（2026-12-08 追加・**最優先。BRAND-1 の次に着手。REPORT-1 → ADS3-1 → OFFICE-1 の順**）
+
+> **背景**: 競合の data.vmato.jp も VTuber ページは約 1,200 字のテンプレートだが、AdSense は `vmato.jp`（大きなメディア）のサブドメインとして通っているとみられ、同じ条件では比べられない。Vちゃんねるは独自ドメインで、ページそのものの中身で審査を通す必要がある。調べたところ、**月間レポートの過去の月（2026-06〜11）は「登録者の伸び」の表がすべて消え、「データ確認日：記録なし」と表示されている**。登録者数の推移（`youtubeSubscriberCountTransitionList.json`）は直近 30 日分しか残らないため、月が終わると「月初より前の値」がなくなり、伸びを計算できない。11 月分の編集部コメントも 12/1 の自動作成で「データが空」としてスキップされ、11/20 時点の「月の途中までの値として表をご覧ください」が残ったまま（表はない）。審査では「壊れたレポート」に見える。PM 側で、月報の自動作成時にその月のデータを `content/reports/YYYY-MM.json` に保存するようにした（`scripts/content/write-monthly-report.mjs`）。
+
+- [ ] **REPORT-1. 月間レポートを、保存したデータで表示する。月初でも伸びを計算できるようにする**
+  - **対象ファイル**:
+    `lib/ranking.ts`
+    `lib/reports.ts`
+    `app/reports/[month]/page.tsx`
+  - **仕様**:
+    - `lib/ranking.ts` の `buildCalendarMonthGrowth`: 月初より前の点（`baseIndex`）がないチャンネルは、**その月の最初の点**を基準にする（その月に 2 点以上あり、基準の点が終わりの点より前の日付であること）。返り値の `from` は、月初より前の基準を使ったチャンネルが 1 つでもあれば今まで通り `monthStart`、なければ実際に使った基準の日付のうち最も早いもの（YYYYMMDD）にする。`MAX_MONTH_BASELINE_GAP_DAYS` の判定は、月初より前の基準を使うときだけ行う。
+    - `lib/reports.ts`:
+      - `MonthlyReport` に `dataFrom: string | null`（YYYY-MM-DD）を追加し、`getMonthlyReport` で `growthPeriod.from` から作る（`dataThrough` と同じ形式）。
+      - `content/reports/{month}.json` があり、かつ `month < asOfMonth`（過去の月）なら、計算せずにその JSON を `MonthlyReport` として返す（`isCurrentMonth: false`。JSON に `dataFrom` がなければ `null`）。読み込みは `getReportComment` と同じく `fs` で行い、JSON が壊れていたら今まで通り計算する。
+      - `getReportMonths`: 返す月を「`asOfMonth`（今月）」と「`content/reports/*.json` がある月」だけにする。推移データから月を集める処理はやめる（データのない過去の月がレポート一覧・sitemap に出なくなり、その URL は `getMonthlyReport` が `null` を返して 404 になる）。
+    - `app/reports/[month]/page.tsx`: 「データ確認日：{日付}」を「集計期間：{M月D日}〜{M月D日}」に変える（`dataFrom` と `dataThrough` から。JST）。どちらかが `null` のときは「集計期間」の表示自体を出さない（「記録なし」と出さない）。
+  - **完了条件**:
+    - `npx tsc --noEmit` がエラーなし。`npm run build` が成功する。
+    - 本番の `https://www.vchannel.net/reports/2026-12` に「集計期間：」が出て、「記録なし」が含まれない。
+    - `https://www.vchannel.net/reports/2026-07` が 404 になり、`/sitemap.xml` に `/reports/2026-06`〜`/reports/2026-10` が含まれない。
+    - `FRONTEND_SPEC.md` の月間レポートの節に「過去の月は `content/reports/YYYY-MM.json` の保存データで表示する。推移データは 30 日分しか残らないため」と追記している。
+
+- [ ] **ADS3-1. データの出どころと更新日を、データのページに明記する**
+  - **対象ファイル**:
+    `components/DataSourceNote.tsx`（新規）
+    `app/vtuber/[channelId]/page.tsx`
+    `app/ranking/page.tsx`
+    `app/events/month/[month]/page.tsx`
+  - **仕様**:
+    - `components/DataSourceNote.tsx`（Server Component）: props は `updatedAt?: string`（YYYY-MM-DD または YYYYMMDD）。小さめの文字（`text-xs text-zinc-500`）で、見出し「データについて」（h2）と次の文を出す。
+      - 「登録者数・再生数などは、YouTube Data API で取得できる公開データをもとに、Vちゃんねるが毎日集計しています。YouTube の登録者数は概数で公開されるため、実際の人数と少し異なることがあります。」
+      - `updatedAt` があれば「最終更新：{YYYY年M月D日}」。
+      - 「掲載内容に誤りがあれば、[お問い合わせ](/contact)からお知らせください。集計の考え方は[このサイトについて](/about)にまとめています。」（リンクは `next/link`）
+    - `app/vtuber/[channelId]/page.tsx`: ページの最下部（FAQ の後）に置く。`updatedAt` は推移データの最新日付（`detail.transition` の最後の `date`）。
+    - `app/ranking/page.tsx`: ランキングの下に置く（`updatedAt` は渡せる値があれば渡す。なければ省略）。
+    - `app/events/month/[month]/page.tsx`: ページの下部に置く（`updatedAt` は省略）。
+  - **完了条件**:
+    - `npx tsc --noEmit` がエラーなし。`npm run build` が成功する。
+    - `/vtuber/UC1DCedRgGHBdm81E1llLhOQ`・`/ranking`・`/events/month/12` の HTML に「YouTube Data API で取得できる公開データ」が含まれる。
+
+- [ ] **OFFICE-1. 事務所ごとのページ（`/office/{officeKey}`）を作る**
+  - **対象ファイル**:
+    `lib/office-data.ts`（新規）
+    `app/office/[officeKey]/page.tsx`（新規）
+    `app/sitemap.ts`
+    `app/vtuber/[channelId]/page.tsx`
+  - **背景**: 「にじさんじ 登録者数 ランキング」のように事務所単位で探す人は多く、競合（ユーザーローカル `/office/nijisanji`、ぶいまと `/groups`）も事務所ページを持っている。Vちゃんねるは `/vtuber` の一覧の中で事務所を絞り込めるだけで、事務所ごとの URL がない。
+  - **仕様**:
+    - `lib/office-data.ts`: `"use cache"`・`cacheLife("hours")` の `getOffices(): Promise<OfficeSummary[]>` を作る。`getVTuberIndexRaw()`（`lib/gcs.ts`）を `normalizeVTuber` で正規化し、`officeKey` が空でないものを `officeKey` でまとめる。事務所の公式チャンネル（`officeFlg`）はメンバーから除く。`OfficeSummary` は `{ officeKey, name, members, totalSubscribers }`。`name` はそのグループで最も多い `office` の値、`members` は登録者数の降順（`channelId`・`name`・`thumbnail`・`subscriberCount`・`debut`）。メンバーが 5 人以上の事務所だけを返し、`totalSubscribers` の降順に並べる。`getOfficeKeyByName(office: string): Promise<string | null>` も export する。
+    - `app/office/[officeKey]/page.tsx`（Server Component）: `getOffices()` にない `officeKey` は `notFound()`。
+      - h1: `{name}所属VTuber一覧・登録者数ランキング`
+      - h1 の下の要約文（サーバーで描画）:「Vちゃんねるに掲載している{name}のVTuberは{人数}人で、YouTube登録者数の合計は約{合計（formatCompact）}人です。登録者数がもっとも多いのは{1位}（{登録者数}）で、{2位}、{3位}が続きます。」デビュー日がわかるメンバーがいれば「いちばん最近デビューしたのは{名前}（{YYYY年M月D日}）です。」を足す。名前は `displayVtuberName`。
+      - 表（`<table>`）: 順位・名前（`/vtuber/{channelId}` へのリンク、アイコン付き）・登録者数・デビュー日（なければ「—」）。全メンバーを出す。
+      - 下部に「ほかの事務所」として、`getOffices()` の上位 20 件（自分以外）へのリンク。
+      - `generateMetadata`: title `{name}のVTuber登録者数ランキング（{人数}人）`、description は要約文の 1 文目、`alternates.canonical` は `/office/{officeKey}`。
+      - パンくず（ホーム › VTuber › {name}）を他のページと同じ見た目で出す。スタイルは `app/events/month/[month]/page.tsx` に合わせる。
+    - `app/sitemap.ts`: `getOffices()` の全事務所を `changeFrequency: "daily"`・`priority: 0.6` で追加する（取得に失敗したら入れない）。
+    - `app/vtuber/[channelId]/page.tsx`: 事務所名を表示している所（要約文の近くか、パンくず）に、`getOfficeKeyByName(detail.office)` が見つかれば `/office/{officeKey}` へのリンク「{事務所名}のVTuber一覧」を足す。見つからなければ何も足さない。
+  - **完了条件**:
+    - `npx tsc --noEmit` がエラーなし。`npm run build` が成功する。
+    - `https://www.vchannel.net/office/nijisanji`（または `getOffices()` にあるにじさんじの `officeKey`）が 200 で、h1・要約文・`<table>` が含まれる。存在しない `officeKey` は 404。
+    - sitemap に `/office/` の URL が含まれる。
+    - `FRONTEND_SPEC.md` の 6.1 に事務所ページの URL と、5 人以上の事務所だけ作ることを追記している。
 
 ---
 

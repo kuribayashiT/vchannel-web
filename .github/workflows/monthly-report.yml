@@ -83,7 +83,9 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: auto-monthly-report
-          add-paths: content/reports/*.md
+          add-paths: |
+            content/reports/*.md
+            content/reports/*.json
           title: '📝 月報コメントの自動作成 (${{ steps.write.outputs.file }})'
           commit-message: 'content(auto): 月報の編集部コメントを自動作成 (${{ steps.write.outputs.file }})'
           body: |
