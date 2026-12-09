@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import { Suspense } from "react";
+import { DataSourceNote } from "@/components/DataSourceNote";
 import { RakutenMotionWidget } from "@/components/RakutenMotionWidget";
 import { RankingTabs } from "@/components/RankingTabs";
 import { ReadingLinks } from "@/components/ReadingLinks";
@@ -165,6 +166,7 @@ export default async function RankingPage({ searchParams }: PageProps) {
           ランキングの読み込みに失敗しました。
         </p>
       )}
+      <DataSourceNote />
       <RakutenMotionWidget />
       <p className="mt-6 text-right text-xs text-zinc-500">
         最終更新: {updatedAt}
