@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DataSourceNote } from "@/components/DataSourceNote";
 import { allDateSlugs, parseDateSlug, pad2 } from "@/lib/events";
 import { getCachedSortedEventsMapByDateSlug } from "@/lib/events-data";
 import { GcsFetchError } from "@/lib/gcs";
@@ -246,6 +247,8 @@ export default async function EventMonthPage({ params }: PageProps) {
           ))}
         </ul>
       </section>
+
+      <DataSourceNote />
     </main>
   );
 }

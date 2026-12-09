@@ -104,7 +104,7 @@
     - `https://www.vchannel.net/reports/2026-07` が 404 になり、`/sitemap.xml` に `/reports/2026-06`〜`/reports/2026-10` が含まれない。
     - `FRONTEND_SPEC.md` の月間レポートの節に「過去の月は `content/reports/YYYY-MM.json` の保存データで表示する。推移データは 30 日分しか残らないため」と追記している。
 
-- [ ] **ADS3-1. データの出どころと更新日を、データのページに明記する**
+- [x] **ADS3-1. データの出どころと更新日を、データのページに明記する**
   - **対象ファイル**:
     `components/DataSourceNote.tsx`（新規）
     `app/vtuber/[channelId]/page.tsx`

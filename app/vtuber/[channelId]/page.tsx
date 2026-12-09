@@ -3,6 +3,7 @@ import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { PenLine } from "lucide-react";
+import { DataSourceNote } from "@/components/DataSourceNote";
 import { MilestoneForecast } from "@/components/MilestoneForecast";
 import { NewsExternalLink } from "@/components/NewsExternalLink";
 import { RankChips } from "@/components/RankChips";
@@ -787,6 +788,8 @@ export default async function VTuberDetailPage({ params }: PageProps) {
           </div>
         </dl>
       </section>
+
+      <DataSourceNote updatedAt={latest?.date} />
     </main>
   );
 }

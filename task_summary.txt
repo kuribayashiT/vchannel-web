@@ -1,15 +1,11 @@
 ### 🚀 自動実装の成果
-- **タスク**: **REPORT-1. 月間レポートを、保存したデータで表示する。月初でも伸びを計算できるようにする**
+- **タスク**: **ADS3-1. データの出どころと更新日を、データのページに明記する**
 - **変更したファイル**:
-  - `lib/ranking.ts`
-  - `lib/reports.ts`
-  - `app/reports/[month]/page.tsx`
-- **仕様書の追記**: `### 6.2 AdSense 審査対応の方針（2026-11-17 策定）`
-- **改善内容**: `buildCalendarMonthGrowth` は、月初より前の点がないチャンネルについて、その月の最初の点を基準にして伸びを計算するようにしました。`from` は仕様どおり決めています。
-`lib/reports.ts` には `dataFrom` を追加しました。過去の月は `content/reports/{month}.json` があればその内容を返します（JSON が壊れていれば計算に切り替えます）。`getReportMonths` は今月と JSON がある月だけを返します。
-月間レポートのページは「データ確認日」を「集計期間：M月D日〜M月D日」に変えました。`dataFrom` と `dataThrough` のどちらかが `null` なら表示しません。
-`npx tsc --noEmit` と `npm run build` は実行しておらず、本番 URL（`/reports/2026-12`・`/reports/2026-07`・`/sitemap.xml`）も確認していません。
-
-仕様に書かれていない点が 2 つあります。
-- `from` の判定に使うのは、実際に伸びが出た（増加数が 1 以上の）チャンネルだけです。
-- 月初より前の点があっても `MAX_MONTH_BASELINE_GAP_DAYS` を超えて離れているチャンネルは、従来どおり除外し、その月の最初の点には切り替えません。
+  - `components/DataSourceNote.tsx`
+  - `app/vtuber/[channelId]/page.tsx`
+  - `app/ranking/page.tsx`
+  - `app/events/month/[month]/page.tsx`
+- **仕様書の追記**: `### 5.4 VTuber`
+- **改善内容**: `components/DataSourceNote.tsx`（Server Component）を新規作成しました。見出し「データについて」、データの出どころの説明、最終更新日、お問い合わせ・このサイトについてへのリンクを表示します。
+VTuber 詳細ページ（FAQ の後、`updatedAt` は推移データの最新日付）、ランキングページ（ランキングの下）、月ごとのイベントページ（ページ下部）に配置しました。ランキングページには、データそのものの更新日として渡せる値がないため `updatedAt` を渡していません。
+`npx tsc --noEmit` と `npm run build` は実行していません。
