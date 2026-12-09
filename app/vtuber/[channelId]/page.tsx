@@ -14,6 +14,7 @@ import { formatDateSlug, todayJstParts } from "@/lib/events";
 import { listThreads } from "@/lib/firestore";
 import { formatCompact, formatNumber } from "@/lib/format";
 import { estimateMilestone, getTransitionSpanDays } from "@/lib/milestone";
+import { getOfficeKeyByName } from "@/lib/office-data";
 import { getIndexableVTuberIds } from "@/lib/seo-index";
 import {
   getCachedVTuberRelatedNews,
@@ -448,6 +449,7 @@ export default async function VTuberDetailPage({ params }: PageProps) {
     relatedNews,
     threadNames,
     activityText,
+    officeKey,
   ] = await Promise.all([
     getCachedOfficeMembers(detail.office, detail.channelId, 12),
     getCachedNearby(detail.channelId, isPersonal ? 12 : 24),
@@ -463,6 +465,13 @@ export default async function VTuberDetailPage({ params }: PageProps) {
     }),
     getCachedRecentActivityText(detail.channelId, shown).catch((error) => {
       console.error("Failed to build recent activity", error);
+      return null;
+    }),
+    (detail.office.trim()
+      ? getOfficeKeyByName(detail.office)
+      : Promise.resolve(null)
+    ).catch((error) => {
+      console.error("Failed to load office key", error);
       return null;
     }),
   ]);
@@ -586,13 +595,25 @@ export default async function VTuberDetailPage({ params }: PageProps) {
         </p>
       )}
       <p
-        className={`${activityText ? "mb-2" : "mb-3"} text-sm leading-7 text-zinc-700 dark:text-zinc-200`}
+        className={`${activityText || officeKey ? "mb-2" : "mb-3"} text-sm leading-7 text-zinc-700 dark:text-zinc-200`}
       >
         {buildSummary({ ...detail, name: shown }, ranks)}
       </p>
       {activityText && (
-        <p className="mb-3 text-sm leading-7 text-zinc-700 dark:text-zinc-200">
+        <p
+          className={`${officeKey ? "mb-2" : "mb-3"} text-sm leading-7 text-zinc-700 dark:text-zinc-200`}
+        >
           {activityText}
+        </p>
+      )}
+      {officeKey && (
+        <p className="mb-3 text-sm">
+          <Link
+            href={`/office/${officeKey}`}
+            className="text-blue-600 hover:underline dark:text-blue-400"
+          >
+            {detail.office}のVTuber一覧
+          </Link>
         </p>
       )}
 

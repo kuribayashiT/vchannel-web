@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 import { allDateSlugs } from "@/lib/events";
 import { getCachedSortedEventsMapByDateSlug } from "@/lib/events-data";
 import { getAllGuides } from "@/lib/guide";
+import { getOffices } from "@/lib/office-data";
 import { getCurrentReportContext, getReportMonths } from "@/lib/reports";
 import { getIndexableVTuberIds, isIndexableEventCount } from "@/lib/seo-index";
 import { loadVTuberIndex } from "@/lib/server-data";
@@ -63,6 +64,20 @@ async function reportEntries(): Promise<MetadataRoute.Sitemap> {
   }));
 }
 
+/** 事務所ページ。取得に失敗したら入れない（空配列） */
+async function officeEntries(): Promise<MetadataRoute.Sitemap> {
+  try {
+    const offices = await getOffices();
+    return offices.map((office) => ({
+      url: `${SITE_URL}/office/${office.officeKey}`,
+      changeFrequency: "daily" as const,
+      priority: 0.6,
+    }));
+  } catch {
+    return [];
+  }
+}
+
 function parseYmd(ymd: string | undefined): Date | undefined {
   if (!ymd || !/^\d{8}$/.test(ymd)) return undefined;
   const year = Number(ymd.slice(0, 4));
@@ -115,10 +130,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages = staticEntries();
   const months = monthEntries();
   const guides = guideEntries();
+  const offices = await officeEntries();
   try {
     const all = [
       ...staticPages,
       ...months,
+      ...offices,
       ...guides,
       ...(await reportEntries()),
       ...(await eventDateEntries()),
@@ -128,6 +145,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return all.slice(0, SITEMAP_PAGE_SIZE);
   } catch {
     // 取得失敗時は誕生日・記念日ページを含めない（薄いページを載せないため）
-    return [...staticPages, ...months, ...guides];
+    return [...staticPages, ...months, ...offices, ...guides];
   }
 }
