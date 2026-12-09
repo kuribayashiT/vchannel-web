@@ -1,11 +1,12 @@
 ### 🚀 自動実装の成果
-- **タスク**: **ADS3-1. データの出どころと更新日を、データのページに明記する**
+- **タスク**: **OFFICE-1. 事務所ごとのページ（`/office/{officeKey}`）を作る**
 - **変更したファイル**:
-  - `components/DataSourceNote.tsx`
+  - `lib/office-data.ts`
+  - `app/office/[officeKey]/loading.tsx`
+  - `app/office/[officeKey]/page.tsx`
+  - `app/sitemap.ts`
   - `app/vtuber/[channelId]/page.tsx`
-  - `app/ranking/page.tsx`
-  - `app/events/month/[month]/page.tsx`
-- **仕様書の追記**: `### 5.4 VTuber`
-- **改善内容**: `components/DataSourceNote.tsx`（Server Component）を新規作成しました。見出し「データについて」、データの出どころの説明、最終更新日、お問い合わせ・このサイトについてへのリンクを表示します。
-VTuber 詳細ページ（FAQ の後、`updatedAt` は推移データの最新日付）、ランキングページ（ランキングの下）、月ごとのイベントページ（ページ下部）に配置しました。ランキングページには、データそのものの更新日として渡せる値がないため `updatedAt` を渡していません。
-`npx tsc --noEmit` と `npm run build` は実行していません。
+- **仕様書の追記**: `### 6.1 SEO / AIO 方針（2026-11-09 策定）`
+- **改善内容**: 事務所ごとのページ `/office/{officeKey}` を追加しました。`lib/office-data.ts` に `getOffices()` と `getOfficeKeyByName()` を置き、ページ本体（要約文・表・ほかの事務所リンク・メタデータ・パンくず）と `loading.tsx` を作っています。
+`app/sitemap.ts` に全事務所を追加しました（取得に失敗したときは入れません）。VTuber 詳細ページには、要約文の下に「{事務所名}のVTuber一覧」へのリンクを足しました（`getOfficeKeyByName` で見つかった場合のみ）。
+`npx tsc --noEmit` と `npm run build` は実行していません。`parseDebut` の戻り値は、`server-data.ts` での使われ方から推測しています。`FRONTEND_SPEC.md` の 6.1 には追記内容を SPEC ブロックで出しています。

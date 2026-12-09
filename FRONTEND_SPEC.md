@@ -778,6 +778,10 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - h1 は `{M}月が誕生日・デビュー記念日のVTuber一覧`、直下に要約文 `{M}月に誕生日を迎えるVTuberは{n}人、デビュー記念日を迎えるVTuberは{m}人です。`（月全体の合計）。日ごとに h2（`{M}月{D}日`、`/events/MM-DD` へのリンク）と、`displayVtuberName` の名前（`/vtuber/{channelId}` へのリンク）・事務所・`誕生日`/`周年` を並べる。下部に前月・翌月（12 月の次は 1 月）と 12 か月すべてへのリンクを置く。
   - `generateMetadata` の title は `{M}月が誕生日のVTuber一覧（{上位3人}ほか）`（登録者数順の上位 3 人）、description は要約文、canonical は `/events/month/{M}`。`GcsFetchError` のときは title だけ返し、本文に `読み込みに失敗しました` を出す。
   - 導線: `/sitemap.xml` に 12 ページ（`daily`・priority 0.6、取得失敗時のフォールバックにも含む）、`/events` のカレンダー下に `月ごとの一覧`、`/events/[date]` に `{M}月の一覧を見る` のリンクを置く。`loading.tsx` は `PageSkeleton`（`list`・`4xl`）。
+- **OFFICE-1 実装済み（事務所ページ `/office/{officeKey}`）**: 事務所単位で探す検索（「にじさんじ 登録者数 ランキング」など）の入口。`lib/office-data.ts` の `getOffices()`（`"use cache"` + `cacheLife("hours")`）が `vtuberIndex.json` を `normalizeVTuber` で正規化し、`officeKey` が空でないものを `officeKey` でまとめる。公式チャンネル（`officeFlg`）はメンバーから除く。**メンバーが 5 人以上の事務所だけ**ページを作り、`totalSubscribers` の降順で返す。`getOfficeKeyByName(office)` は事務所名から `officeKey` を返す（なければ `null`）。
+  - `app/office/[officeKey]/page.tsx`（Server Component）は、`getOffices()` にない `officeKey` を `notFound()` にする。h1 は `{name}所属VTuber一覧・登録者数ランキング`、直下に人数・登録者数の合計・上位 3 人（デビュー日がわかるメンバーがいれば最近デビューした人）の要約文を置く。表（`<table>`）は順位・名前（`/vtuber/{channelId}` へのリンク、アイコン付き）・登録者数・デビュー日（なければ `—`）で全メンバーを出す。下部に「ほかの事務所」として上位 20 件（自分以外）へのリンクを置く。パンくず（ホーム › VTuber › {name}）と `BreadcrumbList` の JSON-LD を出す。`loading.tsx` は `PageSkeleton`（`list`・`4xl`）。
+  - `generateMetadata` の title は `{name}のVTuber登録者数ランキング（{人数}人）`、description は要約文の 1 文目、canonical は `/office/{officeKey}`。
+  - `/sitemap.xml` に全事務所ページを `daily`・priority 0.6 で追加する（取得に失敗したときは入れない）。`/vtuber/[channelId]` では、要約文の下に `getOfficeKeyByName(detail.office)` が見つかったときだけ `{事務所名}のVTuber一覧` のリンクを出す。
 
 ### 6.2 画面遷移の体感速度（2026-11-14 策定）
 

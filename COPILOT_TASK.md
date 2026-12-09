@@ -122,7 +122,7 @@
     - `npx tsc --noEmit` がエラーなし。`npm run build` が成功する。
     - `/vtuber/UC1DCedRgGHBdm81E1llLhOQ`・`/ranking`・`/events/month/12` の HTML に「YouTube Data API で取得できる公開データ」が含まれる。
 
-- [ ] **OFFICE-1. 事務所ごとのページ（`/office/{officeKey}`）を作る**
+- [x] **OFFICE-1. 事務所ごとのページ（`/office/{officeKey}`）を作る**
   - **対象ファイル**:
     `lib/office-data.ts`（新規）
     `app/office/[officeKey]/page.tsx`（新規）
