@@ -61,7 +61,7 @@ const jsonLd = {
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
       name: SITE_NAME,
-      alternateName: SITE_TITLE,
+      alternateName: [SITE_TITLE, "ブイちゃんねる"],
       description: SITE_DESCRIPTION,
       inLanguage: "ja",
       publisher: { "@id": `${SITE_URL}/#organization` },
@@ -71,6 +71,8 @@ const jsonLd = {
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
+      logo: `${SITE_URL}/logo.png`,
+      sameAs: ["https://apps.apple.com/jp/app/id1611900581"],
       description: SITE_DESCRIPTION,
       knowsAbout: [
         "VTuber",

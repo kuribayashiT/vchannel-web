@@ -745,6 +745,7 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - 詳細: `ProfilePage` + `Person`、`BreadcrumbList`
   - 一覧・ランキング・日付ページ: `ItemList`
   - サイト全体: `WebSite` / `Organization`（layout）
+    - Organization に `logo`（`/logo.png`）と `sameAs`（iOS アプリ `https://apps.apple.com/jp/app/id1611900581`）、WebSite の `alternateName` に「ブイちゃんねる」を入れ、サイトとアプリを同じ「Vちゃんねる」と結びつける（BRAND-1）。
   - JSON-LD は `<` をエスケープして出力する。
 - **内部リンク**: 詳細ページ同士（同じ事務所のメンバー）、日付ページの前日・翌日、一覧から詳細へ、をすべて `<Link>`（`<a href>`）でつなぐ。`onClick` だけの遷移にはしない。
 - **sitemap**: 静的ページ＋全 VTuber 詳細＋日付ページ（366 URL）を載せる。
