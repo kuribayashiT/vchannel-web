@@ -31,8 +31,8 @@ export async function GET(request: Request) {
   const asOfMonth = currentReportMonth();
   const asOfDate = todayReportDate();
   const [report, previous] = await Promise.all([
-    getMonthlyReport(month, asOfMonth, asOfDate),
-    getMonthlyReport(previousMonth(month), asOfMonth, asOfDate),
+    getMonthlyReport(month, asOfMonth, asOfDate, true),
+    getMonthlyReport(previousMonth(month), asOfMonth, asOfDate, true),
   ]);
   if (!report) {
     return Response.json({ error: "その月のレポートはありません" }, { status: 404 });

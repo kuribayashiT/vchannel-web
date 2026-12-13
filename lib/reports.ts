@@ -258,6 +258,7 @@ export async function getMonthlyReport(
   month: string,
   asOfMonth: string,
   asOfDate: string,
+  allowUnsaved = false,
 ): Promise<MonthlyReport | null> {
   "use cache";
   cacheLife("hours");
@@ -270,7 +271,10 @@ export async function getMonthlyReport(
     if (saved) return saved;
   }
 
-  if (!(await getReportMonths(asOfMonth)).includes(month)) return null;
+  // allowUnsaved: 管理画面 API（保存データを作る側）だけは、保存データのない過去の月も計算する
+  if (!allowUnsaved && !(await getReportMonths(asOfMonth)).includes(month)) {
+    return null;
+  }
 
   const [growthPeriod, weeklyVideos, eventsByDate, pageData] =
     await Promise.all([
