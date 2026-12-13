@@ -39,6 +39,116 @@
     - `/vtuber/{channelId}` の表示（登録者・ランク・同じ事務所・近い順位・関連ニュース・掲示板リンク・最近の活動・事務所ページへのリンク）と、上位 300 人以外の `noindex` が今と同じ。
     - `generateMetadata` とページ本体から呼ばれる `"use cache"` の関数が、それぞれ `getCachedVTuberPageBundle` 1 つだけになっている。
 
+### 🚀 P0-GROW: 検索から入ってくる入口を増やし、AdSense 審査で「しっかりしたサイト」に見せる（2026-12-13 追加・**COST-1 の次に着手。SITE-404 → OFFICE-2 → DEBUT-1 → MILE-1 → POLICY-1 → GUIDE-2 → CRUMB-1 の順**）
+
+> **背景**: パイプラインのタスクが 12/10 で尽きていた。検索の回復を待つ間に、(1) 検索されやすい切り口のまとめページ（事務所一覧・デビュー年別・もうすぐ節目）を増やす、(2) AdSense 審査で見られる「サイトの信頼性」（404 ページ、編集方針、記事の読みやすさ、パンくず）を整える。新しいまとめページは、中身が少ないもの（人数が少ない年など）を noindex にし、QUAL-1 の方針（中身のあるページだけ検索に見せる）を守る。
+
+- [ ] **SITE-404. 日本語の 404 ページを作る**
+  - **対象ファイル**:
+    `app/not-found.tsx`（新規）
+  - **背景**: `app/not-found.tsx` がなく、存在しない URL では Next.js 既定の英語の「404 This page could not be found.」だけが出る。審査で「壊れたサイト」に見える。
+  - **仕様**:
+    - h1 `ページが見つかりませんでした`、説明 `URL が間違っているか、ページが削除された可能性があります。`
+    - 主要ページへのリンクをカード状に並べる: `/`（トップ）・`/ranking`（登録者ランキング）・`/vtuber`（VTuber一覧）・`/events`（誕生日・周年カレンダー）・`/reports`（月間レポート）・`/guide`（ガイド・特集）。各カードに一言の説明を付ける。
+    - `metadata` は `title: "ページが見つかりません"`、`robots: { index: false, follow: true }`。
+    - サーバーコンポーネントにし、データ取得はしない（`"use cache"` も使わない）。スタイルは既存ページ（`app/about/page.tsx` など）に合わせる。
+  - **完了条件**: `npx tsc --noEmit` と `npm run build` が通る。存在しない URL（例 `/xxxx`）で日本語の 404 ページが表示され、HTTP ステータスは 404。
+
+- [ ] **OFFICE-2. 事務所の一覧ページ（`/office`）を作る**
+  - **対象ファイル**:
+    `app/office/page.tsx`（新規）
+    `app/sitemap.ts`
+    `components/SiteFooter.tsx`
+    `app/office/[officeKey]/page.tsx`
+  - **背景**: OFFICE-1 で `/office/{officeKey}` はできたが、一覧ページがなく `/office` は 404。「VTuber 事務所 一覧」「VTuber 事務所 ランキング」で探す人の入口がない。
+  - **仕様**:
+    - `app/office/page.tsx`: `getOffices()`（`lib/office-data.ts`）を使い、事務所を `totalSubscribers` の降順で並べる。各行に順位・事務所名（`/office/{officeKey}` へのリンク）・所属人数・合計登録者数（`formatCompact`）・登録者上位 3 人のアイコン。
+    - h1 `VTuber事務所一覧（登録者数順）`。その下に要約文「Vちゃんねるに登録されている {N} の事務所を、所属 VTuber の登録者数の合計が多い順に並べています（{YYYY年M月D日}時点）。所属 5 人以上の事務所が対象です。」（日付は JST の今日。`"use cache"` の中で作る）。
+    - `generateMetadata` か `metadata`: title `VTuber事務所一覧｜登録者数の合計ランキング`、description に事務所数を含める、canonical `/office`。
+    - 下に `DataSourceNote`（`components/DataSourceNote.tsx`）を置く。
+    - `app/sitemap.ts` の `PAGES` に `{ path: "/office", changeFrequency: "daily", priority: 0.7 }` を追加。
+    - `components/SiteFooter.tsx` のリンクに `{ href: "/office", label: "事務所一覧" }` を追加。
+    - `app/office/[officeKey]/page.tsx`: 見出しの上か下に `← 事務所一覧` のリンク（`/office`）を置き、BreadcrumbList の JSON-LD があれば `ホーム > 事務所一覧 > {事務所名}` にする。
+  - **完了条件**: `npx tsc --noEmit` と `npm run build` が通る。`/office` が 200 で事務所が並び、各リンクが `/office/{officeKey}` に飛ぶ。sitemap に `/office` がある。
+
+- [ ] **DEBUT-1. デビュー年別の VTuber 一覧ページ（`/debut/{year}`）を作る**
+  - **対象ファイル**:
+    `lib/debut-data.ts`（新規）
+    `app/debut/[year]/page.tsx`（新規）
+    `app/debut/page.tsx`（新規）
+    `app/sitemap.ts`
+    `app/vtuber/[channelId]/page.tsx`
+  - **背景**: 「2025年デビュー VTuber」「2026 新人VTuber」のような検索に答えるページがない。デビュー日は `getVTuberIndexRaw()` → `normalizeVTuber()` の `debut`（例 `2018/3/22`、空文字なら不明）にある（`lib/office-data.ts` の `OfficeMember.debut` と同じ）。
+  - **仕様**:
+    - `lib/debut-data.ts`: `getDebutYears()`（`"use cache"`・`cacheLife("hours")`）。公式チャンネル（`officeFlg`）とデビュー日不明を除き、デビュー年ごとに `{ year, members: { channelId, name, thumbnail, office, subscriberCount, debut: "YYYY-MM-DD" }[] }` を返す。メンバーは登録者数の降順。年は新しい順。デビュー年が今年より後・2010 年より前のものは除く。`MIN_DEBUT_MEMBERS_FOR_INDEX = 10` を export する。
+    - `app/debut/[year]/page.tsx`: h1 `{year}年デビューのVTuber一覧（登録者数順）`。要約文「{year}年にデビューした VTuber {N} 人を、登録者数が多い順に並べています（{日付}時点）。最も登録者が多いのは {1位の名前}（{登録者数}人）です。」。続けて、事務所別の人数の上位 5（`事務所名 N人`）を 1 行で。一覧は順位・アイコン・名前（`/vtuber/{channelId}` へのリンク）・事務所・デビュー日・登録者数。前後の年へのリンク（`← {year-1}年` / `{year+1}年 →`、ページがある年だけ）。`DataSourceNote` を置く。
+      - 年が数字 4 桁でない・データにない年は `notFound()`。人数が `MIN_DEBUT_MEMBERS_FOR_INDEX` 未満の年は `robots: { index: false, follow: true }`。
+      - title `{year}年デビューのVTuber一覧｜登録者数ランキング`、canonical `/debut/{year}`。
+    - `app/debut/page.tsx`: h1 `デビュー年別 VTuber一覧`。年ごとに `{year}年（N人）` のリンクと、その年の上位 3 人の名前。title `デビュー年別 VTuber一覧`。
+    - `app/sitemap.ts`: `/debut` と、人数が `MIN_DEBUT_MEMBERS_FOR_INDEX` 以上の年の `/debut/{year}` を追加。
+    - `app/vtuber/[channelId]/page.tsx`: デビュー日を表示している所の近くに `{year}年デビューのVTuber一覧へ` のリンク（`/debut/{year}`）を足す。COST-1 でまとめたキャッシュの形は崩さない（年は `detail.debut.year` から作れるので新しいデータ取得は不要）。
+  - **完了条件**: `npx tsc --noEmit` と `npm run build` が通る。`/debut` と `/debut/2025` が 200 で表示され、`/debut/1999` は 404。sitemap に入っている。
+
+- [ ] **MILE-1. 「もうすぐ節目の登録者数」ページ（`/milestones`）を作る**
+  - **対象ファイル**:
+    `lib/milestone-data.ts`（新規）
+    `app/milestones/page.tsx`（新規）
+    `app/sitemap.ts`
+    `components/SiteFooter.tsx`
+  - **背景**: VTuber ページには「次の節目の予測」（`components/MilestoneForecast.tsx`・`lib/milestone.ts` の `estimateMilestone`）があるが、サイト全体で「もうすぐ 100 万人」などをまとめたページがない。「登録者 100万人 もうすぐ VTuber」のような検索と、SNS で共有されやすい話題の入口になる。
+  - **仕様**:
+    - `lib/milestone-data.ts`: `getUpcomingMilestones()`（`"use cache"`・`cacheLife("hours")`）。`getSubscriberTransitionList()` と VTuber 一覧（公式チャンネルを除く）から、チャンネルごとに `estimateMilestone(推移, 現在の登録者数)` を計算し、予測が出たものを返す。返す項目: `channelId`・`name`・`thumbnail`・`office`・`current`・`milestone`（次の節目）・`remaining`（あと何人）・予測日（`estimateMilestone` の返り値をそのまま使う）。
+    - 節目ごとにグループにする: 100 万人・50 万人・10 万人（それ以外の節目は出さない）。各グループは予測日が近い順に最大 20 人。予測日が 1 年より先のものは除く。
+    - `app/milestones/page.tsx`: h1 `もうすぐ節目の登録者数に届くVTuber`。要約文「直近 30 日の登録者の伸びから、もうすぐ 100 万人・50 万人・10 万人に届きそうな VTuber を予測しています（{日付}時点）。」。グループごとに h2 `100万人まで あと少し` など。各行に名前（リンク）・事務所・現在の登録者数・`あと {remaining} 人`・予測時期（`MilestoneForecast` と同じ書き方）。予測の注意書き「伸びが今のペースで続いた場合の目安です」を付ける。`DataSourceNote` を置く。
+    - title `もうすぐ登録者100万人・50万人・10万人のVTuber｜節目予測`、canonical `/milestones`。3 グループ合わせて 0 人なら `robots: { index: false, follow: true }`。
+    - `app/sitemap.ts` の `PAGES` に `/milestones`（daily・0.6）、`components/SiteFooter.tsx` に `{ href: "/milestones", label: "もうすぐ節目" }` を追加。
+  - **完了条件**: `npx tsc --noEmit` と `npm run build` が通る。`/milestones` が 200 で 3 つのグループが表示される。
+
+- [ ] **POLICY-1. 編集方針・データの扱いのページ（`/editorial-policy`）を作る**
+  - **対象ファイル**:
+    `app/editorial-policy/page.tsx`（新規）
+    `app/about/page.tsx`
+    `components/SiteFooter.tsx`
+    `app/sitemap.ts`
+  - **背景**: AdSense の審査では「誰が・どんな方針で・何を元に書いているか」が見られる。今は `/about` に運営者名がある程度で、データの出どころ・更新頻度・記事の作り方・誤りの直し方をまとめたページがない。
+  - **仕様**:
+    - `app/editorial-policy/page.tsx`: h1 `編集方針・データについて`。次の h2 の節を置く（文章は下の内容をそのまま使ってよい。事実と違うことは書かない）:
+      - `データの出どころ`: 登録者数・再生回数・動画数は YouTube Data API から取得していること。配信予定・配信中の情報は YouTube と Holodex の公開情報を使っていること。誕生日・デビュー日は各 VTuber の公式プロフィールなどの公開情報をもとに登録していること。
+      - `更新のタイミング`: 登録者数などは 1 日 1 回、配信情報は 30 分ごとに更新していること。YouTube 側の登録者数は 3 桁目以下が丸めて公開されるため、増加数は目安であること。
+      - `掲載する VTuber`: 公開情報から自動で候補を集め、本人のチャンネルと確認できるものを登録していること。運営者が定期的に確認し、VTuber ではないチャンネル・切り抜き・翻訳チャンネルなどは削除していること。
+      - `記事・レポートについて`: ガイド・特集は、Vちゃんねる編集部（運営者）が AI の支援を受けながら、サイトのデータと公開情報をもとに作成し、公開前に運営者が内容を確認していること。月間レポートの編集部コメントは、表の数字をもとに AI で下書きを作り、本文の数字が表と一致するか・リンク先が正しいかを自動で検査してから公開していること。体験談や、データで確かめられない推測は書かない方針。
+      - `誤りを見つけたら`: `/contact` から連絡すれば確認して直すこと。VTuber ご本人・事務所からの掲載内容の修正・削除の依頼も受け付けること。
+      - `広告・アフィリエイトについて`: サイトの運営費のために、広告やアフィリエイトリンクを載せる場合があること。ランキングや記事の内容は広告の有無で変えないこと。
+    - `metadata`: title `編集方針・データについて`、canonical `/editorial-policy`。
+    - `app/about/page.tsx` に `/editorial-policy` へのリンクを 1 つ足す。`components/SiteFooter.tsx` に `{ href: "/editorial-policy", label: "編集方針" }`、`app/sitemap.ts` の `PAGES` に `/editorial-policy`（monthly・0.4）を追加。
+  - **完了条件**: `npx tsc --noEmit` と `npm run build` が通る。`/editorial-policy` が 200 で表示され、フッターと `/about` からリンクされている。
+
+- [ ] **GUIDE-2. ガイド記事に目次・関連記事・執筆者の欄を付ける**
+  - **対象ファイル**:
+    `app/guide/[slug]/page.tsx`
+    `lib/guide.ts`
+    `components/GuideToc.tsx`（新規）
+  - **背景**: ガイド記事は 1 本が長いが、目次も「次に読む記事」もない。記事ページで 1 本読んで離脱している。審査でも、記事の書き手が分かる欄があるほうがよい。
+  - **仕様**:
+    - `lib/guide.ts`: 本文の Markdown から `## ` で始まる見出しを取り出す `extractHeadings(body)`（`{ id, text }[]`）と、同じカテゴリーを優先して新しい順に最大 3 件返す `getRelatedGuides(slug)` を追加。`id` は本文の h2 に付ける id と同じ規則で作る（本文の h2 に id がなければ、記事ページで付けるようにする）。
+    - `components/GuideToc.tsx`: 見出しが 3 つ以上のときだけ、本文の前に `目次` の枠（`<nav aria-label="目次">`）で h2 へのページ内リンクを並べる。
+    - `app/guide/[slug]/page.tsx`:
+      - 本文の前に `GuideToc` を置く。
+      - 本文の後に h2 `関連記事` で `getRelatedGuides` の 3 件をカード（既存の `components/GuideCard.tsx`）で並べ、その下に `月間レポート` (`/reports`) と `ガイド一覧` (`/guide`) へのリンク。
+      - 記事の最後に執筆者の欄: `執筆：Vちゃんねる編集部`、一言「VTuber の登録者数・配信データを毎日集計しているデータサイトの運営チームです。」、`/about` と `/editorial-policy`（POLICY-1 で作るページ）へのリンク。
+  - **完了条件**: `npx tsc --noEmit` と `npm run build` が通る。見出しが 3 つ以上ある記事（例 `/guide/vtuber-2026-year-review`）に目次・関連記事・執筆者の欄が出て、目次のリンクで該当の見出しに飛ぶ。
+
+- [ ] **CRUMB-1. 誕生日・月間レポートのページにパンくずを付ける**
+  - **対象ファイル**:
+    `app/events/[date]/page.tsx`
+    `app/events/month/[month]/page.tsx`
+    `app/reports/[month]/page.tsx`
+  - **背景**: VTuber・事務所・ガイドのページには BreadcrumbList の JSON-LD があるが、誕生日・月間レポートにはない。検索結果にサイト内の位置が出ず、ページ同士のつながりも Google に伝わりにくい。
+  - **仕様**:
+    - 3 ページとも、h1 の上に見た目のパンくず（`ホーム > 誕生日・周年カレンダー > 12月13日` / `ホーム > 誕生日・周年カレンダー > 12月` / `ホーム > 月間レポート > 2026年11月`）と、同じ内容の BreadcrumbList の JSON-LD を置く。見た目とリンク先は `app/office/[officeKey]/page.tsx` などの既存のパンくずに合わせる。
+    - 既存の JSON-LD がある場合は `@graph` に足すか、別の `<script type="application/ld+json">` にする。noindex かどうかの判定は変えない。
+  - **完了条件**: `npx tsc --noEmit` と `npm run build` が通る。3 ページで見た目のパンくずと BreadcrumbList が出ている。
+
 ### 🐞 P0-FAV: お気に入りしても一覧に出ない不具合（2026-12-06 追加・**最優先。P0-QUALITY より先に着手**）
 
 > **背景**: 運営者から「お気に入りしてもすぐに一覧に反映されない。ヘッダーのバッジに件数が出ているのに `/favorites` に何も出ない」と報告があった。原因: `FavoritesList` は localStorage の videoID だけを持ち、`/api/videos` → `getVideosByIds()` → `videoShards/{NN}.json` から動画を引き直している。`videoShards` は 30 分ごとのバッチでしか更新されず、さらに `fetchGcsJson` の既定キャッシュ（3600 秒）がかかる。ライブ中・配信予定の動画（Holodex 由来）は `videoShards` にまだ無いことが多い。見つからない ID は `shown = videos.filter(...)` で黙って消えるため、「バッジは 1 件なのに一覧は空（「全て削除」ボタンだけ）」になる。
