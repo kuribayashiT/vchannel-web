@@ -1,6 +1,6 @@
 # COPILOT_TASK: ランキングへの「登録者 急上昇」タブ追加および UI 改善バックログ
 
-> 最終更新: 2026-12-06 / 担当: プロダクトデザイナー → 実装: GitHub Copilot
+> 最終更新: 2026-12-13 / 担当: プロダクトデザイナー → 実装: GitHub Copilot
 
 ---
 
@@ -18,6 +18,26 @@
 **対象ファイルの検査（2026-11-23〜）**: パイプラインは完了にする前に、「対象ファイル」欄のファイルがすべて変更・新規作成されたかを `scripts/verify-task-files.mjs` で検査する。1 つでも変わっていなければ変更を捨て、タスクに失敗メモを書く。変更しなくてよいファイルには、パスの後ろに `（任意）` か `（必要なら）` を付けるか、`または` の後に書くこと。
 
 上から順に着手すること（P0 → P1 → P2）。タスク行に `【Copilot】` がある項目（backend-repo の変更など）は、自動パイプラインは飛ばし、運営者が GitHub Copilot に依頼して実装する。1タスク = 1PR を目安とし、実装完了時は `[ ]` を `[x]`（または ✅）に更新すること。
+
+### 💸 P0-COST: クローラーのアクセスで Vercel の Runtime Cache 料金がかさむのを抑える（2026-12-13 追加・**最優先**）
+
+> **背景**: 12 月の Vercel の請求で、いちばん大きな費用は Runtime Cache の読み書き（1 日 約 $0.45、読み込み 約 60 万回・書き込み 約 5 万回）。本番で調べると、Googlebot などのボット（`next.config.ts` の `htmlLimitedBots` に当たるもの）からのアクセスは、すべてのページが `x-vercel-cache: BYPASS` で毎回サーバーで組み立て直されている（人のアクセスは `PRERENDER` / `HIT`）。`htmlLimitedBots` は SEO-META-1 で入れたもので、検索の回復中なので外さない。代わりに、1 回組み立てるときのキャッシュの読み込み回数を減らす。いちばんクロールされる `/vtuber/[channelId]` は、`generateMetadata` とページ本体で `"use cache"` の関数を合わせて 約 10〜12 個読んでいる（`getCachedVTuberDetail`・`getIndexableVTuberIds`・`getCachedOfficeMembers`・`getCachedNearby`・`getCachedRanks`・`getCurrentJstYear`・`getCachedVTuberRelatedNews`・`getCachedThreadNames`・`getCachedRecentActivityText`・`getOfficeKeyByName` など）。これを 1 つの `"use cache"` にまとめ、外側のキャッシュが当たったときは中の関数を読まないようにする。
+
+- [ ] **COST-1. VTuber ページのデータ取得を 1 つのキャッシュにまとめる**
+  - **対象ファイル**:
+    `app/vtuber/[channelId]/page.tsx`
+  - **仕様**:
+    - `app/vtuber/[channelId]/page.tsx` に `getCachedVTuberPageBundle(channelId: string)` を追加する。`"use cache"` と `cacheLife("hours")` を付け、中で今の `VTuberDetailPage` が `Promise.all` で取っているものと、`generateMetadata` が使うものをすべて取って、1 つのオブジェクトで返す。
+      - 返す値: `detail`（`getCachedVTuberDetail` の結果。null ならほかは取らずに `null` を返す）・`officeMembers`・`nearby`・`ranks`・`currentYear`・`relatedNews`・`threadNames`・`activityText`・`officeKey`・`noindex`（`getIndexableVTuberIds()` に含まれなければ true）。
+      - 引数は今と同じものを使う（`getCachedOfficeMembers(detail.office, detail.channelId, 12)`、`getCachedNearby(detail.channelId, isPersonal ? 12 : 24)`、`getCachedRecentActivityText(detail.channelId, shown)` など）。
+      - 今 `.catch` で `null` にしているもの（関連ニュース・掲示板のスレ名・最近の活動・事務所キー）と、`generateMetadata` の `getIndexableVTuberIds` の失敗時に `noindex = false` にする扱いは、そのまま中に移す（1 つが失敗しても全体は失敗させない）。
+      - 返す値はすべてシリアライズできる形にする（`Set` は使わない。`Date` を入れない）。
+    - `generateMetadata` と `VTuberDetailPage` は、この関数を 1 回ずつ呼ぶだけにする（`getCachedVTuberDetail` や `getIndexableVTuberIds` を直接呼ばない）。`detail` が null なら今まで通り、メタデータは既定のもの、ページは `notFound()`。
+    - 中で呼ぶ今の関数（`getCachedOfficeMembers` など）は残してよい。表示の中身・HTML は変えない。
+  - **完了条件**:
+    - `npx tsc --noEmit` と `npm run build` が通る。
+    - `/vtuber/{channelId}` の表示（登録者・ランク・同じ事務所・近い順位・関連ニュース・掲示板リンク・最近の活動・事務所ページへのリンク）と、上位 300 人以外の `noindex` が今と同じ。
+    - `generateMetadata` とページ本体から呼ばれる `"use cache"` の関数が、それぞれ `getCachedVTuberPageBundle` 1 つだけになっている。
 
 ### 🐞 P0-FAV: お気に入りしても一覧に出ない不具合（2026-12-06 追加・**最優先。P0-QUALITY より先に着手**）
 
