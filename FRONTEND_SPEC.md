@@ -456,6 +456,9 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - `/vtuber/[channelId]` は、要約文（`buildSummary`）の下に `<p>` で「{名前}は直近30日間に{count30d}本の動画・配信を公開しました（うち配信{liveCount30d}本）。最新は{M月D日}の「{latestTitle}」です。」を出す。`count30d` が 0 のときは出さない。`liveCount30d` が 0 のときは「（うち配信…）」を省く。日付は JST。現在時刻を使うため `"use cache"`（`cacheLife("hours")`）の関数の中で組み立て、サーバーで描画して HTML に含める。
   - `DetailView` の「最新動画」の `<section>` は、`videos.length === 0` のとき見出しごと出さない（`動画データがありません` の表示は廃止）。
 - **データの出どころ表示（ADS3-1）**: `components/DataSourceNote.tsx`（Server Component、props は任意の `updatedAt`＝`YYYY-MM-DD` または `YYYYMMDD`）が、`text-xs text-zinc-500` の `<h2>データについて` と、YouTube Data API の公開データを毎日集計している旨・登録者数が概数である旨・`最終更新：YYYY年M月D日`（`updatedAt` があるときだけ）・`/contact` と `/about` へのリンクを出す。`/vtuber/[channelId]` では「よくある質問」の後に `updatedAt` = 推移データの最新日付で置く。`/ranking` ではランキング（`RankingTabs`）の下に `updatedAt` なしで、`/events/month/[month]` ではページ下部に `updatedAt` なしで置く。
+- **VTuber 詳細のデータ取得の一本化（COST-1）**: `app/vtuber/[channelId]/page.tsx` の `getCachedVTuberPageBundle(channelId)`（`"use cache"` + `cacheLife("hours")`）が、`detail`・`officeMembers`・`nearby`・`ranks`・`currentYear`・`relatedNews`・`threadNames`・`activityText`・`officeKey`・`noindex` を 1 つのオブジェクトで返す。`detail` が null なら `null` を返し、ほかは取得しない。
+  - 関連ニュース・スレ名・最近の活動・事務所キー・`getIndexableVTuberIds`（失敗時は `noindex = false`）は、関数内で `.catch` して `null` / `false` にし、1 つが失敗しても全体は失敗させない。返す値はシリアライズ可能な形のみで、`Set` や `Date` は入れない。
+  - `generateMetadata` と `VTuberDetailPage` は、この関数を 1 回ずつ呼ぶだけにする（`getCachedVTuberDetail` や `getIndexableVTuberIds` を直接呼ばない）。bundle が null のとき、メタデータは既定のもの、ページは `notFound()`。表示と HTML は変えない。
 
 ### 5.5 ランキング（3 カテゴリのタブ）
 1. **週間同時視聴者数**（見出し `MM/dd 〜 MM/ddの同時視聴者数`＝今日から 6 日前〜今日、`weeklyLiveViewRanking.json`）
