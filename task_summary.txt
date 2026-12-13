@@ -1,9 +1,8 @@
 ### 🚀 自動実装の成果
-- **タスク**: **COST-1. VTuber ページのデータ取得を 1 つのキャッシュにまとめる**
+- **タスク**: **SITE-404. 日本語の 404 ページを作る**
 - **変更したファイル**:
-  - `app/vtuber/[channelId]/page.tsx`
-- **仕様書の追記**: `### 5.4 VTuber`
-- **改善内容**: `app/vtuber/[channelId]/page.tsx` に `getCachedVTuberPageBundle(channelId)` を追加しました。`"use cache"` と `cacheLife("hours")` を付け、詳細・同じ事務所・近い順位・順位・年・関連ニュース・スレ名・最近の活動・事務所キー・`noindex` を 1 つのオブジェクトで返します。
-関連ニュース・スレ名・最近の活動・事務所キー・`getIndexableVTuberIds` の `.catch` は関数の中に移しました。`getIndexableVTuberIds` が失敗したときは `noindex = false` になります。
-`generateMetadata` と `VTuberDetailPage` は、この関数を 1 回ずつ呼ぶだけにしました。詳細が `null` のときは、メタデータは既定のもの、ページは `notFound()` のままです。表示と HTML は変えていません。
-`npx tsc --noEmit` と `npm run build` は実行していません。
+  - `app/not-found.tsx`
+- **仕様書の追記**: `### 6.1 SEO / AIO 方針（2026-11-09 策定）`
+- **改善内容**: `app/not-found.tsx` を新規作成しました。h1 と説明文、主要 6 ページ（トップ・ランキング・VTuber一覧・カレンダー・月間レポート・ガイド）へのカード型リンクを置いています。
+`metadata` は `title: "ページが見つかりません"`、`robots: { index: false, follow: true }` です。サーバーコンポーネントで、データ取得も `"use cache"` も使っていません。
+`npx tsc --noEmit` と `npm run build` は実行していません。存在しない URL で 404 になるかも、まだ確認していません。
