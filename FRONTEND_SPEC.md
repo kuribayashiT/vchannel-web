@@ -786,6 +786,7 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - `app/office/[officeKey]/page.tsx`（Server Component）は、`getOffices()` にない `officeKey` を `notFound()` にする。h1 は `{name}所属VTuber一覧・登録者数ランキング`、直下に人数・登録者数の合計・上位 3 人（デビュー日がわかるメンバーがいれば最近デビューした人）の要約文を置く。表（`<table>`）は順位・名前（`/vtuber/{channelId}` へのリンク、アイコン付き）・登録者数・デビュー日（なければ `—`）で全メンバーを出す。下部に「ほかの事務所」として上位 20 件（自分以外）へのリンクを置く。パンくず（ホーム › VTuber › {name}）と `BreadcrumbList` の JSON-LD を出す。`loading.tsx` は `PageSkeleton`（`list`・`4xl`）。
   - `generateMetadata` の title は `{name}のVTuber登録者数ランキング（{人数}人）`、description は要約文の 1 文目、canonical は `/office/{officeKey}`。
   - `/sitemap.xml` に全事務所ページを `daily`・priority 0.6 で追加する（取得に失敗したときは入れない）。`/vtuber/[channelId]` では、要約文の下に `getOfficeKeyByName(detail.office)` が見つかったときだけ `{事務所名}のVTuber一覧` のリンクを出す。
+- **SITE-404 実装済み（404 ページ）**: `app/not-found.tsx`（Server Component、データ取得・`"use cache"` なし）で日本語の 404 ページを出す。h1 `ページが見つかりませんでした`、説明 `URL が間違っているか、ページが削除された可能性があります。`、主要 6 ページ（`/`・`/ranking`・`/vtuber`・`/events`・`/reports`・`/guide`）への一言説明付きカード（`sm` 以上で 2 列）を置く。`metadata` は `title: "ページが見つかりません"`、`robots: { index: false, follow: true }`。HTTP ステータスは Next.js が 404 を返す。
 
 ### 6.2 画面遷移の体感速度（2026-11-14 策定）
 
