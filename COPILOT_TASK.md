@@ -23,7 +23,7 @@
 
 > **背景**: 12 月の Vercel の請求で、いちばん大きな費用は Runtime Cache の読み書き（1 日 約 $0.45、読み込み 約 60 万回・書き込み 約 5 万回）。本番で調べると、Googlebot などのボット（`next.config.ts` の `htmlLimitedBots` に当たるもの）からのアクセスは、すべてのページが `x-vercel-cache: BYPASS` で毎回サーバーで組み立て直されている（人のアクセスは `PRERENDER` / `HIT`）。`htmlLimitedBots` は SEO-META-1 で入れたもので、検索の回復中なので外さない。代わりに、1 回組み立てるときのキャッシュの読み込み回数を減らす。いちばんクロールされる `/vtuber/[channelId]` は、`generateMetadata` とページ本体で `"use cache"` の関数を合わせて 約 10〜12 個読んでいる（`getCachedVTuberDetail`・`getIndexableVTuberIds`・`getCachedOfficeMembers`・`getCachedNearby`・`getCachedRanks`・`getCurrentJstYear`・`getCachedVTuberRelatedNews`・`getCachedThreadNames`・`getCachedRecentActivityText`・`getOfficeKeyByName` など）。これを 1 つの `"use cache"` にまとめ、外側のキャッシュが当たったときは中の関数を読まないようにする。
 
-- [ ] **COST-1. VTuber ページのデータ取得を 1 つのキャッシュにまとめる**
+- [x] **COST-1. VTuber ページのデータ取得を 1 つのキャッシュにまとめる**
   - **対象ファイル**:
     `app/vtuber/[channelId]/page.tsx`
   - **仕様**:

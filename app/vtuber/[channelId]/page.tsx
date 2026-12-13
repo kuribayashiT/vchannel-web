@@ -14,6 +14,7 @@ import { formatDateSlug, todayJstParts } from "@/lib/events";
 import { listThreads } from "@/lib/firestore";
 import { formatCompact, formatNumber } from "@/lib/format";
 import { estimateMilestone, getTransitionSpanDays } from "@/lib/milestone";
+import type { NewsCluster } from "@/lib/news";
 import { getOfficeKeyByName } from "@/lib/office-data";
 import { getIndexableVTuberIds } from "@/lib/seo-index";
 import {
@@ -41,6 +42,20 @@ type NearbyVTubers = {
   above: VTuberIndexItem[];
   /** 本人より登録者数が少ない人（本人に近い順） */
   below: VTuberIndexItem[];
+};
+
+/** ページ本体とメタデータが使うデータを 1 つにまとめたもの（シリアライズ可能な値のみ） */
+type VTuberPageBundle = {
+  detail: VTuberDetail;
+  officeMembers: VTuberIndexItem[];
+  nearby: NearbyVTubers;
+  ranks: VTuberRanks | null;
+  currentYear: number;
+  relatedNews: NewsCluster[] | null;
+  threadNames: string[] | null;
+  activityText: string | null;
+  officeKey: string | null;
+  noindex: boolean;
 };
 
 const jstDate = new Intl.DateTimeFormat("ja-JP", {
@@ -186,6 +201,78 @@ async function getCurrentJstYear(): Promise<number> {
   "use cache";
   cacheLife("days");
   return todayJstParts().y;
+}
+
+/**
+ * 詳細ページとメタデータが使うデータをまとめて取得する（1 つのキャッシュ）。
+ * detail が無ければ null。個別の取得が失敗しても（関連ニュース・スレ名・
+ * 最近の活動・事務所キー・index 判定）全体は失敗させない。
+ */
+async function getCachedVTuberPageBundle(
+  channelId: string,
+): Promise<VTuberPageBundle | null> {
+  "use cache";
+  cacheLife("hours");
+  const detail = await getCachedVTuberDetail(channelId);
+  if (!detail) return null;
+
+  const shown = displayVtuberName(detail.name);
+  const isPersonal = detail.office === "個人";
+  const [
+    officeMembers,
+    nearby,
+    ranks,
+    currentYear,
+    relatedNews,
+    threadNames,
+    activityText,
+    officeKey,
+    indexableIds,
+  ] = await Promise.all([
+    getCachedOfficeMembers(detail.office, detail.channelId, 12),
+    getCachedNearby(detail.channelId, isPersonal ? 12 : 24),
+    getCachedRanks(detail.channelId),
+    getCurrentJstYear(),
+    getCachedVTuberRelatedNews(detail.channelId, 5).catch((error) => {
+      console.error("Failed to load related news", error);
+      return null;
+    }),
+    getCachedThreadNames().catch((error) => {
+      console.error("Failed to load chat threads", error);
+      return null;
+    }),
+    getCachedRecentActivityText(detail.channelId, shown).catch((error) => {
+      console.error("Failed to build recent activity", error);
+      return null;
+    }),
+    (detail.office.trim()
+      ? getOfficeKeyByName(detail.office)
+      : Promise.resolve(null)
+    ).catch((error) => {
+      console.error("Failed to load office key", error);
+      return null;
+    }),
+    // 検索に見せるのは登録者数の上位 N 人だけ。判定の取得に失敗したら noindex にしない
+    getIndexableVTuberIds().catch((error) => {
+      console.error("Failed to load indexable VTuber ids", error);
+      return null;
+    }),
+  ]);
+
+  const noindex = indexableIds ? !indexableIds.has(channelId) : false;
+
+  return {
+    detail,
+    officeMembers,
+    nearby,
+    ranks,
+    currentYear,
+    relatedNews,
+    threadNames,
+    activityText,
+    officeKey,
+    noindex,
+  };
 }
 
 function parseYmd(ymd: string): Date | null {
@@ -387,8 +474,8 @@ function buildDescription(detail: VTuberDetail, shown: string): string {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { channelId } = await params;
-  const detail = await getCachedVTuberDetail(channelId);
-  if (!detail) {
+  const bundle = await getCachedVTuberPageBundle(channelId);
+  if (!bundle) {
     return {
       title: "VTuberが見つかりません",
       description: "指定されたVTuberは見つかりませんでした。",
@@ -397,19 +484,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
+  const { detail, noindex } = bundle;
   const shown = displayVtuberName(detail.name);
   const title = buildTitle(detail, shown);
   const description = buildDescription(detail, shown);
   const canonical = `/vtuber/${channelId}`;
-
-  // 検索に見せるのは登録者数の上位 N 人だけ。判定の取得に失敗したら noindex にしない
-  let noindex = false;
-  try {
-    const indexableIds = await getIndexableVTuberIds();
-    noindex = !indexableIds.has(channelId);
-  } catch (error) {
-    console.error("Failed to load indexable VTuber ids", error);
-  }
 
   return {
     title,
@@ -433,15 +512,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function VTuberDetailPage({ params }: PageProps) {
   const { channelId } = await params;
-  const detail = await getCachedVTuberDetail(channelId);
-  if (!detail) notFound();
+  const bundle = await getCachedVTuberPageBundle(channelId);
+  if (!bundle) notFound();
 
-  const shown = displayVtuberName(detail.name);
-  const channelNameDiffers = detail.name !== shown;
-  const pageTitle = buildTitle(detail, shown);
-
-  const isPersonal = detail.office === "個人";
-  const [
+  const {
+    detail,
     officeMembers,
     nearby,
     ranks,
@@ -450,31 +525,13 @@ export default async function VTuberDetailPage({ params }: PageProps) {
     threadNames,
     activityText,
     officeKey,
-  ] = await Promise.all([
-    getCachedOfficeMembers(detail.office, detail.channelId, 12),
-    getCachedNearby(detail.channelId, isPersonal ? 12 : 24),
-    getCachedRanks(detail.channelId),
-    getCurrentJstYear(),
-    getCachedVTuberRelatedNews(detail.channelId, 5).catch((error) => {
-      console.error("Failed to load related news", error);
-      return null;
-    }),
-    getCachedThreadNames().catch((error) => {
-      console.error("Failed to load chat threads", error);
-      return null;
-    }),
-    getCachedRecentActivityText(detail.channelId, shown).catch((error) => {
-      console.error("Failed to build recent activity", error);
-      return null;
-    }),
-    (detail.office.trim()
-      ? getOfficeKeyByName(detail.office)
-      : Promise.resolve(null)
-    ).catch((error) => {
-      console.error("Failed to load office key", error);
-      return null;
-    }),
-  ]);
+  } = bundle;
+
+  const shown = displayVtuberName(detail.name);
+  const channelNameDiffers = detail.name !== shown;
+  const pageTitle = buildTitle(detail, shown);
+
+  const isPersonal = detail.office === "個人";
   const hasBoard =
     threadNames !== null &&
     threadNames.includes(detail.office.trim().toLowerCase());
