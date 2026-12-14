@@ -7,6 +7,7 @@ const FOOTER_LINKS = [
   { href: "/privacy", label: "プライバシーポリシー" },
   { href: "/guide", label: "ガイド・特集" },
   { href: "/reports", label: "月間レポート" },
+  { href: "/office", label: "事務所一覧" },
 ] as const;
 
 export function SiteFooter() {

@@ -20,6 +20,7 @@ const PAGES: {
   { path: "/terms", changeFrequency: "daily", priority: 0.4 },
   { path: "/ranking", changeFrequency: "daily", priority: 0.8 },
   { path: "/vtuber", changeFrequency: "daily", priority: 0.7 },
+  { path: "/office", changeFrequency: "daily", priority: 0.7 },
   { path: "/events", changeFrequency: "daily", priority: 0.6 },
   { path: "/chat", changeFrequency: "hourly", priority: 0.4 },
   { path: "/privacy", changeFrequency: "daily", priority: 0.3 },
