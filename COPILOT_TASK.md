@@ -89,7 +89,7 @@
     - `app/vtuber/[channelId]/page.tsx`: デビュー日を表示している所の近くに `{year}年デビューのVTuber一覧へ` のリンク（`/debut/{year}`）を足す。COST-1 でまとめたキャッシュの形は崩さない（年は `detail.debut.year` から作れるので新しいデータ取得は不要）。
   - **完了条件**: `npx tsc --noEmit` と `npm run build` が通る。`/debut` と `/debut/2025` が 200 で表示され、`/debut/1999` は 404。sitemap に入っている。
 
-- [ ] **MILE-1. 「もうすぐ節目の登録者数」ページ（`/milestones`）を作る**
+- [x] **MILE-1. 「もうすぐ節目の登録者数」ページ（`/milestones`）を作る**
   - **対象ファイル**:
     `lib/milestone-data.ts`（新規）
     `app/milestones/page.tsx`（新規）

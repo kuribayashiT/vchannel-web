@@ -1,17 +1,15 @@
 ### 🚀 自動実装の成果
-- **タスク**: **DEBUT-1. デビュー年別の VTuber 一覧ページ（`/debut/{year}`）を作る**
+- **タスク**: **MILE-1. 「もうすぐ節目の登録者数」ページ（`/milestones`）を作る**
 - **変更したファイル**:
-  - `lib/debut-data.ts`
-  - `app/debut/[year]/loading.tsx`
-  - `app/debut/[year]/page.tsx`
-  - `app/debut/page.tsx`
+  - `lib/milestone-data.ts`
+  - `app/milestones/page.tsx`
+  - `app/milestones/loading.tsx`
   - `app/sitemap.ts`
-  - `app/vtuber/[channelId]/page.tsx`
+  - `components/SiteFooter.tsx`
 - **仕様書の追記**: `### 6.1 SEO / AIO 方針（2026-11-09 策定）`
-- **改善内容**: デビュー年別の VTuber 一覧ページ（`/debut`・`/debut/{year}`）を追加しました。`lib/debut-data.ts` に `getDebutYears()` と `MIN_DEBUT_MEMBERS_FOR_INDEX` を置いています。人数が 10 人未満の年は noindex にし、sitemap には 10 人以上の年だけを載せています。VTuber 詳細ページにはデビュー日の近くと FAQ に `{year}年デビューのVTuber一覧へ` のリンクを追加しました。
+- **改善内容**: `/milestones`（もうすぐ節目の登録者数）ページを新規作成しました。節目予測のデータ取得は `lib/milestone-data.ts` の `getUpcomingMilestones()`、グループ化は同ファイルの `buildMilestoneGroups()` に置いています。`app/sitemap.ts` の `PAGES` に `/milestones`（daily・0.6）、`components/SiteFooter.tsx` に「もうすぐ節目」を追加しました。スケルトン用に `app/milestones/loading.tsx` も追加しています（新規サーバーページには `loading.tsx` を置くルールのため）。`tsc` と `npm run build` は実行していません。
 
-`npx tsc --noEmit` と `npm run build` は実行していません。
-
-仕様の外で、次の 2 点を判断しました。
-- 一覧の名前は、他のページに合わせて `displayVtuberName` で短くした表示名にしています。
-- `app/debut/[year]/loading.tsx` を追加しました。`PageSkeleton` の export 形式を確認できなかったため、単純な div だけで骨組みを作っています。
+- 予測には各チャンネルの推移のうち、最新日から 30 日以内の点だけを使います。
+- 日付表示は、予測が出たチャンネルの推移データの最新日付（`asOf`）です。現在時刻は使っていません。
+- 名前は VTuber 一覧の `name` をそのまま使っています。サムネイルは取得していますが、行には表示していません。
+- 取得に失敗したときは、エラー文を出し、`noindex` にはしません。
