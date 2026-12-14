@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { cacheLife } from "next/cache";
+import { getDebutYears, MIN_DEBUT_MEMBERS_FOR_INDEX } from "@/lib/debut-data";
 import { allDateSlugs } from "@/lib/events";
 import { getCachedSortedEventsMapByDateSlug } from "@/lib/events-data";
 import { getAllGuides } from "@/lib/guide";
@@ -21,6 +22,7 @@ const PAGES: {
   { path: "/ranking", changeFrequency: "daily", priority: 0.8 },
   { path: "/vtuber", changeFrequency: "daily", priority: 0.7 },
   { path: "/office", changeFrequency: "daily", priority: 0.7 },
+  { path: "/debut", changeFrequency: "daily", priority: 0.6 },
   { path: "/events", changeFrequency: "daily", priority: 0.6 },
   { path: "/chat", changeFrequency: "hourly", priority: 0.4 },
   { path: "/privacy", changeFrequency: "daily", priority: 0.3 },
@@ -79,6 +81,22 @@ async function officeEntries(): Promise<MetadataRoute.Sitemap> {
   }
 }
 
+/** デビュー年別ページ。人数が基準以上の年だけ。取得に失敗したら入れない（空配列） */
+async function debutEntries(): Promise<MetadataRoute.Sitemap> {
+  try {
+    const years = await getDebutYears();
+    return years
+      .filter((entry) => entry.members.length >= MIN_DEBUT_MEMBERS_FOR_INDEX)
+      .map((entry) => ({
+        url: `${SITE_URL}/debut/${entry.year}`,
+        changeFrequency: "daily" as const,
+        priority: 0.6,
+      }));
+  } catch {
+    return [];
+  }
+}
+
 function parseYmd(ymd: string | undefined): Date | undefined {
   if (!ymd || !/^\d{8}$/.test(ymd)) return undefined;
   const year = Number(ymd.slice(0, 4));
@@ -132,11 +150,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const months = monthEntries();
   const guides = guideEntries();
   const offices = await officeEntries();
+  const debuts = await debutEntries();
   try {
     const all = [
       ...staticPages,
       ...months,
       ...offices,
+      ...debuts,
       ...guides,
       ...(await reportEntries()),
       ...(await eventDateEntries()),
@@ -146,6 +166,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return all.slice(0, SITEMAP_PAGE_SIZE);
   } catch {
     // 取得失敗時は誕生日・記念日ページを含めない（薄いページを載せないため）
-    return [...staticPages, ...months, ...offices, ...guides];
+    return [...staticPages, ...months, ...offices, ...debuts, ...guides];
   }
 }

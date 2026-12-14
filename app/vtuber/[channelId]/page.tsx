@@ -10,6 +10,7 @@ import { RankChips } from "@/components/RankChips";
 import { ShareButtons } from "@/components/ShareButtons";
 import { DetailView } from "@/components/VTuberTabs";
 import { VTuberUpcomingStreams } from "@/components/VTuberUpcomingStreams";
+import { MIN_DEBUT_YEAR } from "@/lib/debut-data";
 import { formatDateSlug, todayJstParts } from "@/lib/events";
 import { listThreads } from "@/lib/firestore";
 import { formatCompact, formatNumber } from "@/lib/format";
@@ -548,6 +549,14 @@ export default async function VTuberDetailPage({ params }: PageProps) {
     ? formatDateSlug(detail.debut.month, detail.debut.day)
     : null;
   const debutYears = detail.debut?.year ? currentYear - detail.debut.year : 0;
+  // デビュー年別ページ（公式チャンネルは載らない・2010 年〜今年のみ）への導線
+  const debutYearLink =
+    detail.officeFlg !== true &&
+    detail.debut?.year !== undefined &&
+    detail.debut.year >= MIN_DEBUT_YEAR &&
+    detail.debut.year <= currentYear
+      ? detail.debut.year
+      : null;
 
   // 次の節目の予測（事務所公式チャンネルには出さない）
   const transitionRecord: Record<string, number> = Object.fromEntries(
@@ -621,6 +630,8 @@ export default async function VTuberDetailPage({ params }: PageProps) {
     ],
   };
 
+  const hasLinksBelow = Boolean(officeKey) || debutYearLink !== null;
+
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-5 md:px-6 md:py-8">
       <nav
@@ -652,24 +663,34 @@ export default async function VTuberDetailPage({ params }: PageProps) {
         </p>
       )}
       <p
-        className={`${activityText || officeKey ? "mb-2" : "mb-3"} text-sm leading-7 text-zinc-700 dark:text-zinc-200`}
+        className={`${activityText || hasLinksBelow ? "mb-2" : "mb-3"} text-sm leading-7 text-zinc-700 dark:text-zinc-200`}
       >
         {buildSummary({ ...detail, name: shown }, ranks)}
       </p>
       {activityText && (
         <p
-          className={`${officeKey ? "mb-2" : "mb-3"} text-sm leading-7 text-zinc-700 dark:text-zinc-200`}
+          className={`${hasLinksBelow ? "mb-2" : "mb-3"} text-sm leading-7 text-zinc-700 dark:text-zinc-200`}
         >
           {activityText}
         </p>
       )}
       {officeKey && (
-        <p className="mb-3 text-sm">
+        <p className={`${debutYearLink !== null ? "mb-2" : "mb-3"} text-sm`}>
           <Link
             href={`/office/${officeKey}`}
             className="text-blue-600 hover:underline dark:text-blue-400"
           >
             {detail.office}のVTuber一覧
+          </Link>
+        </p>
+      )}
+      {debutYearLink !== null && (
+        <p className="mb-3 text-sm">
+          <Link
+            href={`/debut/${debutYearLink}`}
+            className="text-blue-600 hover:underline dark:text-blue-400"
+          >
+            {debutYearLink}年デビューのVTuber一覧へ
           </Link>
         </p>
       )}
@@ -851,6 +872,17 @@ export default async function VTuberDetailPage({ params }: PageProps) {
                 >
                   {detail.debut.month}月{detail.debut.day}日の記念日VTuberを見る
                 </Link>
+                {debutYearLink !== null && (
+                  <>
+                    {" "}
+                    <Link
+                      href={`/debut/${debutYearLink}`}
+                      className="text-blue-600 hover:underline dark:text-blue-400"
+                    >
+                      {debutYearLink}年デビューのVTuber一覧へ
+                    </Link>
+                  </>
+                )}
               </dd>
             </div>
           )}
