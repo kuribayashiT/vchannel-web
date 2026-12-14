@@ -54,7 +54,7 @@
     - サーバーコンポーネントにし、データ取得はしない（`"use cache"` も使わない）。スタイルは既存ページ（`app/about/page.tsx` など）に合わせる。
   - **完了条件**: `npx tsc --noEmit` と `npm run build` が通る。存在しない URL（例 `/xxxx`）で日本語の 404 ページが表示され、HTTP ステータスは 404。
 
-- [ ] **OFFICE-2. 事務所の一覧ページ（`/office`）を作る**
+- [x] **OFFICE-2. 事務所の一覧ページ（`/office`）を作る**
   - **対象ファイル**:
     `app/office/page.tsx`（新規）
     `app/sitemap.ts`

@@ -787,6 +787,8 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - `generateMetadata` の title は `{name}のVTuber登録者数ランキング（{人数}人）`、description は要約文の 1 文目、canonical は `/office/{officeKey}`。
   - `/sitemap.xml` に全事務所ページを `daily`・priority 0.6 で追加する（取得に失敗したときは入れない）。`/vtuber/[channelId]` では、要約文の下に `getOfficeKeyByName(detail.office)` が見つかったときだけ `{事務所名}のVTuber一覧` のリンクを出す。
 - **SITE-404 実装済み（404 ページ）**: `app/not-found.tsx`（Server Component、データ取得・`"use cache"` なし）で日本語の 404 ページを出す。h1 `ページが見つかりませんでした`、説明 `URL が間違っているか、ページが削除された可能性があります。`、主要 6 ページ（`/`・`/ranking`・`/vtuber`・`/events`・`/reports`・`/guide`）への一言説明付きカード（`sm` 以上で 2 列）を置く。`metadata` は `title: "ページが見つかりません"`、`robots: { index: false, follow: true }`。HTTP ステータスは Next.js が 404 を返す。
+- **OFFICE-2 実装済み（事務所一覧 `/office`）**: `app/office/page.tsx`（Server Component）が `getOffices()` の事務所を `totalSubscribers` の降順で並べる。各行は順位・事務所名（`/office/{officeKey}` へのリンク）・所属人数・合計登録者数（`formatCompact`）・登録者上位 3 人のアイコン。h1 は `VTuber事務所一覧（登録者数順）`、直下の要約文（事務所数・JST の今日の日付・所属 5 人以上が対象の旨）は `"use cache"` の関数内で日付を作る。title は `VTuber事務所一覧｜登録者数の合計ランキング`、description に事務所数を含め、canonical は `/office`。下部に `DataSourceNote`（`updatedAt` なし）と `ItemList` の JSON-LD を置く。取得に失敗したときは見出しとエラー文だけを出す。`loading.tsx` は `PageSkeleton`（`list`・`4xl`）。
+  - `/sitemap.xml` の静的ページに `/office`（`daily`・priority 0.7）、フッターに `事務所一覧` のリンクを追加。`/office/[officeKey]` は、パンくずと BreadcrumbList の JSON-LD を `ホーム > 事務所一覧 > {事務所名}` にし、見出しの上に `← 事務所一覧`（`/office`）のリンクを置く。
 
 ### 6.2 画面遷移の体感速度（2026-11-14 策定）
 

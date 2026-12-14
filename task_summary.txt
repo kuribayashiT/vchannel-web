@@ -1,8 +1,13 @@
 ### 🚀 自動実装の成果
-- **タスク**: **SITE-404. 日本語の 404 ページを作る**
+- **タスク**: **OFFICE-2. 事務所の一覧ページ（`/office`）を作る**
 - **変更したファイル**:
-  - `app/not-found.tsx`
+  - `app/office/page.tsx`
+  - `app/office/loading.tsx`
+  - `app/sitemap.ts`
+  - `components/SiteFooter.tsx`
+  - `app/office/[officeKey]/page.tsx`
 - **仕様書の追記**: `### 6.1 SEO / AIO 方針（2026-11-09 策定）`
-- **改善内容**: `app/not-found.tsx` を新規作成しました。h1 と説明文、主要 6 ページ（トップ・ランキング・VTuber一覧・カレンダー・月間レポート・ガイド）へのカード型リンクを置いています。
-`metadata` は `title: "ページが見つかりません"`、`robots: { index: false, follow: true }` です。サーバーコンポーネントで、データ取得も `"use cache"` も使っていません。
-`npx tsc --noEmit` と `npm run build` は実行していません。存在しない URL で 404 になるかも、まだ確認していません。
+- **改善内容**: 事務所の一覧ページ `/office` を新規作成しました。事務所を合計登録者数の降順で並べ、順位・事務所名リンク・所属人数・合計登録者数・上位 3 人のアイコンを表示します。
+metadata（title・description・canonical）、ItemList の JSON-LD、`DataSourceNote` も付けています。
+`sitemap.ts` の `PAGES` とフッターに `/office` を追加し、事務所詳細ページに `← 事務所一覧` のリンクと、パンくずおよび BreadcrumbList の `ホーム > 事務所一覧 > {事務所名}` への変更を入れました。
+読み込み中表示のため `app/office/loading.tsx` も追加しています。`tsc` と `npm run build` は実行していません。

@@ -97,7 +97,7 @@ export default async function OfficePage({ params }: PageProps) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "ホーム", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "VTuber", item: `${SITE_URL}/vtuber` },
+      { "@type": "ListItem", position: 2, name: "事務所一覧", item: `${SITE_URL}/office` },
       { "@type": "ListItem", position: 3, name: office.name, item: canonicalUrl },
     ],
   };
@@ -114,14 +114,20 @@ export default async function OfficePage({ params }: PageProps) {
           ホーム
         </Link>
         <span aria-hidden>›</span>
-        <Link href="/vtuber" className={linkClass}>
-          VTuber
+        <Link href="/office" className={linkClass}>
+          事務所一覧
         </Link>
         <span aria-hidden>›</span>
         <span className="truncate text-zinc-800 dark:text-zinc-100">
           {office.name}
         </span>
       </nav>
+
+      <p className="mb-2 text-sm">
+        <Link href="/office" className={linkClass}>
+          ← 事務所一覧
+        </Link>
+      </p>
 
       <h1 className="mb-3 text-2xl font-extrabold tracking-tight">
         {office.name}所属VTuber一覧・登録者数ランキング
