@@ -71,7 +71,7 @@
     - `app/office/[officeKey]/page.tsx`: 見出しの上か下に `← 事務所一覧` のリンク（`/office`）を置き、BreadcrumbList の JSON-LD があれば `ホーム > 事務所一覧 > {事務所名}` にする。
   - **完了条件**: `npx tsc --noEmit` と `npm run build` が通る。`/office` が 200 で事務所が並び、各リンクが `/office/{officeKey}` に飛ぶ。sitemap に `/office` がある。
 
-- [ ] **DEBUT-1. デビュー年別の VTuber 一覧ページ（`/debut/{year}`）を作る**
+- [x] **DEBUT-1. デビュー年別の VTuber 一覧ページ（`/debut/{year}`）を作る**
   - **対象ファイル**:
     `lib/debut-data.ts`（新規）
     `app/debut/[year]/page.tsx`（新規）

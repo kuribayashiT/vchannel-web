@@ -1,13 +1,17 @@
 ### 🚀 自動実装の成果
-- **タスク**: **OFFICE-2. 事務所の一覧ページ（`/office`）を作る**
+- **タスク**: **DEBUT-1. デビュー年別の VTuber 一覧ページ（`/debut/{year}`）を作る**
 - **変更したファイル**:
-  - `app/office/page.tsx`
-  - `app/office/loading.tsx`
+  - `lib/debut-data.ts`
+  - `app/debut/[year]/loading.tsx`
+  - `app/debut/[year]/page.tsx`
+  - `app/debut/page.tsx`
   - `app/sitemap.ts`
-  - `components/SiteFooter.tsx`
-  - `app/office/[officeKey]/page.tsx`
+  - `app/vtuber/[channelId]/page.tsx`
 - **仕様書の追記**: `### 6.1 SEO / AIO 方針（2026-11-09 策定）`
-- **改善内容**: 事務所の一覧ページ `/office` を新規作成しました。事務所を合計登録者数の降順で並べ、順位・事務所名リンク・所属人数・合計登録者数・上位 3 人のアイコンを表示します。
-metadata（title・description・canonical）、ItemList の JSON-LD、`DataSourceNote` も付けています。
-`sitemap.ts` の `PAGES` とフッターに `/office` を追加し、事務所詳細ページに `← 事務所一覧` のリンクと、パンくずおよび BreadcrumbList の `ホーム > 事務所一覧 > {事務所名}` への変更を入れました。
-読み込み中表示のため `app/office/loading.tsx` も追加しています。`tsc` と `npm run build` は実行していません。
+- **改善内容**: デビュー年別の VTuber 一覧ページ（`/debut`・`/debut/{year}`）を追加しました。`lib/debut-data.ts` に `getDebutYears()` と `MIN_DEBUT_MEMBERS_FOR_INDEX` を置いています。人数が 10 人未満の年は noindex にし、sitemap には 10 人以上の年だけを載せています。VTuber 詳細ページにはデビュー日の近くと FAQ に `{year}年デビューのVTuber一覧へ` のリンクを追加しました。
+
+`npx tsc --noEmit` と `npm run build` は実行していません。
+
+仕様の外で、次の 2 点を判断しました。
+- 一覧の名前は、他のページに合わせて `displayVtuberName` で短くした表示名にしています。
+- `app/debut/[year]/loading.tsx` を追加しました。`PageSkeleton` の export 形式を確認できなかったため、単純な div だけで骨組みを作っています。
