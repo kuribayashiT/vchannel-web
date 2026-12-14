@@ -793,6 +793,9 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - `/debut/{year}`: h1 `{year}年デビューのVTuber一覧（登録者数順）`、要約文（人数・JST の日付・1 位）、事務所別の人数上位 5、順位・アイコン・名前（`/vtuber/{channelId}`）・事務所・デビュー日・登録者数の表、前後の年（データのある年だけ）、`DataSourceNote`。年が 4 桁数字でない・データにない年は `notFound()`。人数が 10 人未満の年は `robots: { index: false, follow: true }`。title `{year}年デビューのVTuber一覧｜登録者数ランキング`、canonical `/debut/{year}`。`loading.tsx` は自前の簡易スケルトン。
   - `/debut`: 年ごとの `{year}年（N人）` リンクと上位 3 人の名前。
   - `/sitemap.xml` に `/debut` と、10 人以上の年の `/debut/{year}` を載せる（取得失敗時は年別ページを入れない）。`/vtuber/[channelId]` は、公式でなくデビュー年が 2010〜今年のときだけ、要約文の下と FAQ のデビュー日に `{year}年デビューのVTuber一覧へ` を出す（bundle の `detail.debut.year` と `currentYear` を使い、新しい取得は追加しない）。
+- **MILE-1 実装済み（もうすぐ節目の登録者数 `/milestones`）**: `lib/milestone-data.ts` の `getUpcomingMilestones()`（`"use cache"` + `cacheLife("hours")`）が `getSubscriberTransitionList()` の直近 30 日と VTuber 一覧（公式チャンネルを除く）から `estimateMilestone` を計算し、予測が出たものを `{ channelId, name, thumbnail, office, current, milestone, remaining, dailyGain, days, eta, asOf }` で返す。`buildMilestoneGroups()` が 100 万人・50 万人・10 万人のグループにし、予測日が近い順に最大 20 人、`days` が 365 を超えるものは除く。
+  - `app/milestones/page.tsx` は h1 `もうすぐ節目の登録者数に届くVTuber`、要約文（推移の最新日付時点）、グループごとの h2 `100万人まで あと少し` など、各行に名前（`/vtuber/{channelId}` へのリンク）・事務所・現在の登録者数・`あと {remaining} 人`・`{年}年{月}月ごろ（約{days}日後）`、注意書き `伸びが今のペースで続いた場合の目安です`、`DataSourceNote` を出す。title `もうすぐ登録者100万人・50万人・10万人のVTuber｜節目予測`、canonical `/milestones`。3 グループ合計 0 人（取得成功時）は `robots: { index: false, follow: true }`。`loading.tsx` は `PageSkeleton`（`list`・`4xl`）。
+  - `/sitemap.xml` の静的ページに `/milestones`（`daily`・0.6）、フッターに `もうすぐ節目` のリンクを追加。
 
 ### 6.2 画面遷移の体感速度（2026-11-14 策定）
 

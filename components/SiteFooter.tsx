@@ -8,6 +8,7 @@ const FOOTER_LINKS = [
   { href: "/guide", label: "ガイド・特集" },
   { href: "/reports", label: "月間レポート" },
   { href: "/office", label: "事務所一覧" },
+  { href: "/milestones", label: "もうすぐ節目" },
 ] as const;
 
 export function SiteFooter() {
