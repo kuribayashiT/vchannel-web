@@ -1,10 +1,8 @@
 ### 🚀 自動実装の成果
-- **タスク**: **POLICY-1. 編集方針・データの扱いのページ（`/editorial-policy`）を作る**
+- **タスク**: **GUIDE-2. ガイド記事に目次・関連記事・執筆者の欄を付ける**
 - **変更したファイル**:
-  - `app/editorial-policy/page.tsx`
-  - `app/about/page.tsx`
-  - `components/SiteFooter.tsx`
-  - `app/sitemap.ts`
+  - `lib/guide.ts`
+  - `components/GuideToc.tsx`
+  - `app/guide/[slug]/page.tsx`
 - **仕様書の追記**: `### 6.2 AdSense 審査対応の方針（2026-11-17 策定）`
-- **改善内容**: `/editorial-policy`（編集方針・データについて）ページを新規作成し、6 つの h2 節（データの出どころ・更新のタイミング・掲載する VTuber・記事・レポートについて・誤りを見つけたら・広告・アフィリエイトについて）を掲載しました。
-metadata（title・canonical `/editorial-policy`）を設定し、`/about` からのリンク、フッターの「編集方針」リンク、sitemap（monthly・0.4）を追加しました。
+- **改善内容**: ガイド記事に目次・関連記事・執筆者の欄を追加しました。`lib/guide.ts` に `extractHeadings` と `getRelatedGuides` を足し、本文の h2 には目次と同じ規則で id を付けます。`components/GuideToc.tsx` は新規作成で、見出しが 3 つ以上のときだけ目次を出します。`app/guide/[slug]/page.tsx` には、目次、関連記事、月間レポートとガイド一覧へのリンク、執筆者の欄を追加しました。`npx tsc --noEmit` と `npm run build` は実行していません。
