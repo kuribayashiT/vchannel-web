@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { GuideCard } from "@/components/GuideCard";
+import { GuideToc } from "@/components/GuideToc";
 import { getCachedVTuberPageData } from "@/lib/server-data";
-import { getAllGuides, getGuide } from "@/lib/guide";
+import { getAllGuides, getGuide, getRelatedGuides } from "@/lib/guide";
 import { OPERATOR_NAME, SITE_URL } from "@/lib/site";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -44,6 +46,7 @@ export default async function GuideArticlePage({ params }: PageProps) {
         guide.relatedVtubers?.includes(vtuber.channelId),
       )
     : [];
+  const relatedGuides = getRelatedGuides(guide.slug);
   const articleUrl = `${SITE_URL}/guide/${guide.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -77,6 +80,9 @@ export default async function GuideArticlePage({ params }: PageProps) {
       },
     ],
   };
+
+  const linkClass =
+    "inline-flex min-h-9 items-center rounded-full border border-zinc-200 px-4 text-sm text-blue-700 transition hover:border-blue-400 dark:border-zinc-700 dark:text-blue-300";
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-5 md:px-6 md:py-8">
@@ -128,8 +134,9 @@ export default async function GuideArticlePage({ params }: PageProps) {
             __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
+        <GuideToc headings={guide.headings} />
         <div
-          className="guide-markdown space-y-4 leading-7 text-zinc-700 dark:text-zinc-300 [&_a]:text-blue-700 [&_a]:underline [&_a]:underline-offset-2 dark:[&_a]:text-blue-300 [&_blockquote]:border-l-4 [&_blockquote]:border-zinc-300 [&_blockquote]:pl-4 [&_h2]:mt-9 [&_h2]:border-b [&_h2]:border-zinc-200 [&_h2]:pb-2 [&_h2]:text-xl [&_h2]:font-bold dark:[&_h2]:border-zinc-700 [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-bold [&_li]:ml-5 [&_ol]:list-decimal [&_p]:my-4 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:bg-zinc-100 [&_pre]:p-4 dark:[&_pre]:bg-zinc-900 [&_table]:block [&_table]:w-full [&_table]:overflow-x-auto [&_table]:text-left [&_td]:border [&_td]:border-zinc-200 [&_td]:px-3 [&_td]:py-2 dark:[&_td]:border-zinc-700 [&_th]:border [&_th]:border-zinc-200 [&_th]:bg-zinc-100 [&_th]:px-3 [&_th]:py-2 dark:[&_th]:border-zinc-700 dark:[&_th]:bg-zinc-900 [&_ul]:list-disc"
+          className="guide-markdown space-y-4 leading-7 text-zinc-700 dark:text-zinc-300 [&_a]:text-blue-700 [&_a]:underline [&_a]:underline-offset-2 dark:[&_a]:text-blue-300 [&_blockquote]:border-l-4 [&_blockquote]:border-zinc-300 [&_blockquote]:pl-4 [&_h2]:mt-9 [&_h2]:scroll-mt-20 [&_h2]:border-b [&_h2]:border-zinc-200 [&_h2]:pb-2 [&_h2]:text-xl [&_h2]:font-bold dark:[&_h2]:border-zinc-700 [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-bold [&_li]:ml-5 [&_ol]:list-decimal [&_p]:my-4 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:bg-zinc-100 [&_pre]:p-4 dark:[&_pre]:bg-zinc-900 [&_table]:block [&_table]:w-full [&_table]:overflow-x-auto [&_table]:text-left [&_td]:border [&_td]:border-zinc-200 [&_td]:px-3 [&_td]:py-2 dark:[&_td]:border-zinc-700 [&_th]:border [&_th]:border-zinc-200 [&_th]:bg-zinc-100 [&_th]:px-3 [&_th]:py-2 dark:[&_th]:border-zinc-700 dark:[&_th]:bg-zinc-900 [&_ul]:list-disc"
           dangerouslySetInnerHTML={{ __html: guide.html }}
         />
       </article>
@@ -155,6 +162,51 @@ export default async function GuideArticlePage({ params }: PageProps) {
           </div>
         </section>
       )}
+
+      <section className="mt-10" aria-labelledby="related-guides-title">
+        <h2 id="related-guides-title" className="mb-3 text-lg font-bold">
+          関連記事
+        </h2>
+        {relatedGuides.length > 0 && (
+          <div className="grid gap-3">
+            {relatedGuides.map((related) => (
+              <GuideCard key={related.slug} guide={related} />
+            ))}
+          </div>
+        )}
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link href="/reports" className={linkClass}>
+            月間レポート
+          </Link>
+          <Link href="/guide" className={linkClass}>
+            ガイド一覧
+          </Link>
+        </div>
+      </section>
+
+      <section
+        aria-label="執筆者"
+        className="mt-10 rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900"
+      >
+        <p className="font-bold">執筆：Vちゃんねる編集部</p>
+        <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
+          VTuber の登録者数・配信データを毎日集計しているデータサイトの運営チームです。
+        </p>
+        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          <Link
+            href="/about"
+            className="text-blue-700 underline underline-offset-2 dark:text-blue-300"
+          >
+            このサイトについて
+          </Link>
+          <Link
+            href="/editorial-policy"
+            className="text-blue-700 underline underline-offset-2 dark:text-blue-300"
+          >
+            編集方針
+          </Link>
+        </p>
+      </section>
     </main>
   );
 }

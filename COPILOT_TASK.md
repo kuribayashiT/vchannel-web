@@ -123,7 +123,7 @@
     - `app/about/page.tsx` に `/editorial-policy` へのリンクを 1 つ足す。`components/SiteFooter.tsx` に `{ href: "/editorial-policy", label: "編集方針" }`、`app/sitemap.ts` の `PAGES` に `/editorial-policy`（monthly・0.4）を追加。
   - **完了条件**: `npx tsc --noEmit` と `npm run build` が通る。`/editorial-policy` が 200 で表示され、フッターと `/about` からリンクされている。
 
-- [ ] **GUIDE-2. ガイド記事に目次・関連記事・執筆者の欄を付ける**
+- [x] **GUIDE-2. ガイド記事に目次・関連記事・執筆者の欄を付ける**
   - **対象ファイル**:
     `app/guide/[slug]/page.tsx`
     `lib/guide.ts`
