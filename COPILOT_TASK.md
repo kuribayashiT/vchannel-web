@@ -104,7 +104,7 @@
     - `app/sitemap.ts` の `PAGES` に `/milestones`（daily・0.6）、`components/SiteFooter.tsx` に `{ href: "/milestones", label: "もうすぐ節目" }` を追加。
   - **完了条件**: `npx tsc --noEmit` と `npm run build` が通る。`/milestones` が 200 で 3 つのグループが表示される。
 
-- [ ] **POLICY-1. 編集方針・データの扱いのページ（`/editorial-policy`）を作る**
+- [x] **POLICY-1. 編集方針・データの扱いのページ（`/editorial-policy`）を作る**
   - **対象ファイル**:
     `app/editorial-policy/page.tsx`（新規）
     `app/about/page.tsx`

@@ -94,6 +94,13 @@ export default function AboutPage() {
           <p>
             掲載データは、YouTubeの公開データなどをもとに定期的に集計しています。配信情報は数分〜1時間程度の間隔で更新され、登録者数は1日1回更新します。数値は集計時点のものであり、公式発表や各サービス上の最新表示と差が出る場合があります。
           </p>
+          <p className="mt-2">
+            データの出どころ、更新のタイミング、記事の作り方、誤りの直し方は
+            <Link href="/editorial-policy" className="ml-1 text-blue-600 underline hover:text-blue-500 dark:text-blue-400">
+              編集方針・データについて
+            </Link>
+            にまとめています。
+          </p>
         </section>
 
         <section>

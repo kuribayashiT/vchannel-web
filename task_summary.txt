@@ -1,15 +1,10 @@
 ### 🚀 自動実装の成果
-- **タスク**: **MILE-1. 「もうすぐ節目の登録者数」ページ（`/milestones`）を作る**
+- **タスク**: **POLICY-1. 編集方針・データの扱いのページ（`/editorial-policy`）を作る**
 - **変更したファイル**:
-  - `lib/milestone-data.ts`
-  - `app/milestones/page.tsx`
-  - `app/milestones/loading.tsx`
-  - `app/sitemap.ts`
+  - `app/editorial-policy/page.tsx`
+  - `app/about/page.tsx`
   - `components/SiteFooter.tsx`
-- **仕様書の追記**: `### 6.1 SEO / AIO 方針（2026-11-09 策定）`
-- **改善内容**: `/milestones`（もうすぐ節目の登録者数）ページを新規作成しました。節目予測のデータ取得は `lib/milestone-data.ts` の `getUpcomingMilestones()`、グループ化は同ファイルの `buildMilestoneGroups()` に置いています。`app/sitemap.ts` の `PAGES` に `/milestones`（daily・0.6）、`components/SiteFooter.tsx` に「もうすぐ節目」を追加しました。スケルトン用に `app/milestones/loading.tsx` も追加しています（新規サーバーページには `loading.tsx` を置くルールのため）。`tsc` と `npm run build` は実行していません。
-
-- 予測には各チャンネルの推移のうち、最新日から 30 日以内の点だけを使います。
-- 日付表示は、予測が出たチャンネルの推移データの最新日付（`asOf`）です。現在時刻は使っていません。
-- 名前は VTuber 一覧の `name` をそのまま使っています。サムネイルは取得していますが、行には表示していません。
-- 取得に失敗したときは、エラー文を出し、`noindex` にはしません。
+  - `app/sitemap.ts`
+- **仕様書の追記**: `### 6.2 AdSense 審査対応の方針（2026-11-17 策定）`
+- **改善内容**: `/editorial-policy`（編集方針・データについて）ページを新規作成し、6 つの h2 節（データの出どころ・更新のタイミング・掲載する VTuber・記事・レポートについて・誤りを見つけたら・広告・アフィリエイトについて）を掲載しました。
+metadata（title・canonical `/editorial-policy`）を設定し、`/about` からのリンク、フッターの「編集方針」リンク、sitemap（monthly・0.4）を追加しました。
