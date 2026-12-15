@@ -841,6 +841,7 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - `getReportMonths` は今月と `content/reports/*.json` がある月だけを返す。データのない過去の月は一覧・sitemap に出ず、URL は 404 になる。
   - `MonthlyReport.dataFrom`（YYYY-MM-DD）を追加し、ページでは `集計期間：M月D日〜M月D日` と表示する（`dataFrom` と `dataThrough` のどちらかが `null` なら表示しない）。
   - `buildCalendarMonthGrowth` は、月初より前の点がないチャンネルはその月の最初の点を基準にする（月内に 2 点以上必要）。`from` は月初より前の基準を使ったチャンネルがあれば月初、なければ実際に使った基準のうち最も早い日付。`MAX_MONTH_BASELINE_GAP_DAYS` の判定は月初より前の基準を使うときだけ行う。
+- POLICY-1 実装済み: `/editorial-policy`（編集方針・データについて）を `app/editorial-policy/page.tsx`（Server Component、データ取得なし）で追加した。h1 `編集方針・データについて`、h2 は `データの出どころ` / `更新のタイミング` / `掲載する VTuber` / `記事・レポートについて` / `誤りを見つけたら` / `広告・アフィリエイトについて`。`metadata` の title は `編集方針・データについて`、canonical は `/editorial-policy`。`/about` の「掲載データについて」と `components/SiteFooter.tsx`（`編集方針`）からリンクし、`app/sitemap.ts` の `PAGES` に `monthly`・0.4 で追加した。
 
 ## 7. SPEC.md との差異（コード基準）
 1. 下部ナビは 4 項目（ランキングは画面内タブバー）。SPEC.md は 5 タブ。

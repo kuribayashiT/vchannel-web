@@ -12,11 +12,12 @@ import { SITE_URL } from "@/lib/site";
 
 const PAGES: {
   path: string;
-  changeFrequency: "hourly" | "daily";
+  changeFrequency: "hourly" | "daily" | "monthly";
   priority: number;
 }[] = [
   { path: "/", changeFrequency: "hourly", priority: 1 },
   { path: "/about", changeFrequency: "daily", priority: 0.4 },
+  { path: "/editorial-policy", changeFrequency: "monthly", priority: 0.4 },
   { path: "/contact", changeFrequency: "daily", priority: 0.4 },
   { path: "/terms", changeFrequency: "daily", priority: 0.4 },
   { path: "/ranking", changeFrequency: "daily", priority: 0.8 },

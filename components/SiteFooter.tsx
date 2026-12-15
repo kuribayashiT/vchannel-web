@@ -2,6 +2,7 @@ import Link from "next/link";
 
 const FOOTER_LINKS = [
   { href: "/about", label: "このサイトについて" },
+  { href: "/editorial-policy", label: "編集方針" },
   { href: "/contact", label: "お問い合わせ" },
   { href: "/terms", label: "利用規約" },
   { href: "/privacy", label: "プライバシーポリシー" },
