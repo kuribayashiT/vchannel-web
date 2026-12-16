@@ -171,8 +171,48 @@ export default async function EventDatePage({ params }: PageProps) {
       : ""
   } #VTuber`;
 
+  const dateLabel = `${parsed.month}月${parsed.day}日`;
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "ホーム", item: SITE_URL },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "誕生日・周年カレンダー",
+        item: `${SITE_URL}/events`,
+      },
+      { "@type": "ListItem", position: 3, name: dateLabel, item: shareUrl },
+    ],
+  };
+  const crumbLinkClass = "text-blue-600 hover:underline dark:text-blue-400";
+
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-5 md:px-6 md:py-8">
+      <nav
+        aria-label="パンくず"
+        className="mb-3 flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-300"
+      >
+        <Link href="/" className={crumbLinkClass}>
+          ホーム
+        </Link>
+        <span aria-hidden>›</span>
+        <Link href="/events" className={crumbLinkClass}>
+          誕生日・周年カレンダー
+        </Link>
+        <span aria-hidden>›</span>
+        <span className="truncate text-zinc-800 dark:text-zinc-100">
+          {dateLabel}
+        </span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+
       <h1 className="mb-3 text-2xl font-extrabold tracking-tight">
         {titleWithNames(parsed.month, parsed.day, events)}
       </h1>

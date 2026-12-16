@@ -138,7 +138,7 @@
       - 記事の最後に執筆者の欄: `執筆：Vちゃんねる編集部`、一言「VTuber の登録者数・配信データを毎日集計しているデータサイトの運営チームです。」、`/about` と `/editorial-policy`（POLICY-1 で作るページ）へのリンク。
   - **完了条件**: `npx tsc --noEmit` と `npm run build` が通る。見出しが 3 つ以上ある記事（例 `/guide/vtuber-2026-year-review`）に目次・関連記事・執筆者の欄が出て、目次のリンクで該当の見出しに飛ぶ。
 
-- [ ] **CRUMB-1. 誕生日・月間レポートのページにパンくずを付ける**
+- [x] **CRUMB-1. 誕生日・月間レポートのページにパンくずを付ける**
   - **対象ファイル**:
     `app/events/[date]/page.tsx`
     `app/events/month/[month]/page.tsx`
