@@ -74,24 +74,51 @@ export default async function MonthlyReportPage({ params }: PageProps) {
     mainEntityOfPage: articleUrl,
     url: articleUrl,
   };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "ホーム", item: SITE_URL },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "月間レポート",
+        item: `${SITE_URL}/reports`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: monthLabel(month),
+        item: articleUrl,
+      },
+    ],
+  };
+  const crumbLinkClass = "text-blue-600 hover:underline dark:text-blue-400";
 
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-5 md:px-6 md:py-8">
-      <nav aria-label="パンくずリスト" className="mb-5 text-sm text-zinc-500">
-        <Link href="/" className="hover:underline">
+      <nav
+        aria-label="パンくず"
+        className="mb-5 flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-300"
+      >
+        <Link href="/" className={crumbLinkClass}>
           ホーム
         </Link>
-        <span className="mx-2" aria-hidden>
-          ›
-        </span>
-        <Link href="/reports" className="hover:underline">
+        <span aria-hidden>›</span>
+        <Link href="/reports" className={crumbLinkClass}>
           月間レポート
         </Link>
-        <span className="mx-2" aria-hidden>
-          ›
+        <span aria-hidden>›</span>
+        <span className="truncate text-zinc-800 dark:text-zinc-100">
+          {monthLabel(month)}
         </span>
-        <span aria-current="page">{monthLabel(month)}</span>
       </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
 
       <article>
         <header className="mb-7 border-b border-zinc-200 pb-5 dark:border-zinc-800">
