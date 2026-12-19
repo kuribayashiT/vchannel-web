@@ -1,0 +1,86 @@
+name: Weekly Benchmark & Task Proposals (auto)
+
+# 週 1 回、ベンチマーク先（data.vmato.jp）の構造と Search Console の数字を取得し、
+# それをもとに改善タスクを AI に作らせて COPILOT_TASK.md の「AI 提案タスク」に追記する。
+# 取得結果は docs/benchmark/ に保存する（毎日のタスク補充 scripts/weekly-ai-analyzer.js も参照する）。
+# 担当: Claude Code（パイプライン保守）。
+#
+# 費用: 取得部分は AI を使わない。タスク作成は Claude Sonnet 5.5 を 1 回（約 $0.1）。
+# Search Console は Secret GSC_SERVICE_ACCOUNT_JSON があるときだけ取得する。
+
+on:
+  schedule:
+    # 毎週月曜 JST 7:00（UTC 日曜 22:00）。毎日の自動実装（JST 9:00〜）より前に終わらせる
+    - cron: '0 22 * * 0'
+  workflow_dispatch:
+    inputs:
+      count:
+        description: '作るタスクの数'
+        required: false
+        default: '4'
+
+concurrency:
+  group: weekly-benchmark
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - run: npm ci
+
+      - name: Fetch benchmark (data.vmato.jp)
+        run: node scripts/benchmark/fetch-vmato.mjs
+
+      # 未設定・失敗しても、ベンチマークだけでタスク作成を続ける
+      - name: Fetch Search Console
+        continue-on-error: true
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/benchmark/fetch-gsc.mjs
+
+      - name: Propose tasks
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/benchmark/propose.mjs --count "${{ inputs.count || '4' }}" --source weekly
+
+      - name: Set date (JST)
+        id: date
+        run: echo "jst=$(TZ=Asia/Tokyo date '+%Y-%m-%d')" >> "$GITHUB_OUTPUT"
+
+      - name: Create Pull Request
+        id: cpr
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: auto-weekly-benchmark
+          add-paths: |
+            docs/benchmark/*
+            COPILOT_TASK.md
+          title: '📈 週次ベンチマークとタスク提案 (${{ steps.date.outputs.jst }})'
+          commit-message: 'chore(auto): 週次ベンチマークとタスク提案 (${{ steps.date.outputs.jst }})'
+          body: |
+            週 1 回の自動ジョブが、ベンチマーク（data.vmato.jp）と Search Console の数字を取得し、
+            改善タスクを `COPILOT_TASK.md` の「AI 提案タスク」に追記しました。
+
+            - 取得結果: `docs/benchmark/vmato-report.md`、`docs/benchmark/gsc-report.md`
+            - 追記したタスクは PM（Claude Code）が見直し、必要なら上の欄に移します。
+          delete-branch: true
+
+      - name: Auto-merge
+        if: steps.cpr.outputs.pull-request-url != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr merge "${{ steps.cpr.outputs.pull-request-url }}" --squash --delete-branch \
+            || gh pr merge "${{ steps.cpr.outputs.pull-request-url }}" --auto --squash --delete-branch

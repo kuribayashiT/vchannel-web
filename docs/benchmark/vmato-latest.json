@@ -1,0 +1,1103 @@
+{
+ "fetchedAt": "2026-12-19T04:07:05.554Z",
+ "sitemap": {
+  "total": 5440,
+  "counts": {
+   "/vtuber/*": 5216,
+   "/group/*": 182,
+   "/articles/*": 19,
+   "/ranking/youtube/*": 10,
+   "/ranking/twitch/*": 5,
+   "/": 1,
+   "/ranking": 1,
+   "/birthdays": 1,
+   "/terms": 1,
+   "/privacy": 1,
+   "/articles": 1,
+   "/groups": 1,
+   "/login-features": 1
+  },
+  "smallSections": {
+   "/": [
+    "/"
+   ],
+   "/ranking": [
+    "/ranking"
+   ],
+   "/birthdays": [
+    "/birthdays"
+   ],
+   "/terms": [
+    "/terms"
+   ],
+   "/privacy": [
+    "/privacy"
+   ],
+   "/articles": [
+    "/articles"
+   ],
+   "/ranking/youtube/*": [
+    "/ranking/youtube/followers",
+    "/ranking/youtube/totalViews",
+    "/ranking/youtube/weeklyFollowerGrowth",
+    "/ranking/youtube/monthlyFollowerGrowth",
+    "/ranking/youtube/weeklyViewGrowth",
+    "/ranking/youtube/monthlyViewGrowth",
+    "/ranking/youtube/weeklyGrowthRate",
+    "/ranking/youtube/monthlyGrowthRate",
+    "/ranking/youtube/weeklyViewGrowthRate",
+    "/ranking/youtube/monthlyViewGrowthRate"
+   ],
+   "/ranking/twitch/*": [
+    "/ranking/twitch/followers",
+    "/ranking/twitch/weeklyFollowerGrowth",
+    "/ranking/twitch/monthlyFollowerGrowth",
+    "/ranking/twitch/weeklyGrowthRate",
+    "/ranking/twitch/monthlyGrowthRate"
+   ],
+   "/groups": [
+    "/groups"
+   ],
+   "/login-features": [
+    "/login-features"
+   ],
+   "/articles/*": [
+    "/articles/01_2025_growth_summary",
+    "/articles/02_large_events_growth",
+    "/articles/03_style_comparison",
+    "/articles/04_group_trends",
+    "/articles/05_2026_predictions",
+    "/articles/06_2025_peak_concurrency",
+    "/articles/07_2025_steady_growth",
+    "/articles/08_event_type_comparison",
+    "/articles/09_debut_momentum",
+    "/articles/10_overseas_audience",
+    "/articles/11_revaluation_2025",
+    "/articles/12_twitch_presence",
+    "/articles/13_music_live_strength",
+    "/articles/14_clip_growth",
+    "/articles/15_long_stream_traits",
+    "/articles/16_gender_genre_trends",
+    "/articles/17_indie_vs_agency",
+    "/articles/18_madtown_aftergrowth",
+    "/articles/weekly-ranking-data-guide"
+   ]
+  }
+ },
+ "pages": [
+  {
+   "path": "/",
+   "status": 200,
+   "bytes": 312568,
+   "title": "ぶいまと！データ速報 | VTuberの登録者数・再生数ランキング",
+   "description": "VTuberの登録者数・再生数・伸び（週間／月間）などを、ランキングとグラフで見やすく確認できる『ぶいまと！データ速報』のトップページです。",
+   "headings": [
+    "h1 VTuberの「いま」と「伸び」がわかる。",
+    "h2 いま注目のVTuber",
+    "h2 ランキング",
+    "h3 週間登録者増加数",
+    "h3 週間再生増加数",
+    "h3 週間フォロワー増加数",
+    "h2 今日は誰の誕生日？",
+    "h2 次に伸びるVTuberを探す",
+    "h2 グループから探す",
+    "h2 数字の向こう側を読む",
+    "h3 2025年に伸びたVTuber総まとめ",
+    "h3 大型イベントで伸びたVTuber分析",
+    "h3 配信スタイル別の伸び方比較"
+   ],
+   "jsonLdTypes": [
+    "WebSite",
+    "WebPage",
+    "ImageObject",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 1624,
+   "internalLinkPatterns": {
+    "/": 4,
+    "/login-features": 1,
+    "/ranking": 4,
+    "/ranking/youtube/*": 4,
+    "/ranking/twitch/*": 2,
+    "/ranking/history": 1,
+    "/groups": 2,
+    "/birthdays": 1,
+    "/articles": 3,
+    "/vtuber/*": 19,
+    "/articles/*": 3,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/ranking",
+   "status": 200,
+   "bytes": 60072,
+   "title": "VTuberランキング一覧 | ぶいまと！データ速報",
+   "description": "YouTube登録者数・再生数、Twitchフォロワー数を総合・週間・月間・伸び率でチェック。気になるランキングからVTuberのデータを探せます。",
+   "headings": [
+    "h1 ランキングから見つける",
+    "h2 YouTube 登録者数",
+    "h2 YouTube 再生数",
+    "h2 Twitch フォロワー",
+    "h2 登録者規模で絞り込む",
+    "h2 過去のランキングを振り返る"
+   ],
+   "jsonLdTypes": [],
+   "textLength": 955,
+   "internalLinkPatterns": {
+    "/ranking": 3,
+    "/login-features": 2,
+    "/": 5,
+    "/ranking/youtube/*": 15,
+    "/ranking/twitch/*": 6,
+    "/ranking/history": 2,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 2,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/birthdays",
+   "status": 200,
+   "bytes": 1424393,
+   "title": "誕生日カレンダー | ぶいまと！データ速報",
+   "description": "VTuberの誕生日をカレンダー形式で一覧できます。推しの誕生日チェックにどうぞ。",
+   "headings": [
+    "h1 VTuber誕生日カレンダー",
+    "h2 1 月 誕生日: 269 人",
+    "h2 2 月 誕生日: 347 人",
+    "h2 3 月 誕生日: 351 人",
+    "h2 4 月 誕生日: 306 人",
+    "h2 5 月 誕生日: 287 人",
+    "h2 6 月 誕生日: 333 人",
+    "h2 7 月 誕生日: 369 人",
+    "h2 8 月 誕生日: 331 人",
+    "h2 9 月 誕生日: 320 人",
+    "h2 10 月 誕生日: 324 人",
+    "h2 11 月 誕生日: 370 人",
+    "h2 12 月 誕生日: 268 人"
+   ],
+   "jsonLdTypes": [
+    "CollectionPage",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 22955,
+   "internalLinkPatterns": {
+    "/birthdays": 2,
+    "/login-features": 1,
+    "/": 4,
+    "/ranking": 2,
+    "/ranking/youtube/*": 2,
+    "/ranking/twitch/*": 1,
+    "/ranking/history": 1,
+    "/groups": 1,
+    "/articles": 2,
+    "/vtuber/*": 3875,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/articles",
+   "status": 200,
+   "bytes": 116076,
+   "title": "VTuberシーンを深掘りできる分析記事まとめ | ぶいまと！データ速報",
+   "description": "成長傾向、同時接続、大型イベント、配信スタイル、Twitch、音楽、海外人気、個人勢と事務所勢の違いを分析し、記事にして公開しています。",
+   "headings": [
+    "h1 数字から読み解くVTuber",
+    "h2 まず読みたい注目記事",
+    "h3 2025年に伸びたVTuber総まとめ",
+    "h3 大型イベントで伸びたVTuber分析",
+    "h3 配信スタイル別の伸び方比較",
+    "h2 もっと読む",
+    "h3 グループ別の成長傾向",
+    "h3 2026年に伸びそうなVTuber予測",
+    "h3 2025年に同時接続が強かったVTuber総まとめ",
+    "h3 2025年に安定して伸びたVTuber分析",
+    "h3 大会・箱企画・歌イベント、どのイベントが伸びに効くのか",
+    "h3 VTuberの初速は何で決まるのか",
+    "h3 海外人気が強いVTuberの共通点",
+    "h3 2025年に再評価が進んだVTuber",
+    "h3 Twitchで存在感を高めたVTuber",
+    "h3 歌配信・ライブで強かったVTuber",
+    "h3 切り抜き経由で伸びたVTuber",
+    "h3 長時間配信で強いVTuberの特徴",
+    "h3 男女別・配信ジャンル別の成長傾向",
+    "h3 個人勢と事務所勢の伸び方比較",
+    "h3 2025年6月に開催したMadTown GTAで伸びたVTuberとその後の伸び",
+    "h3 VTuber週間ランキングの読み方：増加数と伸び率を実データで比較"
+   ],
+   "jsonLdTypes": [
+    "CollectionPage",
+    "ItemList",
+    "ListItem",
+    "BreadcrumbList"
+   ],
+   "textLength": 2688,
+   "internalLinkPatterns": {
+    "/articles": 3,
+    "/login-features": 1,
+    "/": 4,
+    "/ranking": 2,
+    "/ranking/youtube/*": 2,
+    "/ranking/twitch/*": 1,
+    "/ranking/history": 1,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles/*": 38,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/groups",
+   "status": 200,
+   "bytes": 234198,
+   "title": "VTuberグループ一覧 | ぶいまと！データ速報",
+   "description": "VTuberの所属グループから、メンバーや公式チャンネルのデータを探せます。",
+   "headings": [
+    "h1 グループから見つける",
+    "h2 にじさんじ",
+    "h2 にじさんじEN",
+    "h2 ホロライブ",
+    "h2 ホロライブEN",
+    "h2 ホロライブID",
+    "h2 ぶいすぽっ！",
+    "h2 ぶいすぽっ！EN",
+    "h2 ネオポルテ",
+    "h2 ななしいんく",
+    "h2 どっとライブ",
+    "h2 ぶいぱい",
+    "h2 Re:AcT",
+    "h2 Re:AcT Gaming",
+    "h2 神椿",
+    "h2 のりプロ",
+    "h2 MillionProduction",
+    "h2 ホロスターズ",
+    "h2 ホロスターズEN",
+    "h2 あおぎり高校",
+    "h2 ゆうぎり高校",
+    "h2 ビバップ高校",
+    "h2 VOMS",
+    "h2 すぺしゃりて",
+    "h2 Varium",
+    "h2 Brave group",
+    "h2 RIOT MUSIC",
+    "h2 RIONECTION(個人勢)",
+    "h2 ゆにれいど !",
+    "h2 Palette Project",
+    "h2 YUMENOS",
+    "h2 すずみあ",
+    "h2 RK Music",
+    "h2 LIVE UNION",
+    "h2 AMPTAKxCOLORS",
+    "h2 SneakerStep",
+    "h2 Meteorites",
+    "h2 ビジネスパートナー",
+    "h2 まりなす",
+    "h2 にゃんたじあ!"
+   ],
+   "jsonLdTypes": [],
+   "textLength": 4973,
+   "internalLinkPatterns": {
+    "/groups": 2,
+    "/login-features": 1,
+    "/": 4,
+    "/ranking": 2,
+    "/ranking/youtube/*": 2,
+    "/ranking/twitch/*": 1,
+    "/ranking/history": 1,
+    "/birthdays": 1,
+    "/articles": 2,
+    "/group/*": 167,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/login-features",
+   "status": 200,
+   "bytes": 40685,
+   "title": "ログインでできること | ぶいまと！データ速報",
+   "description": "最新ランキングや検索はログイン不要。共通アカウントで利用できる過去ランキングと、ぶいまと！データ速報の使い方を紹介します。",
+   "headings": [
+    "h1 ログインでできること",
+    "h2 いまの人気と伸びを知る",
+    "h2 過去の記録を振り返る",
+    "h2 3つのサイトを、ひとつのアカウントで。",
+    "h2 よくある質問"
+   ],
+   "jsonLdTypes": [],
+   "textLength": 1039,
+   "internalLinkPatterns": {
+    "/login-features": 2,
+    "/": 5,
+    "/ranking": 3,
+    "/ranking/youtube/*": 2,
+    "/ranking/twitch/*": 1,
+    "/ranking/history": 2,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 2,
+    "/auth": 1,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/ranking/youtube/followers",
+   "status": 200,
+   "bytes": 1578130,
+   "title": "YouTube登録者数ランキングTOP1000（2026/12/19時点） | ぶいまと！データ速報",
+   "description": "最新YouTube登録者数ランキングTOP1000を（2026/12/19時点）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "headings": [
+    "h1 YouTube 登録者数 ランキング TOP1000"
+   ],
+   "jsonLdTypes": [
+    "CollectionPage",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 21683,
+   "internalLinkPatterns": {
+    "/ranking/youtube/*": 5,
+    "/login-features": 2,
+    "/": 4,
+    "/ranking": 3,
+    "/ranking/twitch/*": 2,
+    "/ranking/history": 2,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 2,
+    "/vtuber/*": 1000,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/ranking/youtube/totalViews",
+   "status": 200,
+   "bytes": 1584111,
+   "title": "YouTube総再生数ランキングTOP1000（2026/12/19時点） | ぶいまと！データ速報",
+   "description": "最新YouTube総再生数ランキングTOP1000を（2026/12/19時点）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "headings": [
+    "h1 YouTube 総再生回数 ランキング TOP1000"
+   ],
+   "jsonLdTypes": [
+    "CollectionPage",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 23783,
+   "internalLinkPatterns": {
+    "/ranking/youtube/*": 5,
+    "/login-features": 2,
+    "/": 4,
+    "/ranking": 3,
+    "/ranking/twitch/*": 2,
+    "/ranking/history": 2,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 2,
+    "/vtuber/*": 1000,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/ranking/youtube/weeklyFollowerGrowth",
+   "status": 200,
+   "bytes": 1728795,
+   "title": "週間YouTube登録者増加数ランキングTOP1000（2026年12月07日～2026年12月13日） | ぶいまと！データ速報",
+   "description": "週間YouTube登録者増加数ランキングTOP1000を（2026年12月07日～2026年12月13日）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "headings": [
+    "h1 YouTube 週間登録者増加数 ランキング TOP1000"
+   ],
+   "jsonLdTypes": [
+    "CollectionPage",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 20237,
+   "internalLinkPatterns": {
+    "/ranking/youtube/*": 5,
+    "/login-features": 2,
+    "/": 4,
+    "/ranking": 3,
+    "/ranking/twitch/*": 2,
+    "/ranking/history": 2,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 2,
+    "/vtuber/*": 1000,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/ranking/youtube/monthlyFollowerGrowth",
+   "status": 200,
+   "bytes": 1729669,
+   "title": "月間YouTube登録者増加数ランキングTOP1000（2026年11月度） | ぶいまと！データ速報",
+   "description": "月間YouTube登録者増加数ランキングTOP1000を（2026年11月度）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "headings": [
+    "h1 YouTube 月間登録者増加数 ランキング TOP1000"
+   ],
+   "jsonLdTypes": [
+    "CollectionPage",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 20588,
+   "internalLinkPatterns": {
+    "/ranking/youtube/*": 5,
+    "/login-features": 2,
+    "/": 4,
+    "/ranking": 3,
+    "/ranking/twitch/*": 2,
+    "/ranking/history": 2,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 2,
+    "/vtuber/*": 1000,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/ranking/youtube/weeklyViewGrowth",
+   "status": 200,
+   "bytes": 1741400,
+   "title": "週間YouTube再生数増加ランキングTOP1000（2026年12月07日～2026年12月13日） | ぶいまと！データ速報",
+   "description": "週間YouTube再生数増加ランキングTOP1000を（2026年12月07日～2026年12月13日）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "headings": [
+    "h1 YouTube 週間再生数増加 ランキング TOP1000"
+   ],
+   "jsonLdTypes": [
+    "CollectionPage",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 22537,
+   "internalLinkPatterns": {
+    "/ranking/youtube/*": 5,
+    "/login-features": 2,
+    "/": 4,
+    "/ranking": 3,
+    "/ranking/twitch/*": 2,
+    "/ranking/history": 2,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 2,
+    "/vtuber/*": 1000,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/ranking/youtube/monthlyViewGrowth",
+   "status": 200,
+   "bytes": 1742448,
+   "title": "月間YouTube再生数増加ランキングTOP1000（2026年11月度） | ぶいまと！データ速報",
+   "description": "月間YouTube再生数増加ランキングTOP1000を（2026年11月度）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "headings": [
+    "h1 YouTube 月間再生数増加 ランキング TOP1000"
+   ],
+   "jsonLdTypes": [
+    "CollectionPage",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 23090,
+   "internalLinkPatterns": {
+    "/ranking/youtube/*": 5,
+    "/login-features": 2,
+    "/": 4,
+    "/ranking": 3,
+    "/ranking/twitch/*": 2,
+    "/ranking/history": 2,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 2,
+    "/vtuber/*": 1000,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/ranking/youtube/weeklyGrowthRate",
+   "status": 200,
+   "bytes": 1742586,
+   "title": "週間YouTube登録者増加率ランキングTOP1000（2026年12月07日～2026年12月13日） | ぶいまと！データ速報",
+   "description": "週間YouTube登録者増加率ランキングTOP1000を（2026年12月07日～2026年12月13日）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "headings": [
+    "h1 YouTube 週間登録者伸び率 ランキング TOP1000"
+   ],
+   "jsonLdTypes": [
+    "CollectionPage",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 20950,
+   "internalLinkPatterns": {
+    "/ranking/youtube/*": 5,
+    "/login-features": 2,
+    "/": 4,
+    "/ranking": 3,
+    "/ranking/twitch/*": 2,
+    "/ranking/history": 2,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 2,
+    "/vtuber/*": 1000,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/ranking/youtube/monthlyGrowthRate",
+   "status": 200,
+   "bytes": 1740735,
+   "title": "月間YouTube登録者増加率ランキングTOP1000（2026年11月度） | ぶいまと！データ速報",
+   "description": "月間YouTube登録者増加率ランキングTOP1000を（2026年11月度）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "headings": [
+    "h1 YouTube 月間登録者伸び率 ランキング TOP1000"
+   ],
+   "jsonLdTypes": [
+    "CollectionPage",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 20850,
+   "internalLinkPatterns": {
+    "/ranking/youtube/*": 5,
+    "/login-features": 2,
+    "/": 4,
+    "/ranking": 3,
+    "/ranking/twitch/*": 2,
+    "/ranking/history": 2,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 2,
+    "/vtuber/*": 1000,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/ranking/youtube/weeklyViewGrowthRate",
+   "status": 200,
+   "bytes": 1747267,
+   "title": "週間YouTube再生率ランキングTOP1000（2026年12月07日～2026年12月13日） | ぶいまと！データ速報",
+   "description": "週間YouTube再生率ランキングTOP1000を（2026年12月07日～2026年12月13日）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "headings": [
+    "h1 YouTube 週間再生率 ランキング TOP1000"
+   ],
+   "jsonLdTypes": [
+    "CollectionPage",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 23814,
+   "internalLinkPatterns": {
+    "/ranking/youtube/*": 5,
+    "/login-features": 2,
+    "/": 4,
+    "/ranking": 3,
+    "/ranking/twitch/*": 2,
+    "/ranking/history": 2,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 2,
+    "/vtuber/*": 1000,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/ranking/youtube/monthlyViewGrowthRate",
+   "status": 200,
+   "bytes": 1747476,
+   "title": "月間YouTube再生率ランキングTOP1000（2026年11月度） | ぶいまと！データ速報",
+   "description": "月間YouTube再生率ランキングTOP1000を（2026年11月度）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "headings": [
+    "h1 YouTube 月間再生率 ランキング TOP1000"
+   ],
+   "jsonLdTypes": [
+    "CollectionPage",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 24277,
+   "internalLinkPatterns": {
+    "/ranking/youtube/*": 5,
+    "/login-features": 2,
+    "/": 4,
+    "/ranking": 3,
+    "/ranking/twitch/*": 2,
+    "/ranking/history": 2,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 2,
+    "/vtuber/*": 1000,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/ranking/twitch/followers",
+   "status": 200,
+   "bytes": 1603627,
+   "title": "Twitchフォロワー数ランキングTOP1000（2026/12/19時点） | ぶいまと！データ速報",
+   "description": "最新Twitchフォロワー数ランキングTOP1000を（2026/12/19時点）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "headings": [
+    "h1 Twitch フォロワー数 ランキング TOP1000"
+   ],
+   "jsonLdTypes": [
+    "CollectionPage",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 21937,
+   "internalLinkPatterns": {
+    "/ranking/twitch/*": 3,
+    "/login-features": 2,
+    "/": 4,
+    "/ranking": 3,
+    "/ranking/youtube/*": 4,
+    "/ranking/history": 2,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 2,
+    "/vtuber/*": 1000,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/ranking/twitch/weeklyFollowerGrowth",
+   "status": 200,
+   "bytes": 1506273,
+   "title": "週間Twitchフォロワー増加数ランキングTOP1000（2026年12月07日～2026年12月13日） | ぶいまと！データ速報",
+   "description": "週間Twitchフォロワー増加数ランキングTOP1000を（2026年12月07日～2026年12月13日）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "headings": [
+    "h1 Twitch 週間フォロワー増加数 ランキング TOP1000"
+   ],
+   "jsonLdTypes": [
+    "CollectionPage",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 15864,
+   "internalLinkPatterns": {
+    "/ranking/twitch/*": 3,
+    "/login-features": 2,
+    "/": 4,
+    "/ranking": 3,
+    "/ranking/youtube/*": 4,
+    "/ranking/history": 2,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 2,
+    "/vtuber/*": 848,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/ranking/twitch/monthlyFollowerGrowth",
+   "status": 200,
+   "bytes": 1730353,
+   "title": "月間Twitchフォロワー増加数ランキングTOP1000（2026年11月度） | ぶいまと！データ速報",
+   "description": "月間Twitchフォロワー増加数ランキングTOP1000を（2026年11月度）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "headings": [
+    "h1 Twitch 月間フォロワー増加数 ランキング TOP1000"
+   ],
+   "jsonLdTypes": [
+    "CollectionPage",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 18680,
+   "internalLinkPatterns": {
+    "/ranking/twitch/*": 3,
+    "/login-features": 2,
+    "/": 4,
+    "/ranking": 3,
+    "/ranking/youtube/*": 4,
+    "/ranking/history": 2,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 2,
+    "/vtuber/*": 981,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/ranking/twitch/weeklyGrowthRate",
+   "status": 200,
+   "bytes": 687795,
+   "title": "週間Twitchフォロワー増加率ランキングTOP1000（2026年12月07日～2026年12月13日） | ぶいまと！データ速報",
+   "description": "週間Twitchフォロワー増加率ランキングTOP1000を（2026年12月07日～2026年12月13日）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "headings": [
+    "h1 Twitch 週間フォロワー伸び率 ランキング TOP1000"
+   ],
+   "jsonLdTypes": [
+    "CollectionPage",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 8099,
+   "internalLinkPatterns": {
+    "/ranking/twitch/*": 3,
+    "/login-features": 2,
+    "/": 4,
+    "/ranking": 3,
+    "/ranking/youtube/*": 4,
+    "/ranking/history": 2,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 2,
+    "/vtuber/*": 365,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/ranking/twitch/monthlyGrowthRate",
+   "status": 200,
+   "bytes": 742779,
+   "title": "月間Twitchフォロワー増加率ランキングTOP1000（2026年11月度） | ぶいまと！データ速報",
+   "description": "月間Twitchフォロワー増加率ランキングTOP1000を（2026年11月度）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "headings": [
+    "h1 Twitch 月間フォロワー伸び率 ランキング TOP1000"
+   ],
+   "jsonLdTypes": [
+    "CollectionPage",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 8784,
+   "internalLinkPatterns": {
+    "/ranking/twitch/*": 3,
+    "/login-features": 2,
+    "/": 4,
+    "/ranking": 3,
+    "/ranking/youtube/*": 4,
+    "/ranking/history": 2,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 2,
+    "/vtuber/*": 398,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/articles/01_2025_growth_summary",
+   "status": 200,
+   "bytes": 69488,
+   "title": "2025年に伸びたVTuber総まとめ | ぶいまと！データ速報",
+   "description": "2025年に伸びたVTuberを総整理。ショート動画、大型企画、通常配信、グループ導線の4視点から、成長の背景と共通点をわかりやすく解説します。",
+   "headings": [
+    "h1 2025年に伸びたVTuber総まとめ",
+    "h2 2025年は「見つかり方」が大きく変わった",
+    "h2 伸びたVTuberに共通していた三つの入口",
+    "h3 1. ショート動画や切り抜きで初見に届く",
+    "h3 2. 大型企画の中で役割を持つ",
+    "h3 3. 通常配信が受け皿になっている",
+    "h2 大型企画は“露出”より“文脈”が強い",
+    "h2 ショート動画・通常配信・SNSは役割分担で見るとわかりやすい",
+    "h2 箱の強みが個人に返ってきた年でもあった",
+    "h2 個人名で見る2025年の伸び方",
+    "h2 まとめ",
+    "h2 同じ名前だけで見ないための補足",
+    "h2 目次",
+    "h2 この記事でわかること",
+    "h2 関連記事",
+    "h2 参考にした公開情報"
+   ],
+   "jsonLdTypes": [
+    "Article",
+    "Organization",
+    "ImageObject",
+    "WebPage",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 4719,
+   "internalLinkPatterns": {
+    "/articles/*": 18,
+    "/login-features": 1,
+    "/": 4,
+    "/ranking": 2,
+    "/ranking/youtube/*": 2,
+    "/ranking/twitch/*": 1,
+    "/ranking/history": 1,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 3,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/articles/02_large_events_growth",
+   "status": 200,
+   "bytes": 64544,
+   "title": "大型イベントで伸びたVTuber分析 | ぶいまと！データ速報",
+   "description": "2025年の大型イベントで伸びたVTuberを分析。MadTown GTA (Beta) や大型フェスを手がかりに、露出が登録者増や同時接続にどうつながったのかを整理します。",
+   "headings": [
+    "h1 大型イベントで伸びたVTuber分析",
+    "h2 大型イベントが2025年に効いた理由",
+    "h2 2025年の代表的なイベントをどう見るか",
+    "h2 伸びが残る人と残らない人の差",
+    "h2 イベント別に見た伸びやすいポイント",
+    "h2 まとめ",
+    "h2 複数の出演者で見るとイベントの効き方がわかる",
+    "h2 目次",
+    "h2 この記事でわかること",
+    "h2 関連記事",
+    "h2 参考にした公開情報"
+   ],
+   "jsonLdTypes": [
+    "Article",
+    "Organization",
+    "ImageObject",
+    "WebPage",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 3578,
+   "internalLinkPatterns": {
+    "/articles/*": 18,
+    "/login-features": 1,
+    "/": 4,
+    "/ranking": 2,
+    "/ranking/youtube/*": 2,
+    "/ranking/twitch/*": 1,
+    "/ranking/history": 1,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 3,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/articles/03_style_comparison",
+   "status": 200,
+   "bytes": 66073,
+   "title": "配信スタイル別の伸び方比較 | ぶいまと！データ速報",
+   "description": "ショート動画・通常配信・Twitchで、VTuberの伸び方はどう変わるのか。2025年の視聴動向をもとに、各配信スタイルの強みと向いている成長パターンを比較します。",
+   "headings": [
+    "h1 配信スタイル別の伸び方比較",
+    "h2 2025年の配信スタイルは三層化していた",
+    "h2 ショート動画は“見つかる”には最強クラス",
+    "h2 通常配信は“残る人気”を作る",
+    "h2 Twitchは“濃いコミュニティ”で強みを出した",
+    "h2 結局は組み合わせで伸びた人が強かった",
+    "h2 具体例で見る、三つの伸び方",
+    "h2 まとめ",
+    "h2 配信スタイルの違いを個人名で広く見る",
+    "h2 目次",
+    "h2 この記事でわかること",
+    "h2 関連記事",
+    "h2 参考にした公開情報"
+   ],
+   "jsonLdTypes": [
+    "Article",
+    "Organization",
+    "ImageObject",
+    "WebPage",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 3954,
+   "internalLinkPatterns": {
+    "/articles/*": 18,
+    "/login-features": 1,
+    "/": 4,
+    "/ranking": 2,
+    "/ranking/youtube/*": 2,
+    "/ranking/twitch/*": 1,
+    "/ranking/history": 1,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 3,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/articles/04_group_trends",
+   "status": 200,
+   "bytes": 67001,
+   "title": "グループ別の成長傾向 | ぶいまと！データ速報",
+   "description": "2025年のVTuberシーンをグループ別に分析。ホロライブ、にじさんじ、ぶいすぽっ！など主要グループの強みと成長傾向を、視聴導線と企画力の観点から整理します。",
+   "headings": [
+    "h1 グループ別の成長傾向",
+    "h2 2025年は箱ごとの勝ち筋がはっきりした",
+    "h2 ホロライブは総合ブランド力の強さが際立った",
+    "h2 にじさんじは回遊性と接点の多さで強かった",
+    "h2 ぶいすぽっ！はゲーム文脈との接続で存在感",
+    "h2 中堅箱と個人勢にも十分な余地がある",
+    "h2 箱の色が見えた具体例",
+    "h2 グループごとの差が見えやすかった個別事例",
+    "h2 まとめ",
+    "h2 グループ比較も複数メンバーで見ると解像度が上がる",
+    "h2 目次",
+    "h2 この記事でわかること",
+    "h2 関連記事",
+    "h2 参考にした公開情報"
+   ],
+   "jsonLdTypes": [
+    "Article",
+    "Organization",
+    "ImageObject",
+    "WebPage",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 4185,
+   "internalLinkPatterns": {
+    "/articles/*": 18,
+    "/login-features": 1,
+    "/": 4,
+    "/ranking": 2,
+    "/ranking/youtube/*": 2,
+    "/ranking/twitch/*": 1,
+    "/ranking/history": 1,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 3,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/articles/05_2026_predictions",
+   "status": 200,
+   "bytes": 64060,
+   "title": "2026年に伸びそうなVTuber予測 | ぶいまと！データ速報",
+   "description": "2026年に伸びそうなVTuberの特徴を予測。ショート動画、大型企画、固定ファン、海外視聴などの観点から、次の成長パターンを読み解きます。",
+   "headings": [
+    "h1 2026年に伸びそうなVTuber予測",
+    "h2 2025年から見える三つの条件",
+    "h2 2026年に強そうなタイプ",
+    "h3 1. ショート動画と本配信の相性がいい人",
+    "h3 2. 大型企画で役割を持てる人",
+    "h3 3. コミュニティを継続的に温められる人",
+    "h2 2026年に注目したい指標",
+    "h2 2026年に注目したい具体例",
+    "h2 まとめ",
+    "h2 2026年を読むときも候補を分散して見る",
+    "h2 目次",
+    "h2 この記事でわかること",
+    "h2 関連記事",
+    "h2 参考にした公開情報"
+   ],
+   "jsonLdTypes": [
+    "Article",
+    "Organization",
+    "ImageObject",
+    "WebPage",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 3359,
+   "internalLinkPatterns": {
+    "/articles/*": 18,
+    "/login-features": 1,
+    "/": 4,
+    "/ranking": 2,
+    "/ranking/youtube/*": 2,
+    "/ranking/twitch/*": 1,
+    "/ranking/history": 1,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 3,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/vtuber/57ntt5nobq3f47ss72cmcu1z",
+   "status": 200,
+   "bytes": 72087,
+   "title": "1106(ひとり)のデータ | ぶいまと！データ速報",
+   "description": "1106(ひとり)のYouTube登録者数・YouTube再生数を掲載しています。推移グラフは取得できた期間のデータを表示し、未取得の値は「—」で示します。",
+   "headings": [
+    "h1 1106(ひとり)",
+    "h2 詳細情報",
+    "h2 1106(ひとり)のデータページ概要"
+   ],
+   "jsonLdTypes": [
+    "ProfilePage",
+    "Person",
+    "Organization",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 1046,
+   "internalLinkPatterns": {
+    "/vtuber/*": 1,
+    "/login-features": 1,
+    "/": 4,
+    "/ranking": 3,
+    "/ranking/youtube/*": 3,
+    "/ranking/twitch/*": 1,
+    "/ranking/history": 1,
+    "/groups": 1,
+    "/birthdays": 2,
+    "/articles": 2,
+    "/group/*": 2,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  },
+  {
+   "path": "/group/1a2689wnkasy50lwhl226w3z",
+   "status": 200,
+   "bytes": 64443,
+   "title": "株式会社シーガルのデータ | ぶいまと！データ速報",
+   "description": "株式会社シーガルの所属VTuberや公式チャンネルのデータ（登録者数・再生数など）をまとめて確認できるページです。",
+   "headings": [
+    "h1 株式会社シーガル",
+    "h2 関連グループ",
+    "h2 公式・ユニットチャンネル ( 1 件)",
+    "h2 活動中のタレント ( 13 人)",
+    "h2 引退・卒業・活動終了 ( 0 人)"
+   ],
+   "jsonLdTypes": [
+    "ProfilePage",
+    "Organization",
+    "ImageObject",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "textLength": 1088,
+   "internalLinkPatterns": {
+    "/group/*": 1,
+    "/login-features": 1,
+    "/": 4,
+    "/ranking": 3,
+    "/ranking/youtube/*": 2,
+    "/ranking/twitch/*": 1,
+    "/ranking/history": 1,
+    "/groups": 1,
+    "/birthdays": 1,
+    "/articles": 2,
+    "/vtuber/*": 5,
+    "/terms": 1,
+    "/privacy": 1
+   }
+  }
+ ]
+}

@@ -63,6 +63,11 @@ export function hasOpenPmTask(content) {
   return false;
 }
 
+/** パイプラインが実装する未完了タスク（【Copilot】付きを除く）の数。AI 提案セクションも含む */
+export function countOpenPipelineTasks(content) {
+  return content.split('\n').filter((l) => OPEN_TASK_LINE.test(l) && !l.includes(COPILOT_ONLY_MARK)).length;
+}
+
 /** タスク行（タイトル）だけを返す。重複チェック用に AI へ渡す */
 export function taskTitleLines(content) {
   return taskLines(content).join('\n');
