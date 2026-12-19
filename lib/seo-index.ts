@@ -5,7 +5,7 @@ import { loadVTuberIndex } from "@/lib/server-data";
 export const INDEXABLE_VTUBER_LIMIT = 300;
 
 /** 検索に見せる誕生日・記念日ページの最小人数（その日の人数がこの値以上なら index） */
-export const MIN_EVENT_COUNT_FOR_INDEX = 3;
+export const MIN_EVENT_COUNT_FOR_INDEX = 10;
 
 /** その日の誕生日・記念日の人数が、検索に見せる基準を満たすか */
 export function isIndexableEventCount(count: number): boolean {

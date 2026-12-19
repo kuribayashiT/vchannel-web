@@ -797,6 +797,7 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - `app/milestones/page.tsx` は h1 `もうすぐ節目の登録者数に届くVTuber`、要約文（推移の最新日付時点）、グループごとの h2 `100万人まで あと少し` など、各行に名前（`/vtuber/{channelId}` へのリンク）・事務所・現在の登録者数・`あと {remaining} 人`・`{年}年{月}月ごろ（約{days}日後）`、注意書き `伸びが今のペースで続いた場合の目安です`、`DataSourceNote` を出す。title `もうすぐ登録者100万人・50万人・10万人のVTuber｜節目予測`、canonical `/milestones`。3 グループ合計 0 人（取得成功時）は `robots: { index: false, follow: true }`。`loading.tsx` は `PageSkeleton`（`list`・`4xl`）。
   - `/sitemap.xml` の静的ページに `/milestones`（`daily`・0.6）、フッターに `もうすぐ節目` のリンクを追加。
 - **CRUMB-1 実装済み（誕生日・月間レポートのパンくず）**: `/events/[date]`・`/events/month/[month]`・`/reports/[month]` の h1 の上に、`/office/[officeKey]` と同じ見た目のパンくず（`nav aria-label="パンくず"`、`ホーム › 誕生日・周年カレンダー › 12月13日` / `ホーム › 誕生日・周年カレンダー › 12月` / `ホーム › 月間レポート › 2026年11月`）と、同じ内容の BreadcrumbList の JSON-LD を置いた。JSON-LD は既存の ItemList・Article とは別の `<script type="application/ld+json">` で、URL は `SITE_URL` から作る。noindex の判定は変えていない。
+- **QUAL-6 実装済み**: `lib/seo-index.ts` の `MIN_EVENT_COUNT_FOR_INDEX` を 3 から 10 に変更した。QUAL-2 および「検索に見せるページの絞り込み」の記述にある「3 人以上」は、いずれも「10 人以上」に読み替える。`/events/[date]` の noindex 判定と `/sitemap.xml` の日付ページは `isIndexableEventCount` に従うため、10 人以上の日だけを index・sitemap に載せる（sitemap の `/events/{MM-DD}` は 30 前後になる）。10 人未満の日（例 `/events/12-19`）は削除せず、`robots: { index: false, follow: true }` のまま表示し、月ごとの一覧や前後の日付からのリンクも残す。
 
 ### 6.2 画面遷移の体感速度（2026-11-14 策定）
 

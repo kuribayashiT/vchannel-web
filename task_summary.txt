@@ -1,11 +1,8 @@
 ### 🚀 自動実装の成果
-- **タスク**: **CRUMB-1. 誕生日・月間レポートのページにパンくずを付ける**
+- **タスク**: **QUAL-6. 誕生日・周年の日付ページは、10 人以上の日だけ検索に見せる**
 - **変更したファイル**:
-  - `app/events/[date]/page.tsx`
-  - `app/events/month/[month]/page.tsx`
-  - `app/reports/[month]/page.tsx`
+  - `lib/seo-index.ts`
 - **仕様書の追記**: `### 6.1 SEO / AIO 方針（2026-11-09 策定）`
-- **改善内容**: 誕生日（`/events/[date]`）、月ごとの一覧（`/events/month/[month]`）、月間レポート（`/reports/[month]`）の3ページに、h1 の上の見た目のパンくずと BreadcrumbList の JSON-LD を追加しました。
-見た目とリンク先は `app/office/[officeKey]/page.tsx` のパンくずに合わせています。
-既存の JSON-LD（ItemList、Article）は変えず、パンくずは別の `<script type="application/ld+json">` にしました。noindex の判定は変更していません。
-`/reports/[month]` には既にパンくずの表示があったため、office ページと同じ見た目に差し替え、JSON-LD を足しています。
+- **改善内容**: `lib/seo-index.ts` の `MIN_EVENT_COUNT_FOR_INDEX` を 3 から 10 に変更しました。`/events/[date]` の noindex 判定と `app/sitemap.ts` の日付ページの出し分けは `isIndexableEventCount` 経由なので、他のファイルの変更は不要です。10 人未満の日のページは削除せず、`noindex, follow` のまま表示し、月のページや前後の日からのリンクも残します。
+`npx tsc --noEmit` と `npm run build` は実行しておらず、sitemap の件数（30 前後）と `/events/12-19` の `noindex, follow` も未確認です。
+FRONTEND_SPEC.md は QUAL-2 の「3 人」の記述を直接は直せないため、6.1 の節末に QUAL-6 として「3 人 → 10 人」の追記だけ出力しています。
