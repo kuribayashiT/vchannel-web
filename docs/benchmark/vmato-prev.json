@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-19T04:13:12.679Z",
+ "fetchedAt": "2026-12-19T08:16:00.608Z",
  "sitemap": {
   "total": 5440,
   "counts": {
@@ -88,7 +88,7 @@
   {
    "path": "/",
    "status": 200,
-   "bytes": 312582,
+   "bytes": 312579,
    "title": "ぶいまと！データ速報 | VTuberの登録者数・再生数ランキング",
    "description": "VTuberの登録者数・再生数・伸び（週間／月間）などを、ランキングとグラフで見やすく確認できる『ぶいまと！データ速報』のトップページです。",
    "headings": [
@@ -113,7 +113,7 @@
     "BreadcrumbList",
     "ListItem"
    ],
-   "textLength": 1635,
+   "textLength": 1629,
    "internalLinkPatterns": {
     "/": 4,
     "/login-features": 1,
