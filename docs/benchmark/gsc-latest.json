@@ -1,0 +1,1434 @@
+{
+ "fetchedAt": "2026-12-19T08:35:51.351Z",
+ "siteUrl": "sc-domain:vchannel.net",
+ "periods": {
+  "cur": {
+   "startDate": "2026-11-19",
+   "endDate": "2026-12-16"
+  },
+  "prev": {
+   "startDate": "2026-10-22",
+   "endDate": "2026-11-18"
+  }
+ },
+ "totals": {
+  "cur": {
+   "clicks": 19,
+   "impressions": 1503,
+   "ctr": 0.012641383898868928,
+   "position": 15.9208250166334
+  },
+  "prev": {
+   "clicks": 19,
+   "impressions": 1290,
+   "ctr": 0.014728682170542635,
+   "position": 15.94108527131783
+  }
+ },
+ "queries": [
+  {
+   "keys": [
+    "あんずちゃんねる"
+   ],
+   "clicks": 1,
+   "impressions": 2,
+   "ctr": 0.5,
+   "position": 8
+  },
+  {
+   "keys": [
+    "クロフォル"
+   ],
+   "clicks": 1,
+   "impressions": 1,
+   "ctr": 1,
+   "position": 39
+  },
+  {
+   "keys": [
+    "星宮ちょこ"
+   ],
+   "clicks": 1,
+   "impressions": 12,
+   "ctr": 0.08333333333333333,
+   "position": 11.166666666666666
+  },
+  {
+   "keys": [
+    "月夜見レオ ジュニア"
+   ],
+   "clicks": 1,
+   "impressions": 4,
+   "ctr": 0.25,
+   "position": 8.5
+  },
+  {
+   "keys": [
+    "8/20 誕生日 にじさんじ"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "keys": [
+    "annin miru"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 15.5
+  },
+  {
+   "keys": [
+    "ark arp"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 30
+  },
+  {
+   "keys": [
+    "caerula aki"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 24
+  },
+  {
+   "keys": [
+    "cera vtuber"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "keys": [
+    "deluta"
+   ],
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 8.166666666666668
+  },
+  {
+   "keys": [
+    "dika豚足姬"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "keys": [
+    "ebi vtuber"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "keys": [
+    "enna alouette"
+   ],
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 18.666666666666668
+  },
+  {
+   "keys": [
+    "hanamiya rica"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 33
+  },
+  {
+   "keys": [
+    "hoozuki irys"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "keys": [
+    "hoshimiya choco"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 28.5
+  },
+  {
+   "keys": [
+    "kei stellaria"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "keys": [
+    "konkon aria"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "keys": [
+    "konnkonnaria"
+   ],
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 8.75
+  },
+  {
+   "keys": [
+    "korone"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "keys": [
+    "korone ch"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "keys": [
+    "korone ch. 戌神ころね"
+   ],
+   "clicks": 0,
+   "impressions": 12,
+   "ctr": 0,
+   "position": 20.666666666666668
+  },
+  {
+   "keys": [
+    "koseki bijou"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 79
+  },
+  {
+   "keys": [
+    "laplus darkness"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 32
+  },
+  {
+   "keys": [
+    "ltk とおこ"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 16
+  },
+  {
+   "keys": [
+    "marika"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 31
+  },
+  {
+   "keys": [
+    "marika ch. 真理果"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "keys": [
+    "miko ch"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 11
+  },
+  {
+   "keys": [
+    "miko ch. さくらみこ"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 11
+  },
+  {
+   "keys": [
+    "miru vtuber"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 21.5
+  },
+  {
+   "keys": [
+    "mixst"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 35
+  },
+  {
+   "keys": [
+    "mixstgirls"
+   ],
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 25
+  },
+  {
+   "keys": [
+    "nerumero"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 11
+  },
+  {
+   "keys": [
+    "nightmare vtuber"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "keys": [
+    "nimi nightmare"
+   ],
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 37.75
+  },
+  {
+   "keys": [
+    "nimi vtuber"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "keys": [
+    "nisha nixyeva"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "keys": [
+    "novamore"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "keys": [
+    "omegaα ホロライブ"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 10.5
+  },
+  {
+   "keys": [
+    "p 丸"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 31
+  },
+  {
+   "keys": [
+    "pekora ch"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "keys": [
+    "pekora ch. 兎田ぺこら"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "keys": [
+    "p丸"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 31
+  },
+  {
+   "keys": [
+    "raki kazuki"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 18.5
+  },
+  {
+   "keys": [
+    "rica ch"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 11
+  },
+  {
+   "keys": [
+    "rica ch. / 花宮莉歌"
+   ],
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 25.25
+  },
+  {
+   "keys": [
+    "sakinomoco"
+   ],
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 6.333333333333333
+  },
+  {
+   "keys": [
+    "sakura uno"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 15
+  },
+  {
+   "keys": [
+    "shiori novella"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 38
+  },
+  {
+   "keys": [
+    "sirayukireido"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 72
+  }
+ ],
+ "pages": [
+  {
+   "keys": [
+    "https://www.vchannel.net/"
+   ],
+   "clicks": 2,
+   "impressions": 27,
+   "ctr": 0.07407407407407407,
+   "position": 34.96296296296296
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/02-18"
+   ],
+   "clicks": 1,
+   "impressions": 2,
+   "ctr": 0.5,
+   "position": 4.5
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/07-07"
+   ],
+   "clicks": 1,
+   "impressions": 21,
+   "ctr": 0.047619047619047616,
+   "position": 5.809523809523809
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/10-30"
+   ],
+   "clicks": 1,
+   "impressions": 4,
+   "ctr": 0.25,
+   "position": 3.5
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/10-31"
+   ],
+   "clicks": 1,
+   "impressions": 1,
+   "ctr": 1,
+   "position": 1
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/11-15"
+   ],
+   "clicks": 1,
+   "impressions": 2,
+   "ctr": 0.5,
+   "position": 4
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/11-27"
+   ],
+   "clicks": 1,
+   "impressions": 3,
+   "ctr": 0.3333333333333333,
+   "position": 2.333333333333333
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/vtuber"
+   ],
+   "clicks": 1,
+   "impressions": 68,
+   "ctr": 0.014705882352941176,
+   "position": 13.514705882352942
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/vtuber/UC1DCedRgGHBdm81E1llLhOQ"
+   ],
+   "clicks": 1,
+   "impressions": 11,
+   "ctr": 0.09090909090909091,
+   "position": 10.181818181818182
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/vtuber/UC5UPG3fV3zzuq-JLPw-XdWQ"
+   ],
+   "clicks": 1,
+   "impressions": 14,
+   "ctr": 0.07142857142857142,
+   "position": 20.928571428571427
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/vtuber/UC9Cvblf51Ji0BZorqLy7HjQ"
+   ],
+   "clicks": 1,
+   "impressions": 8,
+   "ctr": 0.125,
+   "position": 6.25
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/vtuber/UCEk1_ZVGRiVV-gxHT9wdNMg"
+   ],
+   "clicks": 1,
+   "impressions": 31,
+   "ctr": 0.03225806451612903,
+   "position": 10.483870967741936
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/vtuber/UCKCb7zirdauYVUPokYvoNTQ"
+   ],
+   "clicks": 1,
+   "impressions": 10,
+   "ctr": 0.1,
+   "position": 6.5
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/vtuber/UCOoFLF5LEgA7WH08krUFa9Q"
+   ],
+   "clicks": 1,
+   "impressions": 17,
+   "ctr": 0.058823529411764705,
+   "position": 12.294117647058824
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/vtuber/UCRzoTlvAr66LWn41B7QSu1Q"
+   ],
+   "clicks": 1,
+   "impressions": 9,
+   "ctr": 0.1111111111111111,
+   "position": 16.444444444444443
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/vtuber/UCXN-ZRdGnFtLiJ8EY1i_alg"
+   ],
+   "clicks": 1,
+   "impressions": 6,
+   "ctr": 0.16666666666666666,
+   "position": 17.5
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/vtuber/UCerH0KOGyPaC5WueExiicZQ"
+   ],
+   "clicks": 1,
+   "impressions": 5,
+   "ctr": 0.2,
+   "position": 16.8
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/vtuber/UClGFnX9xMYxuyxeXB95Hvjw"
+   ],
+   "clicks": 1,
+   "impressions": 8,
+   "ctr": 0.125,
+   "position": 11.5
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/vtuber/UCz6vnIbgiqFT9xUcD6Bp65Q"
+   ],
+   "clicks": 1,
+   "impressions": 2,
+   "ctr": 0.5,
+   "position": 24.5
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/about"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/01-24"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/01-27"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 2
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/02-15"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/02-17"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/02-29"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 11
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/03-05"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 10.5
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/03-06"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/03-08"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 5
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/03-09"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 11
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/04-01"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 43
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/04-11"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/04-17"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 4
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/05-02"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/05-07"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/05-21"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 11
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/05-25"
+   ],
+   "clicks": 0,
+   "impressions": 5,
+   "ctr": 0,
+   "position": 91.6
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/05-26"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 5
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/05-31"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 86
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/06-20"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/06-25"
+   ],
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 83.33333333333333
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/07-10"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/07-23"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/07-26"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 15
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/08-06"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 13
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/08-17"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 11
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/08-19"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/08-20"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/08-26"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/08-31"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/events/09-06"
+   ],
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 8.5
+  }
+ ],
+ "daily": [
+  {
+   "keys": [
+    "2026-11-11"
+   ],
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "keys": [
+    "2026-11-12"
+   ],
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "keys": [
+    "2026-11-13"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 13
+  },
+  {
+   "keys": [
+    "2026-11-14"
+   ],
+   "clicks": 2,
+   "impressions": 58,
+   "ctr": 0.034482758620689655,
+   "position": 15.982758620689655
+  },
+  {
+   "keys": [
+    "2026-11-15"
+   ],
+   "clicks": 4,
+   "impressions": 236,
+   "ctr": 0.01694915254237288,
+   "position": 16.313559322033896
+  },
+  {
+   "keys": [
+    "2026-11-16"
+   ],
+   "clicks": 4,
+   "impressions": 341,
+   "ctr": 0.011730205278592375,
+   "position": 14.495601173020528
+  },
+  {
+   "keys": [
+    "2026-11-17"
+   ],
+   "clicks": 5,
+   "impressions": 325,
+   "ctr": 0.015384615384615385,
+   "position": 19.572307692307692
+  },
+  {
+   "keys": [
+    "2026-11-18"
+   ],
+   "clicks": 4,
+   "impressions": 328,
+   "ctr": 0.012195121951219513,
+   "position": 13.588414634146341
+  },
+  {
+   "keys": [
+    "2026-11-19"
+   ],
+   "clicks": 5,
+   "impressions": 361,
+   "ctr": 0.013850415512465374,
+   "position": 14.155124653739612
+  },
+  {
+   "keys": [
+    "2026-11-20"
+   ],
+   "clicks": 4,
+   "impressions": 277,
+   "ctr": 0.01444043321299639,
+   "position": 14.657039711191336
+  },
+  {
+   "keys": [
+    "2026-11-21"
+   ],
+   "clicks": 2,
+   "impressions": 250,
+   "ctr": 0.008,
+   "position": 15.448
+  },
+  {
+   "keys": [
+    "2026-11-22"
+   ],
+   "clicks": 6,
+   "impressions": 181,
+   "ctr": 0.03314917127071823,
+   "position": 15.867403314917127
+  },
+  {
+   "keys": [
+    "2026-11-23"
+   ],
+   "clicks": 1,
+   "impressions": 183,
+   "ctr": 0.00546448087431694,
+   "position": 16.338797814207652
+  },
+  {
+   "keys": [
+    "2026-11-24"
+   ],
+   "clicks": 1,
+   "impressions": 147,
+   "ctr": 0.006802721088435374,
+   "position": 18.72108843537415
+  },
+  {
+   "keys": [
+    "2026-11-25"
+   ],
+   "clicks": 0,
+   "impressions": 75,
+   "ctr": 0,
+   "position": 11.48
+  },
+  {
+   "keys": [
+    "2026-11-26"
+   ],
+   "clicks": 0,
+   "impressions": 11,
+   "ctr": 0,
+   "position": 51.72727272727273
+  },
+  {
+   "keys": [
+    "2026-11-27"
+   ],
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 30.333333333333332
+  },
+  {
+   "keys": [
+    "2026-11-28"
+   ],
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "keys": [
+    "2026-11-29"
+   ],
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "keys": [
+    "2026-11-30"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 14
+  },
+  {
+   "keys": [
+    "2026-12-01"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 86
+  },
+  {
+   "keys": [
+    "2026-12-02"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "keys": [
+    "2026-12-03"
+   ],
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "keys": [
+    "2026-12-04"
+   ],
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "keys": [
+    "2026-12-05"
+   ],
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "keys": [
+    "2026-12-06"
+   ],
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 34.666666666666664
+  },
+  {
+   "keys": [
+    "2026-12-07"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 88
+  },
+  {
+   "keys": [
+    "2026-12-08"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 44
+  },
+  {
+   "keys": [
+    "2026-12-09"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 69
+  },
+  {
+   "keys": [
+    "2026-12-10"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "keys": [
+    "2026-12-11"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 49
+  },
+  {
+   "keys": [
+    "2026-12-12"
+   ],
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "keys": [
+    "2026-12-13"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 81.5
+  },
+  {
+   "keys": [
+    "2026-12-14"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 83
+  },
+  {
+   "keys": [
+    "2026-12-15"
+   ],
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "keys": [
+    "2026-12-16"
+   ],
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  }
+ ],
+ "inspect": [
+  {
+   "path": "/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "lastCrawlTime": "2026-12-08T10:15:27Z"
+  },
+  {
+   "path": "/ranking",
+   "verdict": "NEUTRAL",
+   "coverageState": "Crawled - currently not indexed",
+   "lastCrawlTime": "2026-11-23T12:31:19Z"
+  },
+  {
+   "path": "/vtuber",
+   "verdict": "NEUTRAL",
+   "coverageState": "Crawled - currently not indexed",
+   "lastCrawlTime": "2026-12-19T07:18:30Z"
+  },
+  {
+   "path": "/office",
+   "verdict": "NEUTRAL",
+   "coverageState": "Crawled - currently not indexed",
+   "lastCrawlTime": "2026-12-19T03:54:41Z"
+  },
+  {
+   "path": "/debut",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "lastCrawlTime": null
+  },
+  {
+   "path": "/milestones",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "lastCrawlTime": null
+  },
+  {
+   "path": "/events",
+   "verdict": "NEUTRAL",
+   "coverageState": "Crawled - currently not indexed",
+   "lastCrawlTime": "2026-11-24T17:22:37Z"
+  },
+  {
+   "path": "/events/month/12",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "lastCrawlTime": null
+  },
+  {
+   "path": "/reports",
+   "verdict": "NEUTRAL",
+   "coverageState": "Crawled - currently not indexed",
+   "lastCrawlTime": "2026-11-19T11:09:46Z"
+  },
+  {
+   "path": "/guide",
+   "verdict": "NEUTRAL",
+   "coverageState": "Crawled - currently not indexed",
+   "lastCrawlTime": "2026-12-19T03:52:50Z"
+  },
+  {
+   "path": "/about",
+   "verdict": "NEUTRAL",
+   "coverageState": "Crawled - currently not indexed",
+   "lastCrawlTime": "2026-12-19T03:55:14Z"
+  },
+  {
+   "path": "/editorial-policy",
+   "verdict": "NEUTRAL",
+   "coverageState": "Crawled - currently not indexed",
+   "lastCrawlTime": "2026-12-19T03:54:57Z"
+  },
+  {
+   "path": "/guide/birthday-anniversary-guide",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "lastCrawlTime": "2026-11-19T18:01:31Z"
+  },
+  {
+   "path": "/guide/concurrent-viewers-guide",
+   "verdict": "NEUTRAL",
+   "coverageState": "Crawled - currently not indexed",
+   "lastCrawlTime": "2026-11-20T02:20:37Z"
+  },
+  {
+   "path": "/guide/growth-ranking-guide",
+   "verdict": "NEUTRAL",
+   "coverageState": "Crawled - currently not indexed",
+   "lastCrawlTime": "2026-11-22T08:34:01Z"
+  },
+  {
+   "path": "/guide/hololive-guide",
+   "verdict": "NEUTRAL",
+   "coverageState": "Crawled - currently not indexed",
+   "lastCrawlTime": "2026-11-19T18:35:19Z"
+  },
+  {
+   "path": "/guide/how-to-use",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "lastCrawlTime": "2026-11-19T20:09:51Z"
+  },
+  {
+   "path": "/guide/indie-vtuber-guide",
+   "verdict": "NEUTRAL",
+   "coverageState": "Crawled - currently not indexed",
+   "lastCrawlTime": "2026-11-19T15:22:32Z"
+  },
+  {
+   "path": "/guide/nijisanji-guide",
+   "verdict": "NEUTRAL",
+   "coverageState": "Crawled - currently not indexed",
+   "lastCrawlTime": "2026-12-19T03:53:35Z"
+  },
+  {
+   "path": "/guide/shiteharu-growth",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "lastCrawlTime": null
+  },
+  {
+   "path": "/guide/subscriber-ranking-guide",
+   "verdict": "NEUTRAL",
+   "coverageState": "Crawled - currently not indexed",
+   "lastCrawlTime": "2026-11-19T17:40:56Z"
+  },
+  {
+   "path": "/guide/vspo-guide",
+   "verdict": "NEUTRAL",
+   "coverageState": "Crawled - currently not indexed",
+   "lastCrawlTime": "2026-11-30T14:50:44Z"
+  },
+  {
+   "path": "/guide/vtuber-2026-year-review",
+   "verdict": "NEUTRAL",
+   "coverageState": "Crawled - currently not indexed",
+   "lastCrawlTime": "2026-12-19T03:53:12Z"
+  },
+  {
+   "path": "/guide/vtuber-beginners-guide",
+   "verdict": "NEUTRAL",
+   "coverageState": "Crawled - currently not indexed",
+   "lastCrawlTime": "2026-12-19T03:53:51Z"
+  },
+  {
+   "path": "/guide/weekly-celebrations-2026-11-23",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "lastCrawlTime": null
+  },
+  {
+   "path": "/guide/weekly-celebrations-2026-12-15",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "lastCrawlTime": null
+  },
+  {
+   "path": "/guide/weekly-live-2026-11-30",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "lastCrawlTime": null
+  },
+  {
+   "path": "/guide/weekly-rising-2026-11-21",
+   "verdict": "NEUTRAL",
+   "coverageState": "Crawled - currently not indexed",
+   "lastCrawlTime": "2026-11-23T20:50:04Z"
+  },
+  {
+   "path": "/guide/weekly-rising-2026-12-07",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "lastCrawlTime": null
+  }
+ ]
+}
