@@ -74,7 +74,7 @@ function Hero() {
         <p className="mt-2 text-sm leading-relaxed text-white/90 md:text-base">
           いま配信中のライブ、今日・明日の配信予定、登録者数の急上昇まで。
           推しの活動をひと目で追いかけられます。
-          登録者数や同時視聴者数のデータをもとに、運営者が書いた特集やガイドも毎週更新しています。
+          登録者数や同時視聴者数のデータをもとにした特集やガイドも、毎週更新しています。
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <a
