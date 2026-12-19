@@ -13,6 +13,7 @@ import fs from 'fs';
 import path from 'path';
 import {
   appendToAiSection,
+  countOpenPipelineTasks,
   isPipelineWritable,
   readTaskFile,
   taskTitleLines,
@@ -172,9 +173,18 @@ export function problemsOf(task) {
   return null;
 }
 
+/** 未完了タスクがこれ以上あるときは、週次でも追加しない（手動で何度も回したときに積み上がるのを防ぐ） */
+const MAX_OPEN_BEFORE_PROPOSE = 8;
+
 export async function proposeTasks({ count, source }) {
   if (!process.env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY が未設定です。');
   const before = readTaskFile();
+  const open = countOpenPipelineTasks(before);
+  if (open >= MAX_OPEN_BEFORE_PROPOSE) {
+    console.log(`未完了タスクが ${open} 件あるため、今回は提案しません（上限 ${MAX_OPEN_BEFORE_PROPOSE} 件）。`);
+    return 0;
+  }
+  count = Math.min(count, MAX_OPEN_BEFORE_PROPOSE - open);
   const prompt = buildPrompt({ count, source, taskFile: before }).replace('__SITEMAP__', await sitemapSummary());
 
   const client = new Anthropic();
@@ -196,12 +206,15 @@ export async function proposeTasks({ count, source }) {
   const jst = new Date(Date.now() + 9 * 3600 * 1000).toISOString();
   const prefix = `AI-${source === 'weekly' ? 'BM' : 'RF'}-${jst.slice(0, 10).replace(/-/g, '')}`;
   const existing = taskTitleLines(before);
+  // 同じ日に何度実行しても番号が重ならないよう、既存の最大番号の続きから振る
+  const used = [...before.matchAll(new RegExp(`${prefix}-(\\d+)`, 'g'))].map((m) => Number(m[1]));
+  let next = used.length ? Math.max(...used) + 1 : 1;
   const blocks = [];
-  tasks.slice(0, count).forEach((t, i) => {
+  tasks.slice(0, count).forEach((t) => {
     const problem = problemsOf(t);
     if (problem) return console.log(`捨てました（${problem}）: ${t.title}`);
     if (existing.includes(t.title.trim())) return console.log(`捨てました（同名のタスクあり）: ${t.title}`);
-    blocks.push(render(t, `${prefix}-${i + 1}`));
+    blocks.push(render(t, `${prefix}-${next++}`));
   });
   if (!blocks.length) {
     console.log('追記できるタスクがありませんでした。');
