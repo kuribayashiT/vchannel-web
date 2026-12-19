@@ -109,10 +109,14 @@ async function main() {
   const oauthRaw = process.env.GSC_OAUTH_JSON;
   const saRaw = process.env.GSC_SERVICE_ACCOUNT_JSON;
   let token;
+  let who;
   if (oauthRaw) {
+    who = '運営者の Google アカウント（GSC_OAUTH_JSON）';
     token = await getAccessTokenFromRefresh(JSON.parse(oauthRaw));
   } else if (saRaw) {
-    token = await getAccessToken(JSON.parse(saRaw));
+    const sa = JSON.parse(saRaw);
+    who = `サービスアカウント ${sa.client_email}（GSC_SERVICE_ACCOUNT_JSON）`;
+    token = await getAccessToken(sa);
   } else {
     console.log('GSC_OAUTH_JSON も GSC_SERVICE_ACCOUNT_JSON も未設定のため、Search Console の取得をスキップします。');
     return;
@@ -121,10 +125,10 @@ async function main() {
   const sites = (await api(token, 'https://www.googleapis.com/webmasters/v3/sites')).siteEntry ?? [];
   const candidates = sites.map((s) => s.siteUrl).filter((u) => u.includes(SITE_HOST));
   const siteUrl = candidates.find((u) => u.startsWith('sc-domain:')) ?? candidates[0];
+  console.log(`認証: ${who}`);
+  console.log(`見えているプロパティ: ${sites.map((s) => s.siteUrl).join(', ') || '（なし）'}`);
   if (!siteUrl) {
-    throw new Error(
-      `サービスアカウント（${key.client_email}）が見られるプロパティに ${SITE_HOST} がありません。Search Console の「ユーザーと権限」で追加してください。`,
-    );
+    throw new Error(`${who} が見られるプロパティに ${SITE_HOST} がありません。`);
   }
   const q = (body) =>
     api(token, `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl)}/searchAnalytics/query`, body);
