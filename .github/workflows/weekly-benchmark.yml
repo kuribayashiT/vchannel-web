@@ -6,7 +6,7 @@ name: Weekly Benchmark & Task Proposals (auto)
 # 担当: Claude Code（パイプライン保守）。
 #
 # 費用: 取得部分は AI を使わない。タスク作成は Claude Sonnet 5.5 を 1 回（約 $0.1）。
-# Search Console は Secret GSC_SERVICE_ACCOUNT_JSON があるときだけ取得する。
+# Search Console は Secret GSC_OAUTH_JSON か GSC_SERVICE_ACCOUNT_JSON があるときだけ取得する。
 
 on:
   schedule:
@@ -45,6 +45,7 @@ jobs:
       - name: Fetch Search Console
         continue-on-error: true
         env:
+          GSC_OAUTH_JSON: ${{ secrets.GSC_OAUTH_JSON }}
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
         run: node scripts/benchmark/fetch-gsc.mjs
 

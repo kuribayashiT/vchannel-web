@@ -1,8 +1,11 @@
 // Search Console API から、検索の数字と主要ページのインデックス状況を取得する（週 1 回）。
 //
-// 必要な設定（なければ何もせず正常終了する）:
-//   GitHub Secret GSC_SERVICE_ACCOUNT_JSON … サービスアカウントの JSON キー（中身をそのまま）
-//   そのサービスアカウントのメールアドレスを、Search Console のプロパティに「制限付き」ユーザーとして追加しておく
+// 必要な設定（どちらか 1 つ。なければ何もせず正常終了する）:
+//   A. GitHub Secret GSC_OAUTH_JSON … 運営者の Google アカウントで許可した
+//      {"client_id","client_secret","refresh_token"}。scripts/benchmark/gsc-oauth-setup.mjs で作る
+//   B. GitHub Secret GSC_SERVICE_ACCOUNT_JSON … サービスアカウントの JSON キー（中身をそのまま）
+//      そのメールアドレスを Search Console のプロパティにユーザーとして追加しておく
+//      （2026-12 時点、追加画面で「メールアドレスが見つかりません」になり使えなかったため A を併設）
 //
 // 出力:
 //   docs/benchmark/gsc-latest.json  … 生データ
@@ -59,6 +62,22 @@ async function getAccessToken(key) {
   return data.access_token;
 }
 
+async function getAccessTokenFromRefresh(o) {
+  const res = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'refresh_token',
+      client_id: o.client_id,
+      client_secret: o.client_secret,
+      refresh_token: o.refresh_token,
+    }),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(`アクセストークンの取得に失敗しました: ${JSON.stringify(data)}`);
+  return data.access_token;
+}
+
 async function api(token, url, body) {
   const res = await fetch(url, {
     method: body ? 'POST' : 'GET',
@@ -87,13 +106,17 @@ function guidePaths() {
 }
 
 async function main() {
-  const raw = process.env.GSC_SERVICE_ACCOUNT_JSON;
-  if (!raw) {
-    console.log('GSC_SERVICE_ACCOUNT_JSON が未設定のため、Search Console の取得をスキップします。');
+  const oauthRaw = process.env.GSC_OAUTH_JSON;
+  const saRaw = process.env.GSC_SERVICE_ACCOUNT_JSON;
+  let token;
+  if (oauthRaw) {
+    token = await getAccessTokenFromRefresh(JSON.parse(oauthRaw));
+  } else if (saRaw) {
+    token = await getAccessToken(JSON.parse(saRaw));
+  } else {
+    console.log('GSC_OAUTH_JSON も GSC_SERVICE_ACCOUNT_JSON も未設定のため、Search Console の取得をスキップします。');
     return;
   }
-  const key = JSON.parse(raw);
-  const token = await getAccessToken(key);
 
   const sites = (await api(token, 'https://www.googleapis.com/webmasters/v3/sites')).siteEntry ?? [];
   const candidates = sites.map((s) => s.siteUrl).filter((u) => u.includes(SITE_HOST));
