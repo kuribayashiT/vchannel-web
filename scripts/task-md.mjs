@@ -56,7 +56,9 @@ export function firstOpenTask(content) {
 export function hasOpenPmTask(content) {
   for (const line of content.split('\n')) {
     if (line === AI_SECTION_HEADING) return false;
-    if (OPEN_TASK_LINE.test(line)) return true;
+    // 【Copilot】付きはパイプラインが実装しないので「残っている」に数えない
+    // （数えると、実装も補充も止まる。2026-12-10〜13 に実際に起きた）
+    if (OPEN_TASK_LINE.test(line) && !line.includes(COPILOT_ONLY_MARK)) return true;
   }
   return false;
 }
