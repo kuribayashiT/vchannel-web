@@ -43,3 +43,7 @@ next-env.d.ts
 
 # auto-dev pipeline
 build.log
+
+# Search Console OAuth クライアント（一時的に置くだけ。コミットしない）
+gsc-client*.json
+client_secret*.json
