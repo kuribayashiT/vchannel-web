@@ -110,11 +110,14 @@ async function main() {
   const saRaw = process.env.GSC_SERVICE_ACCOUNT_JSON;
   let token;
   let who;
-  if (oauthRaw) {
-    who = '運営者の Google アカウント（GSC_OAUTH_JSON）';
-    token = await getAccessTokenFromRefresh(JSON.parse(oauthRaw));
-  } else if (saRaw) {
-    const sa = JSON.parse(saRaw);
+  // どちらの Secret に入れても動くよう、中身（refresh_token があるか）で方式を決める
+  const saParsed = saRaw ? JSON.parse(saRaw) : null;
+  const oauth = oauthRaw ? JSON.parse(oauthRaw) : saParsed?.refresh_token ? saParsed : null;
+  if (oauth) {
+    who = `運営者の Google アカウント（${oauthRaw ? 'GSC_OAUTH_JSON' : 'GSC_SERVICE_ACCOUNT_JSON に入った OAuth 情報'}）`;
+    token = await getAccessTokenFromRefresh(oauth);
+  } else if (saParsed) {
+    const sa = saParsed;
     who = `サービスアカウント ${sa.client_email}（GSC_SERVICE_ACCOUNT_JSON）`;
     token = await getAccessToken(sa);
   } else {
