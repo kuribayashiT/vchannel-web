@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatCompact, formatNumber } from "@/lib/format";
-import { getOffices, type OfficeSummary } from "@/lib/office-data";
+import {
+  getOffices,
+  officeDisplayName,
+  PERSONAL_OFFICE_NAME,
+  type OfficeSummary,
+} from "@/lib/office-data";
 import { parseDebut } from "@/lib/profile-date";
 import { SITE_URL } from "@/lib/site";
 import { smallAvatar } from "@/lib/url";
@@ -11,6 +16,8 @@ import { displayVtuberName } from "@/lib/vtuberName";
 type PageProps = { params: Promise<{ officeKey: string }> };
 
 const OTHER_OFFICES_LIMIT = 20;
+/** 一覧に表示するメンバーの最大人数（登録者数の上位から） */
+const OFFICE_MEMBER_LIST_LIMIT = 100;
 
 function formatDebut(debut: string): string | null {
   const parsed = parseDebut(debut);
@@ -19,7 +26,8 @@ function formatDebut(debut: string): string | null {
 }
 
 function buildSummary(office: OfficeSummary): { first: string; full: string } {
-  const { name, members, totalSubscribers } = office;
+  const { members, totalSubscribers } = office;
+  const name = officeDisplayName(office.name);
   const first = `Vちゃんねるに掲載している${name}のVTuberは${formatNumber(members.length)}人で、YouTube登録者数の合計は約${formatCompact(totalSubscribers)}人です。`;
 
   const [top, second, third] = members;
@@ -52,6 +60,23 @@ function buildSummary(office: OfficeSummary): { first: string; full: string } {
   return { first, full: `${first}${top3}${recentText}` };
 }
 
+function buildTitle(office: OfficeSummary): string {
+  const count = formatNumber(office.members.length);
+  const name = officeDisplayName(office.name);
+  if (office.name === PERSONAL_OFFICE_NAME) {
+    return `${name}VTuberの登録者数ランキング（${count}人）`;
+  }
+  return `${name}のVTuber登録者数ランキング（${count}人）`;
+}
+
+function buildHeading(office: OfficeSummary): string {
+  const name = officeDisplayName(office.name);
+  if (office.name === PERSONAL_OFFICE_NAME) {
+    return `${name}VTuber一覧・登録者数ランキング`;
+  }
+  return `${name}所属VTuber一覧・登録者数ランキング`;
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { officeKey } = await params;
   const canonical = `/office/${officeKey}`;
@@ -69,7 +94,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       robots: { index: false, follow: false },
     };
   }
-  const title = `${office.name}のVTuber登録者数ランキング（${formatNumber(office.members.length)}人）`;
+  const title = buildTitle(office);
   const description = buildSummary(office).first;
   return {
     title,
@@ -86,7 +111,10 @@ export default async function OfficePage({ params }: PageProps) {
   const office = offices.find((o) => o.officeKey === officeKey);
   if (!office) notFound();
 
+  const displayName = officeDisplayName(office.name);
   const summary = buildSummary(office);
+  const shownMembers = office.members.slice(0, OFFICE_MEMBER_LIST_LIMIT);
+  const hiddenCount = office.members.length - shownMembers.length;
   const others = offices
     .filter((o) => o.officeKey !== office.officeKey)
     .slice(0, OTHER_OFFICES_LIMIT);
@@ -98,11 +126,15 @@ export default async function OfficePage({ params }: PageProps) {
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "ホーム", item: SITE_URL },
       { "@type": "ListItem", position: 2, name: "事務所一覧", item: `${SITE_URL}/office` },
-      { "@type": "ListItem", position: 3, name: office.name, item: canonicalUrl },
+      { "@type": "ListItem", position: 3, name: displayName, item: canonicalUrl },
     ],
   };
 
   const linkClass = "text-blue-600 hover:underline dark:text-blue-400";
+  const captionText =
+    office.name === PERSONAL_OFFICE_NAME
+      ? `${displayName}VTuberの登録者数ランキング`
+      : `${displayName}所属VTuberの登録者数ランキング`;
 
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-5 md:px-6 md:py-8">
@@ -119,7 +151,7 @@ export default async function OfficePage({ params }: PageProps) {
         </Link>
         <span aria-hidden>›</span>
         <span className="truncate text-zinc-800 dark:text-zinc-100">
-          {office.name}
+          {displayName}
         </span>
       </nav>
 
@@ -130,7 +162,7 @@ export default async function OfficePage({ params }: PageProps) {
       </p>
 
       <h1 className="mb-3 text-2xl font-extrabold tracking-tight">
-        {office.name}所属VTuber一覧・登録者数ランキング
+        {buildHeading(office)}
       </h1>
       <p className="mb-6 text-sm leading-7 text-zinc-700 dark:text-zinc-200">
         {summary.full}
@@ -145,9 +177,7 @@ export default async function OfficePage({ params }: PageProps) {
 
       <div className="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
         <table className="w-full min-w-[480px] text-left text-sm">
-          <caption className="sr-only">
-            {office.name}所属VTuberの登録者数ランキング
-          </caption>
+          <caption className="sr-only">{captionText}</caption>
           <thead className="bg-zinc-50 text-xs text-zinc-500 dark:bg-zinc-900">
             <tr>
               <th scope="col" className="w-14 px-3 py-2 font-medium">
@@ -165,7 +195,7 @@ export default async function OfficePage({ params }: PageProps) {
             </tr>
           </thead>
           <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
-            {office.members.map((member, i) => (
+            {shownMembers.map((member, i) => (
               <tr key={member.channelId}>
                 <td className="px-3 py-2 tabular-nums text-zinc-500">{i + 1}</td>
                 <td className="px-3 py-2">
@@ -199,6 +229,16 @@ export default async function OfficePage({ params }: PageProps) {
         </table>
       </div>
 
+      {hiddenCount > 0 && (
+        <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
+          ほか {formatNumber(hiddenCount)} 人。すべてのメンバーは{" "}
+          <Link href="/vtuber" className={linkClass}>
+            VTuber一覧
+          </Link>{" "}
+          で探せます。
+        </p>
+      )}
+
       {others.length > 0 && (
         <section className="mt-8">
           <h2 className="mb-3 text-base font-bold">ほかの事務所</h2>
@@ -209,7 +249,7 @@ export default async function OfficePage({ params }: PageProps) {
                   href={`/office/${o.officeKey}`}
                   className="inline-flex min-h-9 items-center rounded-full border border-zinc-200 px-3 text-xs text-zinc-600 hover:border-violet-400 dark:border-zinc-700 dark:text-zinc-300"
                 >
-                  {o.name}
+                  {officeDisplayName(o.name)}
                 </Link>
               </li>
             ))}

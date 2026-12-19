@@ -20,6 +20,14 @@ export type OfficeSummary = {
 /** 事務所ページを作る最小人数 */
 const MIN_OFFICE_MEMBERS = 5;
 
+/** データ上の「個人」を表す事務所名 */
+export const PERSONAL_OFFICE_NAME = "個人";
+
+/** 画面に出す事務所名。データ上の `個人` は `個人勢` と表示する（データ・URL は変えない） */
+export function officeDisplayName(name: string): string {
+  return name === PERSONAL_OFFICE_NAME ? "個人勢" : name;
+}
+
 /**
  * 事務所（officeKey）ごとのまとめ。公式チャンネル（officeFlg）はメンバーから除き、
  * メンバーが 5 人以上の事務所だけを totalSubscribers の降順で返す。

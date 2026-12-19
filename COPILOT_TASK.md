@@ -33,7 +33,7 @@
     - `FRONTEND_SPEC.md` の QUAL-2 の記述で「3 人」になっている所があれば「10 人」に直す。
   - **完了条件**: `npx tsc --noEmit` と `npm run build` が通る。sitemap の `/events/{MM-DD}` が 30 前後になり、人数の少ない日（例 `/events/12-19`）に `noindex, follow` が付く。
 
-- [ ] **OFFICE-3. 事務所ページの一覧を上位 100 人までにし、「個人」を「個人勢」と表示する**
+- [x] **OFFICE-3. 事務所ページの一覧を上位 100 人までにし、「個人」を「個人勢」と表示する**
   - **対象ファイル**:
     `app/office/[officeKey]/page.tsx`
     `app/office/page.tsx`

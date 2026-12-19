@@ -798,6 +798,9 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - `/sitemap.xml` の静的ページに `/milestones`（`daily`・0.6）、フッターに `もうすぐ節目` のリンクを追加。
 - **CRUMB-1 実装済み（誕生日・月間レポートのパンくず）**: `/events/[date]`・`/events/month/[month]`・`/reports/[month]` の h1 の上に、`/office/[officeKey]` と同じ見た目のパンくず（`nav aria-label="パンくず"`、`ホーム › 誕生日・周年カレンダー › 12月13日` / `ホーム › 誕生日・周年カレンダー › 12月` / `ホーム › 月間レポート › 2026年11月`）と、同じ内容の BreadcrumbList の JSON-LD を置いた。JSON-LD は既存の ItemList・Article とは別の `<script type="application/ld+json">` で、URL は `SITE_URL` から作る。noindex の判定は変えていない。
 - **QUAL-6 実装済み**: `lib/seo-index.ts` の `MIN_EVENT_COUNT_FOR_INDEX` を 3 から 10 に変更した。QUAL-2 および「検索に見せるページの絞り込み」の記述にある「3 人以上」は、いずれも「10 人以上」に読み替える。`/events/[date]` の noindex 判定と `/sitemap.xml` の日付ページは `isIndexableEventCount` に従うため、10 人以上の日だけを index・sitemap に載せる（sitemap の `/events/{MM-DD}` は 30 前後になる）。10 人未満の日（例 `/events/12-19`）は削除せず、`robots: { index: false, follow: true }` のまま表示し、月ごとの一覧や前後の日付からのリンクも残す。
+- **OFFICE-3 実装済み（事務所ページの上位 100 人表示と「個人勢」表記）**: `app/office/[officeKey]/page.tsx` は `OFFICE_MEMBER_LIST_LIMIT = 100` により、メンバー表を登録者数の上位 100 人までにする。101 人以上のときは表の下に `ほか {N} 人。すべてのメンバーは VTuber一覧（/vtuber） で探せます。` を出す。人数・合計登録者数・要約文・title の人数は全員で計算する。
+  - 事務所名が `個人` のとき、画面表示（h1・title・description・パンくず・要約文・JSON-LD・「ほかの事務所」リンク・`/office` の一覧）は `個人勢` にする。title は `個人勢VTuberの登録者数ランキング（N人）`、h1 は `個人勢VTuber一覧・登録者数ランキング`。データの `office` の値と URL（`/office/personal`）は変えない。ほかの事務所の title・h1 は従来どおり。
+  - 表示名の変換は `lib/office-data.ts` の `officeDisplayName(name)`（`個人` → `個人勢`）に一本化し、`/office` と `/office/[officeKey]` の両方から使う。`PERSONAL_OFFICE_NAME` も同ファイルから export する。
 
 ### 6.2 画面遷移の体感速度（2026-11-14 策定）
 
