@@ -4,7 +4,7 @@
 
 ## 先週からの変化
 
-- 初回の取得のため、差分はありません。
+- 目立った変化はありません。
 
 ## サイトの構成（sitemap）
 
@@ -48,7 +48,7 @@
 
 ## ページごとの構造
 
-### `/`（HTTP 200・本文 約1624字）
+### `/`（HTTP 200・本文 約1635字）
 
 - title: ぶいまと！データ速報 | VTuberの登録者数・再生数ランキング
 - description: VTuberの登録者数・再生数・伸び（週間／月間）などを、ランキングとグラフで見やすく確認できる『ぶいまと！データ速報』のトップページです。
@@ -213,45 +213,29 @@
 - 見出し: h1 Twitch 月間フォロワー伸び率 ランキング TOP1000
 - 内部リンク先: /vtuber/*×398, /×4, /ranking/youtube/*×4, /ranking/twitch/*×3, /ranking×3, /login-features×2, /ranking/history×2, /articles×2, /groups×1, /birthdays×1, /terms×1, /privacy×1
 
-### `/articles/01_2025_growth_summary`（HTTP 200・本文 約4719字）
+### `/articles/17_indie_vs_agency`（HTTP 200・本文 約5175字）
 
-- title: 2025年に伸びたVTuber総まとめ | ぶいまと！データ速報
-- description: 2025年に伸びたVTuberを総整理。ショート動画、大型企画、通常配信、グループ導線の4視点から、成長の背景と共通点をわかりやすく解説します。
+- title: 個人勢と事務所勢の伸び方比較 | ぶいまと！データ速報
+- description: 個人勢と事務所勢では、2025年にどんな伸び方の違いがあったのか。導線、企画力、初速、継続率の観点から比較します。
 - 構造化データ: Article, Organization, ImageObject, WebPage, BreadcrumbList, ListItem
-- 見出し: h1 2025年に伸びたVTuber総まとめ / h2 2025年は「見つかり方」が大きく変わった / h2 伸びたVTuberに共通していた三つの入口 / h3 1. ショート動画や切り抜きで初見に届く / h3 2. 大型企画の中で役割を持つ / h3 3. 通常配信が受け皿になっている / h2 大型企画は“露出”より“文脈”が強い / h2 ショート動画・通常配信・SNSは役割分担で見るとわかりやすい / h2 箱の強みが個人に返ってきた年でもあった / h2 個人名で見る2025年の伸び方 / h2 まとめ / h2 同じ名前だけで見ないための補足 / h2 目次 / h2 この記事でわかること / h2 関連記事 / h2 参考にした公開情報
+- 見出し: h1 個人勢と事務所勢の伸び方比較 / h2 2025年は個人勢にも追い風があった / h2 事務所勢の強みは大型導線 / h2 個人勢の強みは柔軟さと密度 / h2 初速・継続・イベントで違いが出る / h2 2025年に有効だった戦い方 / h2 個人勢と事務所勢を象徴する具体例 / h2 個人勢と事務所勢の差が見えた名前 / h2 “箱の強さ”と“個人の強さ”が分かる具体例 / h2 まとめ / h2 個人勢と事務所勢も顔ぶれを広げて比べる / h2 目次 / h2 この記事でわかること / h2 関連記事 / h2 参考にした公開情報
 - 内部リンク先: /articles/*×18, /×4, /articles×3, /ranking×2, /ranking/youtube/*×2, /login-features×1, /ranking/twitch/*×1, /ranking/history×1, /groups×1, /birthdays×1, /terms×1, /privacy×1
 
-### `/articles/02_large_events_growth`（HTTP 200・本文 約3578字）
+### `/articles/18_madtown_aftergrowth`（HTTP 200・本文 約4852字）
 
-- title: 大型イベントで伸びたVTuber分析 | ぶいまと！データ速報
-- description: 2025年の大型イベントで伸びたVTuberを分析。MadTown GTA (Beta) や大型フェスを手がかりに、露出が登録者増や同時接続にどうつながったのかを整理します。
+- title: 2025年6月に開催したMadTown GTAで伸びたVTuberとその後の伸び | ぶいまと！データ速報
+- description: 2025年6月のMadTown GTA (Beta) で存在感を高めたVTuberと、その後の伸びを分析。イベント中の露出と終了後の定着の違いを整理します。
 - 構造化データ: Article, Organization, ImageObject, WebPage, BreadcrumbList, ListItem
-- 見出し: h1 大型イベントで伸びたVTuber分析 / h2 大型イベントが2025年に効いた理由 / h2 2025年の代表的なイベントをどう見るか / h2 伸びが残る人と残らない人の差 / h2 イベント別に見た伸びやすいポイント / h2 まとめ / h2 複数の出演者で見るとイベントの効き方がわかる / h2 目次 / h2 この記事でわかること / h2 関連記事 / h2 参考にした公開情報
+- 見出し: h1 2025年6月に開催したMadTown GTAで伸びたVTuberとその後の伸び / h2 MadTown GTAが特別だった理由 / h2 イベント中に伸びやすかったVTuber像 / h2 伸びが残る人と残らない人の差 / h2 MadTown後の通常配信が重要だった / h2 2025年の大型企画として見た意味 / h2 MadTownで印象を残したVTuberの具体例 / h2 まとめ / h2 MadTown GTA後の伸びも複数視点で読む / h2 目次 / h2 この記事でわかること / h2 関連記事 / h2 参考にした公開情報
 - 内部リンク先: /articles/*×18, /×4, /articles×3, /ranking×2, /ranking/youtube/*×2, /login-features×1, /ranking/twitch/*×1, /ranking/history×1, /groups×1, /birthdays×1, /terms×1, /privacy×1
 
-### `/articles/03_style_comparison`（HTTP 200・本文 約3954字）
+### `/articles/weekly-ranking-data-guide`（HTTP 200・本文 約1821字）
 
-- title: 配信スタイル別の伸び方比較 | ぶいまと！データ速報
-- description: ショート動画・通常配信・Twitchで、VTuberの伸び方はどう変わるのか。2025年の視聴動向をもとに、各配信スタイルの強みと向いている成長パターンを比較します。
+- title: VTuber週間ランキングの読み方：増加数と伸び率を実データで比較 | ぶいまと！データ速報
+- description: ぶいまと！の公開データを使い、週間登録者増加数と伸び率の違いを上位5人の比較で確かめます。集計対象、3,000人の条件、順位からわかることを説明します。
 - 構造化データ: Article, Organization, ImageObject, WebPage, BreadcrumbList, ListItem
-- 見出し: h1 配信スタイル別の伸び方比較 / h2 2025年の配信スタイルは三層化していた / h2 ショート動画は“見つかる”には最強クラス / h2 通常配信は“残る人気”を作る / h2 Twitchは“濃いコミュニティ”で強みを出した / h2 結局は組み合わせで伸びた人が強かった / h2 具体例で見る、三つの伸び方 / h2 まとめ / h2 配信スタイルの違いを個人名で広く見る / h2 目次 / h2 この記事でわかること / h2 関連記事 / h2 参考にした公開情報
-- 内部リンク先: /articles/*×18, /×4, /articles×3, /ranking×2, /ranking/youtube/*×2, /login-features×1, /ranking/twitch/*×1, /ranking/history×1, /groups×1, /birthdays×1, /terms×1, /privacy×1
-
-### `/articles/04_group_trends`（HTTP 200・本文 約4185字）
-
-- title: グループ別の成長傾向 | ぶいまと！データ速報
-- description: 2025年のVTuberシーンをグループ別に分析。ホロライブ、にじさんじ、ぶいすぽっ！など主要グループの強みと成長傾向を、視聴導線と企画力の観点から整理します。
-- 構造化データ: Article, Organization, ImageObject, WebPage, BreadcrumbList, ListItem
-- 見出し: h1 グループ別の成長傾向 / h2 2025年は箱ごとの勝ち筋がはっきりした / h2 ホロライブは総合ブランド力の強さが際立った / h2 にじさんじは回遊性と接点の多さで強かった / h2 ぶいすぽっ！はゲーム文脈との接続で存在感 / h2 中堅箱と個人勢にも十分な余地がある / h2 箱の色が見えた具体例 / h2 グループごとの差が見えやすかった個別事例 / h2 まとめ / h2 グループ比較も複数メンバーで見ると解像度が上がる / h2 目次 / h2 この記事でわかること / h2 関連記事 / h2 参考にした公開情報
-- 内部リンク先: /articles/*×18, /×4, /articles×3, /ranking×2, /ranking/youtube/*×2, /login-features×1, /ranking/twitch/*×1, /ranking/history×1, /groups×1, /birthdays×1, /terms×1, /privacy×1
-
-### `/articles/05_2026_predictions`（HTTP 200・本文 約3359字）
-
-- title: 2026年に伸びそうなVTuber予測 | ぶいまと！データ速報
-- description: 2026年に伸びそうなVTuberの特徴を予測。ショート動画、大型企画、固定ファン、海外視聴などの観点から、次の成長パターンを読み解きます。
-- 構造化データ: Article, Organization, ImageObject, WebPage, BreadcrumbList, ListItem
-- 見出し: h1 2026年に伸びそうなVTuber予測 / h2 2025年から見える三つの条件 / h2 2026年に強そうなタイプ / h3 1. ショート動画と本配信の相性がいい人 / h3 2. 大型企画で役割を持てる人 / h3 3. コミュニティを継続的に温められる人 / h2 2026年に注目したい指標 / h2 2026年に注目したい具体例 / h2 まとめ / h2 2026年を読むときも候補を分散して見る / h2 目次 / h2 この記事でわかること / h2 関連記事 / h2 参考にした公開情報
-- 内部リンク先: /articles/*×18, /×4, /articles×3, /ranking×2, /ranking/youtube/*×2, /login-features×1, /ranking/twitch/*×1, /ranking/history×1, /groups×1, /birthdays×1, /terms×1, /privacy×1
+- 見出し: h1 VTuber週間ランキングの読み方：増加数と伸び率を実データで比較 / h2 増加数と伸び率を分けて読む / h2 最新データで比較する / h2 目次 / h2 この記事でわかること / h2 参考にした公開情報 / h2 最新データで比較する：2026年12月07日～2026年12月13日 / h3 増加した人数の上位5人 / h3 増加割合の上位5人
+- 内部リンク先: /vtuber/*×10, /ranking/youtube/*×6, /×4, /articles×3, /ranking×2, /articles/*×1, /login-features×1, /ranking/twitch/*×1, /ranking/history×1, /groups×1, /birthdays×1, /terms×1
 
 ### `/vtuber/57ntt5nobq3f47ss72cmcu1z`（HTTP 200・本文 約1046字）
 
