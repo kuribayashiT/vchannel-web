@@ -4,7 +4,7 @@ import Link from "next/link";
 import { DataSourceNote } from "@/components/DataSourceNote";
 import { todayJstParts } from "@/lib/events";
 import { formatCompact, formatNumber } from "@/lib/format";
-import { getOffices } from "@/lib/office-data";
+import { getOffices, officeDisplayName } from "@/lib/office-data";
 import { SITE_URL } from "@/lib/site";
 import { avatarInitial } from "@/lib/thumbnail";
 import { smallAvatar } from "@/lib/url";
@@ -12,6 +12,7 @@ import { displayVtuberName } from "@/lib/vtuberName";
 
 type OfficeRow = {
   officeKey: string;
+  /** 画面表示用の名前（`個人` は `個人勢`） */
   name: string;
   memberCount: number;
   totalSubscribers: number;
@@ -35,7 +36,7 @@ async function getOfficeListData(): Promise<OfficeListData> {
     .sort((a, b) => b.totalSubscribers - a.totalSubscribers)
     .map((office) => ({
       officeKey: office.officeKey,
-      name: office.name,
+      name: officeDisplayName(office.name),
       memberCount: office.members.length,
       totalSubscribers: office.totalSubscribers,
       top: office.members.slice(0, TOP_AVATARS).map((member) => ({
