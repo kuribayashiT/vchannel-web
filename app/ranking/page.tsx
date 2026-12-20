@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 import { Suspense } from "react";
 import { DataSourceNote } from "@/components/DataSourceNote";
 import { RakutenMotionWidget } from "@/components/RakutenMotionWidget";
+import { RankingGuide } from "@/components/RankingGuide";
 import { RankingTabs } from "@/components/RankingTabs";
 import { ReadingLinks } from "@/components/ReadingLinks";
 import { formatNumber } from "@/lib/format";
@@ -11,6 +12,7 @@ import {
   getWeeklyLiveViewRanking,
   getYoutubeSubscriberRanking,
 } from "@/lib/gcs";
+import { getGrowthData } from "@/lib/growth-data";
 import {
   growthHeading,
   toWeeklyRankingRows,
@@ -60,6 +62,21 @@ async function load() {
     subscribers.map((item) => [item.channelId, item.youtubeSubscriberCount]),
   );
   return toWeeklyRankingRows(videos, subscriberCounts);
+}
+
+/** 「ランキングの読み方」に差し込む、今週の増加数 1 位。失敗時は null（固定文のみ表示） */
+async function loadTopGrowth(): Promise<{
+  name: string;
+  growth: number;
+} | null> {
+  try {
+    const growth = await getGrowthData();
+    const first = growth.week.items[0];
+    if (!first || !first.name || !(first.growth > 0)) return null;
+    return { name: first.name, growth: first.growth };
+  } catch {
+    return null;
+  }
 }
 
 async function getRankingRenderTime(): Promise<Date> {
@@ -130,6 +147,7 @@ export default async function RankingPage({ searchParams }: PageProps) {
     }
   }
 
+  const topGrowth = await loadTopGrowth();
   const now = await getRankingRenderTime();
   const rows = visibleRows(state, weekly ?? [], otherData);
   const summary = summaryText(state, rows, otherData, now);
@@ -190,6 +208,7 @@ export default async function RankingPage({ searchParams }: PageProps) {
           ランキングの読み込みに失敗しました。
         </p>
       )}
+      <RankingGuide topGrowth={topGrowth} />
       <DataSourceNote />
       <RakutenMotionWidget />
       <p className="mt-6 text-right text-xs text-zinc-500">

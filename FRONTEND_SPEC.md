@@ -484,6 +484,9 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - チップの下に `該当 N 人` を表示する（同じ VTuber が複数行になる週間タブはチャンネルの重複を除いて数える）。絞り込みの結果が 0 人のときは `この規模に当てはまる VTuber はいません` を表の代わりに出す。
   - チップは `min-h-11`（44px 以上）で、`overflow-x-auto` により横スクロールできる。`aria-pressed` のトグルボタン。
   - `/ranking` の説明文に `登録者規模で絞り込めます。` を足した。
+- **ランキングの読み方（AI-BM-20261219-4）**: `/ranking` の `RankingTabs` の下、`DataSourceNote` の上に、折りたたみなしの節 `components/RankingGuide.tsx`（Server Component）を置く。h2 `ランキングの読み方` と h3 の 4 項目（1. 登録者数ランキングは何を表すか / 2. 増加数と伸び率の違い / 3. 集計の基準日と更新頻度 / 4. 数字の注意点）で、各項目は 2〜3 文。
+  - props は `topGrowth: { name: string; growth: number } | null`。項目 2 に `今週の増加数 1位は{name}（+{N}人）です。` を差し込む。ページ側の `loadTopGrowth()` が `getGrowthData()`（既存の `"use cache"`）の週間先頭を使い、取得失敗・先頭なし・増加数 0 以下のときは `null` にして固定文のみ表示する。新しい GCS 取得は増やさない。
+  - 節の末尾に `/editorial-policy`（編集方針・データについて）へのリンクを置く。伸び率の対象下限は `RATE_MIN_SUBSCRIBERS` から文言を作る。
 
 ### 5.6 チャット（掲示板）
 - 画面の構成（上から）: 注意事項（1 行）→ `いま話題のスレ`（配信ごとの話題スレ）→ `事務所の雑談`（事務所スレッドのタブ）→ 選んだスレッドの中身。選択は事務所スレッドか話題スレのどちらか 1 つ。
