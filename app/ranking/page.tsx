@@ -9,6 +9,7 @@ import { formatNumber } from "@/lib/format";
 import {
   GcsFetchError,
   getWeeklyLiveViewRanking,
+  getYoutubeSubscriberRanking,
 } from "@/lib/gcs";
 import {
   growthHeading,
@@ -25,6 +26,7 @@ import {
   rankingMeta,
 } from "@/lib/rankingQuery";
 import { SITE_URL } from "@/lib/site";
+import type { YoutubeSubscriberRankingItem } from "@/types";
 
 type PageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -47,7 +49,17 @@ export async function generateMetadata({
 }
 
 async function load() {
-  return toWeeklyRankingRows(await getWeeklyLiveViewRanking());
+  const [videos, subscribers] = await Promise.all([
+    getWeeklyLiveViewRanking(),
+    // 規模別の絞り込み用。取得に失敗してもランキング自体は表示する
+    getYoutubeSubscriberRanking().catch(
+      () => [] as YoutubeSubscriberRankingItem[],
+    ),
+  ]);
+  const subscriberCounts = new Map(
+    subscribers.map((item) => [item.channelId, item.youtubeSubscriberCount]),
+  );
+  return toWeeklyRankingRows(videos, subscriberCounts);
 }
 
 async function getRankingRenderTime(): Promise<Date> {
@@ -151,7 +163,9 @@ export default async function RankingPage({ searchParams }: PageProps) {
       <h1 className="mb-5 text-2xl font-extrabold tracking-tight">
         ランキング
       </h1>
-      <p className="mb-2 text-sm text-zinc-600 dark:text-zinc-300">{summary}</p>
+      <p className="mb-2 text-sm text-zinc-600 dark:text-zinc-300">
+        {summary} 登録者規模で絞り込めます。
+      </p>
       <div className="mb-4">
         <ReadingLinks variant="chips" />
       </div>

@@ -478,6 +478,12 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - `lib/ranking.ts` の `toRateRankingRows()` がサーバー側で、現在の登録者数が `RATE_MIN_SUBSCRIBERS`（1 万人）未満を除外し、伸び率の高い順に最大 100 件へ絞る。`toGrowthRankingPeriod()` が結果を `RankingGrowthPeriod.rateItems`（`RateRankingRow`: channelId / name / office / current / growth / rate）として返し、props・`/api/ranking` にはこの 100 件分だけが含まれる。
   - 表の列は 順位／名前（`/vtuber/{channelId}` へのリンク）／事務所／現在の登録者数／増加数／伸び率。表の上に、増加数は規模の大きい人が有利・伸び率は小さくても勢いのある人が見つかる違いと、1 万人以上が対象であることを書いた説明文（3 文）を置く。選択チャンネルでの絞り込みは他タブと同じ。
   - `lib/rankingQuery.ts` の `RankingQueryTab` に `rate` を追加し、title・description・canonical も伸び率用にした。`/ranking` の要約文・JSON-LD も `rate` タブでは伸び率の上位を使う。
+- **規模別の絞り込みチップ（AI-BM-20261219-2）**: `/ranking` の各タブの表の上に、`components/RankingScaleChips.tsx`（Client Component）で `すべて` / `100万人以上` / `50万〜100万人` / `10万〜50万人` / `10万人未満` のチップを出す。選択は `RankingTabs` の `useState`（URL は変えず、新しい URL も作らない。初期は `すべて`）。
+  - 絞り込みは選択チャンネルの絞り込み後の行に適用し、タブの並び順は維持する。順位は絞り込んだ集合の中で 1 から振り直す（表彰台・通常行・伸び率の表とも）。
+  - 規模の判定には `RankingRow.subscribers`（任意の登録者数）を使う。登録者数・急上昇・動画本数・週間同時視聴者数の各行にサーバー側で付与し、伸び率の表は `current` を使う。登録者数が不明な行は `すべて` 以外では除外する。
+  - チップの下に `該当 N 人` を表示する（同じ VTuber が複数行になる週間タブはチャンネルの重複を除いて数える）。絞り込みの結果が 0 人のときは `この規模に当てはまる VTuber はいません` を表の代わりに出す。
+  - チップは `min-h-11`（44px 以上）で、`overflow-x-auto` により横スクロールできる。`aria-pressed` のトグルボタン。
+  - `/ranking` の説明文に `登録者規模で絞り込めます。` を足した。
 
 ### 5.6 チャット（掲示板）
 - 画面の構成（上から）: 注意事項（1 行）→ `いま話題のスレ`（配信ごとの話題スレ）→ `事務所の雑談`（事務所スレッドのタブ）→ 選んだスレッドの中身。選択は事務所スレッドか話題スレのどちらか 1 つ。

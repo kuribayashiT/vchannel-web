@@ -10,6 +10,11 @@ import {
   useSyncExternalStore,
   useTransition,
 } from "react";
+import {
+  RankingScaleChips,
+  matchesScale,
+  type ScaleKey,
+} from "@/components/RankingScaleChips";
 import { SafeImage } from "@/components/SafeImage";
 import { useSelectedChannels } from "@/hooks/useSelection";
 import { formatCompact, formatNumber } from "@/lib/format";
@@ -411,6 +416,8 @@ export function RankingTabs({ weekly, initialOtherData = null }: RankingTabsProp
   const viewKey = `${view.tab}:${view.period}`;
   const [otherData, setOtherData] = useState<RankingOtherData | null>(initialOtherData);
   const [rankingDataError, setRankingDataError] = useState(false);
+  // 登録者規模の絞り込み（URL は変えず state だけで持つ）
+  const [scale, setScale] = useState<ScaleKey>("all");
 
   useEffect(() => {
     if (tab === "weekly" || otherData || rankingDataError) return;
@@ -443,7 +450,8 @@ export function RankingTabs({ weekly, initialOtherData = null }: RankingTabsProp
     () => false,
   );
 
-  const rows = useMemo(() => {
+  // 選択チャンネルでの絞り込み後（規模の絞り込み前）
+  const selectedRows = useMemo(() => {
     if (tab === "rate") return [];
     const source =
       tab === "weekly"
@@ -458,13 +466,30 @@ export function RankingTabs({ weekly, initialOtherData = null }: RankingTabsProp
       : source.filter((row) => channelIds.includes(row.channelId));
   }, [tab, period, weekly, otherData, channelIds]);
 
-  const rateRows = useMemo(() => {
+  const selectedRateRows = useMemo(() => {
     if (tab !== "rate") return [];
     const source = otherData?.growth?.[period].rateItems ?? [];
     return channelIds.length === 0
       ? source
       : source.filter((row) => channelIds.includes(row.channelId));
   }, [tab, period, otherData, channelIds]);
+
+  // 規模で絞り込む。並び順は現在のタブのまま維持し、順位は表示側で 1 から振り直される
+  const rows = useMemo(
+    () =>
+      scale === "all"
+        ? selectedRows
+        : selectedRows.filter((row) => matchesScale(row.subscribers, scale)),
+    [selectedRows, scale],
+  );
+
+  const rateRows = useMemo(
+    () =>
+      scale === "all"
+        ? selectedRateRows
+        : selectedRateRows.filter((row) => matchesScale(row.current, scale)),
+    [selectedRateRows, scale],
+  );
 
   // 履歴を汚さないよう、タブ・期間の切替はどちらも replace で URL を更新する
   const navigate = (next: RankingViewState) => {
@@ -487,7 +512,24 @@ export function RankingTabs({ weekly, initialOtherData = null }: RankingTabsProp
 
   const isRate = tab === "rate";
   const displayCount = isRate ? rateRows.length : rows.length;
+  const baseCount = isRate ? selectedRateRows.length : selectedRows.length;
   const ratePeriodData = isRate ? otherData?.growth?.[period] : undefined;
+
+  // 該当人数（週間タブは同じ VTuber が複数行になり得るため、チャンネルで重複を除く）
+  const peopleCount = useMemo(() => {
+    const ids = new Set<string>();
+    if (isRate) {
+      for (const r of rateRows) ids.add(r.channelId);
+      return ids.size;
+    }
+    rows.forEach((r, i) => ids.add(r.channelId || `row-${i}`));
+    return ids.size;
+  }, [isRate, rateRows, rows]);
+
+  const loadingOther = tab !== "weekly" && !otherData && !rankingDataError;
+  const growthMissing =
+    (tab === "growth" || isRate) && !!otherData && !otherData.growth;
+  const showChips = !loadingOther && !rankingDataError && !growthMissing;
 
   // 3 件以上あるときだけ表彰台を出し、残りを通常行で表示する
   const podium = rows.length >= PODIUM_SIZE ? rows.slice(0, PODIUM_SIZE) : [];
@@ -582,6 +624,13 @@ export function RankingTabs({ weekly, initialOtherData = null }: RankingTabsProp
           </p>
         </>
       )}
+      {showChips && (
+        <RankingScaleChips
+          value={scale}
+          onChange={setScale}
+          count={peopleCount}
+        />
+      )}
       {tab !== "weekly" && !otherData && !rankingDataError ? (
         <p className="py-16 text-center text-zinc-500">
           ランキングを読み込み中…
@@ -595,9 +644,15 @@ export function RankingTabs({ weekly, initialOtherData = null }: RankingTabsProp
           {isRate ? "伸び率" : "急上昇"}データの読み込みに失敗しました。
         </p>
       ) : displayCount === 0 ? (
-        <p className="py-16 text-center text-zinc-500">
-          ランキングデータがありません
-        </p>
+        scale !== "all" && baseCount > 0 ? (
+          <p className="py-16 text-center text-zinc-500">
+            この規模に当てはまる VTuber はいません
+          </p>
+        ) : (
+          <p className="py-16 text-center text-zinc-500">
+            ランキングデータがありません
+          </p>
+        )
       ) : isRate ? (
         <RateTable items={rateRows} />
       ) : (

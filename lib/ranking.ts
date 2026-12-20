@@ -42,6 +42,8 @@ export interface RankingRow {
   /** 急上昇ランキングのみ */
   rate?: number;
   spark?: number[];
+  /** 登録者数（規模別の絞り込み用。不明なときは未設定） */
+  subscribers?: number;
 }
 
 /** 伸び率ランキングの 1 行（表示に必要な項目だけ） */
@@ -87,6 +89,15 @@ function topRankingRows<T>(
     .map(toRow);
 }
 
+/** channelId → 登録者数 の対応表から、行に登録者数を足す（不明なら項目なし） */
+function withSubscribers(
+  channelId: string,
+  counts: ReadonlyMap<string, number> | undefined,
+): { subscribers?: number } {
+  const n = counts?.get(channelId);
+  return n === undefined ? {} : { subscribers: n };
+}
+
 export function toSubscriberRankingRows(
   items: YoutubeSubscriberRankingItem[],
 ): RankingRow[] {
@@ -100,12 +111,14 @@ export function toSubscriberRankingRows(
       thumbnail: smallAvatar(i.channelThumbnail),
       value: i.youtubeSubscriberCount,
       unit: "人",
+      subscribers: i.youtubeSubscriberCount,
     }),
   );
 }
 
 export function toVideoCountRankingRows(
   items: VideoCountRankingItem[],
+  subscriberCounts?: ReadonlyMap<string, number>,
 ): RankingRow[] {
   return topRankingRows(
     items,
@@ -117,12 +130,14 @@ export function toVideoCountRankingRows(
       thumbnail: smallAvatar(i.channelThumbnail),
       value: i.videoCount,
       unit: "本",
+      ...withSubscribers(i.channelId, subscriberCounts),
     }),
   );
 }
 
 export function toWeeklyRankingRows(
   videos: Video[],
+  subscriberCounts?: ReadonlyMap<string, number>,
 ): RankingRow[] {
   return topRankingRows(
     videos,
@@ -136,6 +151,7 @@ export function toWeeklyRankingRows(
       unit: "人",
       sub: v.title,
       videoId: v.videoId,
+      ...withSubscribers(v.channelId, subscriberCounts),
     }),
   );
 }
@@ -418,6 +434,7 @@ export function toGrowthRankingPeriod(
         unit: "人",
         rate: item.rate,
         spark: item.spark,
+        subscribers: item.current,
       }),
     ),
     rateItems: toRateRankingRows(period.items),

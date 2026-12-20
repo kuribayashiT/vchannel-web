@@ -12,13 +12,17 @@ export async function getOtherRankingData(): Promise<RankingOtherData> {
     getYoutubeSubscriberRanking(),
     getVideoCountRanking(),
   ]);
+  // 規模別の絞り込み用に、チャンネルごとの登録者数を動画本数ランキングの行へ足す
+  const subscriberCounts = new Map(
+    subscribers.map((item) => [item.channelId, item.youtubeSubscriberCount]),
+  );
   const growth = await getGrowthData().catch((e) => {
     if (!(e instanceof GcsFetchError)) throw e;
     return null;
   });
   return {
     subscribers: toSubscriberRankingRows(subscribers),
-    videoCounts: toVideoCountRankingRows(videoCounts),
+    videoCounts: toVideoCountRankingRows(videoCounts, subscriberCounts),
     growth: growth
       ? {
           week: toGrowthRankingPeriod(growth.week),
