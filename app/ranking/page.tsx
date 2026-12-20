@@ -62,6 +62,12 @@ function summaryText(
   otherData: RankingOtherData | null,
   now: Date,
 ): string {
+  if (state.tab === "rate") {
+    const rateFirst = otherData?.growth?.[state.period].rateItems?.[0];
+    if (!rateFirst) return "ランキングデータがありません。";
+    const label = state.period === "month" ? "月間" : "週間";
+    return `登録者数1万人以上のVTuberの${label}の登録者伸び率ランキング1位は${rateFirst.name}（+${rateFirst.rate.toFixed(1)}%）です。`;
+  }
   const first = rows[0];
   if (!first) return "ランキングデータがありません。";
   if (state.tab === "live") {
@@ -85,6 +91,7 @@ function visibleRows(
   if (state.tab === "live") return weekly;
   if (state.tab === "subscribers") return otherData?.subscribers ?? [];
   if (state.tab === "videos") return otherData?.videoCounts ?? [];
+  if (state.tab === "rate") return [];
   return otherData?.growth?.[state.period].items ?? [];
 }
 
@@ -114,7 +121,10 @@ export default async function RankingPage({ searchParams }: PageProps) {
   const now = await getRankingRenderTime();
   const rows = visibleRows(state, weekly ?? [], otherData);
   const summary = summaryText(state, rows, otherData, now);
-  const top10 = rows.slice(0, 10);
+  const top10: { channelId: string; name: string }[] =
+    state.tab === "rate"
+      ? (otherData?.growth?.[state.period].rateItems ?? []).slice(0, 10)
+      : rows.slice(0, 10);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
