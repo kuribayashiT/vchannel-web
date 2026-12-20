@@ -1,4 +1,5 @@
 import type {
+  GrowthPeriod,
   SubscriberGrowthData,
   SubscriberGrowthItem,
   SubscriberGrowthPeriodData,
@@ -9,14 +10,24 @@ import type {
 } from "@/types";
 import { smallAvatar } from "@/lib/url";
 
-export type RankingTab = "weekly" | "growth" | "subscribers" | "videos";
+export type RankingTab = "weekly" | "growth" | "rate" | "subscribers" | "videos";
 
+/** タブ列の元になる一覧。伸び率（rate）は週間・月間の 2 タブに展開して表示するためここには含めない */
 export const RANKING_TABS: { key: RankingTab; label: string }[] = [
   { key: "weekly", label: "週間同時視聴者数" },
   { key: "growth", label: "登録者 急上昇" },
   { key: "subscribers", label: "YouTube登録者数" },
   { key: "videos", label: "動画本数" },
 ];
+
+/** 伸び率タブの名前 */
+export const RATE_TAB_LABELS: Record<GrowthPeriod, string> = {
+  week: "登録者 伸び率（週間）",
+  month: "登録者 伸び率（月間）",
+};
+
+/** 伸び率ランキングの対象にする最小の登録者数（少数チャンネルが極端な率で上位を占めるのを防ぐ） */
+export const RATE_MIN_SUBSCRIBERS = 10_000;
 
 export interface RankingRow {
   channelId: string;
@@ -33,10 +44,23 @@ export interface RankingRow {
   spark?: number[];
 }
 
+/** 伸び率ランキングの 1 行（表示に必要な項目だけ） */
+export interface RateRankingRow {
+  channelId: string;
+  name: string;
+  office: string;
+  /** 期間末の登録者数 */
+  current: number;
+  /** 期間内の増加数 */
+  growth: number;
+  /** 伸び率（%）= 増加数 ÷ 期間開始時の登録者数 × 100 */
+  rate: number;
+}
+
 export type RankingGrowthPeriod = Pick<
   SubscriberGrowthPeriodData,
   "from" | "to"
-> & { items: RankingRow[] };
+> & { items: RankingRow[]; rateItems?: RateRankingRow[] };
 
 export interface RankingPageData {
   weekly: RankingRow[];
@@ -346,7 +370,36 @@ export function buildCalendarMonthGrowth(
   };
 }
 
-/** サーバーで並び替え済みのため順序は保つ。選択チャンネルがあれば絞り込む */
+/**
+ * 伸び率ランキングの行を作る（サーバー側）。
+ * 伸び率 = 増加数 ÷ 期間開始時の登録者数 × 100（SubscriberGrowthItem.rate）。
+ * 登録者が 1 万人未満のチャンネルは除外し、伸び率の高い順に最大 100 件。
+ */
+export function toRateRankingRows(
+  items: SubscriberGrowthItem[],
+): RateRankingRow[] {
+  return items
+    .filter(
+      (item) =>
+        item.current >= RATE_MIN_SUBSCRIBERS &&
+        item.growth > 0 &&
+        Number.isFinite(item.rate),
+    )
+    .sort(
+      (a, b) => b.rate - a.rate || b.growth - a.growth || b.current - a.current,
+    )
+    .slice(0, RANKING_LIMIT)
+    .map((item) => ({
+      channelId: item.channelId,
+      name: item.name,
+      office: item.office,
+      current: item.current,
+      growth: item.growth,
+      rate: item.rate,
+    }));
+}
+
+/** サーバーで並び替え済みのため順序は保つ。増加数の上位 100 件と、伸び率の上位 100 件を作る */
 export function toGrowthRankingPeriod(
   period: SubscriberGrowthPeriodData,
 ): RankingGrowthPeriod {
@@ -367,6 +420,7 @@ export function toGrowthRankingPeriod(
         spark: item.spark,
       }),
     ),
+    rateItems: toRateRankingRows(period.items),
   };
 }
 

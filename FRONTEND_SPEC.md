@@ -473,6 +473,11 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - サムネイル側の `<Link>` は `tabIndex={-1}` と `aria-hidden` で読み上げ・Tab 移動から外し、名前側を正とする。
   - 週間同時視聴者数タブでは、配信タイトルと数値を従来どおり YouTube 動画へのリンク（新規タブ）にし、VTuber 詳細リンクとタップ領域を分ける。
   - `channelId` が空の行はリンクにせずテキスト表示のまま。名前は `truncate`、ホバーで下線＋violet 系の文字色（ダーク対応）。`RankingRow` に新しいフィールドは追加しない。
+- **登録者 伸び率タブ（AI-BM-20261219-1）**: `/ranking` のタブに `登録者 伸び率（週間）` / `登録者 伸び率（月間）` を急上昇タブの直後に追加した。新しい URL は作らず、`?tab=rate`（月間は `&period=month`）で切り替える。タブ UI は既存と同じで、週間・月間をそれぞれ 1 つのタブとして並べる。
+  - データは急上昇と同じ `SubscriberGrowthItem`（新しい外部データなし）。伸び率(%) = 増加数 ÷ 期間開始時の登録者数 × 100（`item.rate`）。小数第1位まで表示する。
+  - `lib/ranking.ts` の `toRateRankingRows()` がサーバー側で、現在の登録者数が `RATE_MIN_SUBSCRIBERS`（1 万人）未満を除外し、伸び率の高い順に最大 100 件へ絞る。`toGrowthRankingPeriod()` が結果を `RankingGrowthPeriod.rateItems`（`RateRankingRow`: channelId / name / office / current / growth / rate）として返し、props・`/api/ranking` にはこの 100 件分だけが含まれる。
+  - 表の列は 順位／名前（`/vtuber/{channelId}` へのリンク）／事務所／現在の登録者数／増加数／伸び率。表の上に、増加数は規模の大きい人が有利・伸び率は小さくても勢いのある人が見つかる違いと、1 万人以上が対象であることを書いた説明文（3 文）を置く。選択チャンネルでの絞り込みは他タブと同じ。
+  - `lib/rankingQuery.ts` の `RankingQueryTab` に `rate` を追加し、title・description・canonical も伸び率用にした。`/ranking` の要約文・JSON-LD も `rate` タブでは伸び率の上位を使う。
 
 ### 5.6 チャット（掲示板）
 - 画面の構成（上から）: 注意事項（1 行）→ `いま話題のスレ`（配信ごとの話題スレ）→ `事務所の雑談`（事務所スレッドのタブ）→ 選んだスレッドの中身。選択は事務所スレッドか話題スレのどちらか 1 つ。

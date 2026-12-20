@@ -10,6 +10,7 @@ export const RANKING_QUERY_TABS = [
   "subscribers",
   "videos",
   "growth",
+  "rate",
 ] as const;
 
 export const RANKING_QUERY_PERIODS = ["week", "month"] as const;
@@ -19,7 +20,7 @@ export type RankingQueryPeriod = (typeof RANKING_QUERY_PERIODS)[number];
 
 export interface RankingViewState {
   tab: RankingQueryTab;
-  /** growth タブのときのみ意味を持つ。それ以外は常に既定値 */
+  /** growth / rate タブのときのみ意味を持つ。それ以外は常に既定値 */
   period: RankingQueryPeriod;
 }
 
@@ -52,13 +53,17 @@ function isPeriod(v: string | undefined): v is RankingQueryPeriod {
   return RANKING_QUERY_PERIODS.some((p) => p === v);
 }
 
+function usesPeriod(tab: RankingQueryTab): boolean {
+  return tab === "growth" || tab === "rate";
+}
+
 /** クエリ文字列 → 表示状態。不正値・未指定は既定値にフォールバックする */
 export function parseRankingQuery(sp: SearchParamsInput): RankingViewState {
   const rawTab = readParam(sp, "tab");
   const rawPeriod = readParam(sp, "period");
   const tab = isTab(rawTab) ? rawTab : DEFAULT_RANKING_TAB;
   const period =
-    tab === "growth" && isPeriod(rawPeriod) ? rawPeriod : DEFAULT_RANKING_PERIOD;
+    usesPeriod(tab) && isPeriod(rawPeriod) ? rawPeriod : DEFAULT_RANKING_PERIOD;
   return { tab, period };
 }
 
@@ -66,7 +71,7 @@ export function parseRankingQuery(sp: SearchParamsInput): RankingViewState {
 export function buildRankingQuery(state: RankingViewState): string {
   const params = new URLSearchParams();
   if (state.tab !== DEFAULT_RANKING_TAB) params.set("tab", state.tab);
-  if (state.tab === "growth" && state.period !== DEFAULT_RANKING_PERIOD) {
+  if (usesPeriod(state.tab) && state.period !== DEFAULT_RANKING_PERIOD) {
     params.set("period", state.period);
   }
   return params.toString();
@@ -77,6 +82,7 @@ const TAB_TITLES: Record<RankingQueryTab, string> = {
   subscribers: "YouTube登録者数ランキング",
   videos: "動画本数ランキング",
   growth: "登録者急上昇ランキング",
+  rate: "登録者伸び率ランキング",
 };
 
 const TAB_DESCRIPTIONS: Record<RankingQueryTab, string> = {
@@ -84,6 +90,7 @@ const TAB_DESCRIPTIONS: Record<RankingQueryTab, string> = {
   subscribers: "VTuberのYouTubeチャンネル登録者数ランキング。",
   videos: "VTuberのYouTube動画本数ランキング。",
   growth: "VTuberのYouTubeチャンネル登録者の増加数・増加率ランキング。急上昇中のVTuberがわかります。",
+  rate: "登録者1万人以上のVTuberをYouTubeチャンネル登録者の伸び率（増加数÷期間開始時の登録者数）で並べたランキング。小さくても勢いのあるVTuberが見つかります。",
 };
 
 const PERIOD_LABELS: Record<RankingQueryPeriod, string> = {
@@ -101,15 +108,15 @@ export function rankingMeta(state: RankingViewState): {
     return {
       title: "ランキング",
       description:
-        "VTuberの週間同時視聴者数・YouTube登録者数・動画本数・登録者急上昇のランキング。",
+        "VTuberの週間同時視聴者数・YouTube登録者数・動画本数・登録者急上昇・登録者伸び率のランキング。",
     };
   }
   const base = TAB_TITLES[state.tab];
-  if (state.tab === "growth") {
+  if (usesPeriod(state.tab)) {
     const label = PERIOD_LABELS[state.period];
     return {
       title: `${base}（${label}）`,
-      description: `${TAB_DESCRIPTIONS.growth}（${label}）`,
+      description: `${TAB_DESCRIPTIONS[state.tab]}（${label}）`,
     };
   }
   return { title: base, description: TAB_DESCRIPTIONS[state.tab] };
