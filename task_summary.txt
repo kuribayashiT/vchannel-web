@@ -1,11 +1,11 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-BM-20261219-5. VTuber詳細に「同じデビュー年の仲間」導線を追加**
+- **タスク**: **AI-BM-20261219-6. 事務所ページに登録者の規模別内訳表を追加**
 - **変更したファイル**:
-  - `lib/debut-peers.ts`
-  - `components/SameDebutYearList.tsx`
-  - `app/vtuber/[channelId]/page.tsx`
+  - `lib/office-stats.ts`
+  - `components/OfficeScaleTable.tsx`
+  - `app/office/[officeKey]/page.tsx`
 - **仕様書の追記**: `### 5.4 VTuber`
-- **改善内容**: VTuber詳細ページに「同じ◯◯年デビューのVTuber」欄を追加しました。デビュー年が同じで登録者数が多い順に最大5人（本人除く）をカード表示し、下に `/debut/{year}` へのリンクを置きます。
-該当者が3人未満、またはデビュー年が分からないページ（事務所公式チャンネルを含む）には出しません。
-データは `getCachedVTuberPageBundle` の中で、既存の `getDebutYears()`（キャッシュ済みの `vtuberIndex.json` 由来）から計算して bundle に載せます。fetch は追加していません。表示位置は「同じ事務所のVTuber」の後で、個人勢は「登録者数が近いVTuber」の前です。
-`npx tsc --noEmit` と `npm run build` は実行していません。`getDebutYears()` の戻り値の型に合わせて書いています。
+- **改善内容**: `lib/office-stats.ts` に、所属VTuberを登録者規模4区分で数える関数を追加しました。合計・平均・中央値と、10万人以上の人数も返します。
+`components/OfficeScaleTable.tsx` は、見出し「◯◯の登録者規模別メンバー数」、規模・人数・割合の表、合計・平均・中央値の文、10万人以上の自動文を出します。所属5人未満では何も描画しません。
+`app/office/[officeKey]/page.tsx` では、要約文の下、メンバー一覧の表より上に表を置きました。
+`npx tsc --noEmit` と `npm run build` は実行していません。

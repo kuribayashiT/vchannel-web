@@ -464,6 +464,9 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - 計算は `getCachedVTuberPageBundle` の中で行い、bundle の `debutPeers` に入れる。ページ側で新しい取得は追加しない。取得に失敗しても全体は失敗させず空配列にする。
   - 公式チャンネル（`officeFlg`）・デビュー年が不明・2010 年より前・今年より後は対象外。該当者が 3 人未満（`MIN_DEBUT_PEERS_TO_SHOW`）なら欄ごと出さない。
   - カードは アイコン・名前（`displayVtuberName`）・事務所（`個人` は `個人勢`）・登録者数（`formatCompact`）。一覧の下に `{year}年デビューのVTuber一覧を見る`（`/debut/{year}`）のリンクを置く。
+- **事務所ページの登録者規模別内訳表（AI-BM-20261219-6）**: `/office/{officeKey}` の要約文の下、メンバー一覧の表より上に、`components/OfficeScaleTable.tsx`（Server Component）で h2 `{事務所名}の登録者規模別メンバー数` と規模・人数・割合の表（100万人以上／50万〜100万人未満／10万〜50万人未満／10万人未満の 4 行）を出す。表の下に合計・平均・中央値の文と `{事務所名}には登録者10万人以上のVTuberがN人在籍しています。` を置く。
+  - 集計は `lib/office-stats.ts` の純粋関数 `computeOfficeScaleStats(subscriberCounts)`（合計・平均・中央値・10万人以上の人数・各規模の割合を返す。割合は小数第 1 位表示）。新しいデータ取得は追加せず、`getOffices()` のメンバー（公式チャンネル除外済み）の登録者数を使う。
+  - 所属が `MIN_MEMBERS_FOR_SCALE_TABLE`（5）人未満の事務所では表・文とも出さない。個人は `個人勢` 表記。
 
 ### 5.5 ランキング（3 カテゴリのタブ）
 1. **週間同時視聴者数**（見出し `MM/dd 〜 MM/ddの同時視聴者数`＝今日から 6 日前〜今日、`weeklyLiveViewRanking.json`）
