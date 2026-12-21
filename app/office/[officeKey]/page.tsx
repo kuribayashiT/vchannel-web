@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import OfficeScaleTable from "@/components/OfficeScaleTable";
 import { formatCompact, formatNumber } from "@/lib/format";
 import {
   getOffices,
@@ -173,6 +174,11 @@ export default async function OfficePage({ params }: PageProps) {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
+      />
+
+      <OfficeScaleTable
+        officeName={displayName}
+        subscriberCounts={office.members.map((m) => m.subscriberCount)}
       />
 
       <div className="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
