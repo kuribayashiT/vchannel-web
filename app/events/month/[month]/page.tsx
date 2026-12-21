@@ -21,7 +21,15 @@ type DayEntry = {
   events: VEvent[];
 };
 
+type BirthdayDayCount = {
+  slug: string;
+  month: number;
+  day: number;
+  count: number;
+};
+
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
+const BIRTHDAY_TOP_LIMIT = 5;
 
 function parseMonthParam(raw: string): number | null {
   if (!/^(?:[1-9]|1[0-2])$/.test(raw)) return null;
@@ -55,6 +63,26 @@ function buildSummary(month: number, days: DayEntry[]): string {
     }
   }
   return `${month}月に誕生日を迎えるVTuberは${birthdays}人、デビュー記念日を迎えるVTuberは${anniversaries}人です。`;
+}
+
+/** 日ごとの誕生日の人数（人数0の日は含めない）。人数の多い順、同数なら日付の早い順 */
+function rankBirthdayDays(days: DayEntry[]): BirthdayDayCount[] {
+  const counts: BirthdayDayCount[] = [];
+  for (const entry of days) {
+    const count = entry.events.filter(
+      (event) => event.eventType === "birthday",
+    ).length;
+    if (count <= 0) continue;
+    counts.push({
+      slug: entry.slug,
+      month: entry.month,
+      day: entry.day,
+      count,
+    });
+  }
+  return counts.sort(
+    (a, b) => b.count - a.count || a.month - b.month || a.day - b.day,
+  );
 }
 
 async function getSubscriberMap(): Promise<Map<string, number>> {
@@ -143,6 +171,11 @@ export default async function EventMonthPage({ params }: PageProps) {
   const next = month === 12 ? 1 : month + 1;
   const linkClass = "text-blue-600 hover:underline dark:text-blue-400";
 
+  const birthdayDays = rankBirthdayDays(days);
+  const birthdayTotal = birthdayDays.reduce((sum, d) => sum + d.count, 0);
+  const birthdayTop = birthdayDays.slice(0, BIRTHDAY_TOP_LIMIT);
+  const birthdayLeader = birthdayTop[0];
+
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -199,6 +232,74 @@ export default async function EventMonthPage({ params }: PageProps) {
           <p className="mb-6 text-sm text-zinc-600 dark:text-zinc-300">
             {buildSummary(month, days)}
           </p>
+
+          {birthdayLeader && (
+            <section
+              aria-labelledby="birthday-top5-heading"
+              className="mb-8"
+            >
+              <h2
+                id="birthday-top5-heading"
+                className="mb-2 text-base font-bold"
+              >
+                {month}月の誕生日の多い日 TOP5
+              </h2>
+              <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-300">
+                {month}月は合計{birthdayTotal}人が誕生日です。最も多いのは
+                {birthdayLeader.month}月{birthdayLeader.day}日の
+                {birthdayLeader.count}人です。
+              </p>
+              <div className="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
+                <table className="w-full min-w-[20rem] text-left text-sm">
+                  <thead className="bg-zinc-50 text-xs text-zinc-500 dark:bg-zinc-900">
+                    <tr>
+                      <th scope="col" className="px-3 py-2 font-medium">
+                        順位
+                      </th>
+                      <th scope="col" className="px-3 py-2 font-medium">
+                        日付
+                      </th>
+                      <th
+                        scope="col"
+                        className="px-3 py-2 text-right font-medium"
+                      >
+                        人数
+                      </th>
+                      <th scope="col" className="px-3 py-2 font-medium">
+                        日付ページ
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+                    {birthdayTop.map((item, i) => (
+                      <tr key={item.slug}>
+                        <td className="px-3 py-2 tabular-nums">{i + 1}</td>
+                        <td className="px-3 py-2">
+                          <Link
+                            href={`/events/${item.slug}`}
+                            className={linkClass}
+                          >
+                            {item.month}月{item.day}日
+                          </Link>
+                        </td>
+                        <td className="px-3 py-2 text-right tabular-nums">
+                          {item.count}人
+                        </td>
+                        <td className="px-3 py-2">
+                          <Link
+                            href={`/events/${item.slug}`}
+                            className={linkClass}
+                          >
+                            {item.month}月{item.day}日のページへ
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
 
           {days.length === 0 && (
             <p className="py-3 text-sm text-zinc-500">
