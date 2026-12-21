@@ -1,10 +1,11 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-BM-20261219-4. ランキング上部に「ランキングの読み方」解説を追加**
+- **タスク**: **AI-BM-20261219-5. VTuber詳細に「同じデビュー年の仲間」導線を追加**
 - **変更したファイル**:
-  - `components/RankingGuide.tsx`
-  - `app/ranking/page.tsx`
-- **仕様書の追記**: `### 5.5 ランキング（3 カテゴリのタブ）`
-- **改善内容**: `/ranking` のランキング表の下に、折りたたみなしの「ランキングの読み方」節を追加しました。節は h3 見出しの 4 項目で、各項目は 2〜3 文です。
-「今週の増加数 1位は◯◯（+N人）」の 1 文は、`getGrowthData()` の週間データの先頭から差し込みます。取得に失敗した場合や先頭が不正な場合は、この文だけを出さず固定文のみ表示します。
-節の末尾に `/editorial-policy` へのリンクを置きました。
-`npx tsc --noEmit` と `npm run build` は実行していません。
+  - `lib/debut-peers.ts`
+  - `components/SameDebutYearList.tsx`
+  - `app/vtuber/[channelId]/page.tsx`
+- **仕様書の追記**: `### 5.4 VTuber`
+- **改善内容**: VTuber詳細ページに「同じ◯◯年デビューのVTuber」欄を追加しました。デビュー年が同じで登録者数が多い順に最大5人（本人除く）をカード表示し、下に `/debut/{year}` へのリンクを置きます。
+該当者が3人未満、またはデビュー年が分からないページ（事務所公式チャンネルを含む）には出しません。
+データは `getCachedVTuberPageBundle` の中で、既存の `getDebutYears()`（キャッシュ済みの `vtuberIndex.json` 由来）から計算して bundle に載せます。fetch は追加していません。表示位置は「同じ事務所のVTuber」の後で、個人勢は「登録者数が近いVTuber」の前です。
+`npx tsc --noEmit` と `npm run build` は実行していません。`getDebutYears()` の戻り値の型に合わせて書いています。

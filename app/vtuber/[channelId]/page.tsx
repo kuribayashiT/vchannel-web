@@ -7,10 +7,12 @@ import { DataSourceNote } from "@/components/DataSourceNote";
 import { MilestoneForecast } from "@/components/MilestoneForecast";
 import { NewsExternalLink } from "@/components/NewsExternalLink";
 import { RankChips } from "@/components/RankChips";
+import { SameDebutYearList } from "@/components/SameDebutYearList";
 import { ShareButtons } from "@/components/ShareButtons";
 import { DetailView } from "@/components/VTuberTabs";
 import { VTuberUpcomingStreams } from "@/components/VTuberUpcomingStreams";
-import { MIN_DEBUT_YEAR } from "@/lib/debut-data";
+import { MIN_DEBUT_YEAR, getDebutYears } from "@/lib/debut-data";
+import { getSameDebutPeers, type DebutPeer } from "@/lib/debut-peers";
 import { formatDateSlug, todayJstParts } from "@/lib/events";
 import { listThreads } from "@/lib/firestore";
 import { formatCompact, formatNumber } from "@/lib/format";
@@ -57,6 +59,8 @@ type VTuberPageBundle = {
   activityText: string | null;
   officeKey: string | null;
   noindex: boolean;
+  /** 同じデビュー年の VTuber（最大 5 人。デビュー年が分からない・取得失敗時は空） */
+  debutPeers: DebutPeer[];
 };
 
 const jstDate = new Intl.DateTimeFormat("ja-JP", {
@@ -207,7 +211,7 @@ async function getCurrentJstYear(): Promise<number> {
 /**
  * 詳細ページとメタデータが使うデータをまとめて取得する（1 つのキャッシュ）。
  * detail が無ければ null。個別の取得が失敗しても（関連ニュース・スレ名・
- * 最近の活動・事務所キー・index 判定）全体は失敗させない。
+ * 最近の活動・事務所キー・index 判定・同期の VTuber）全体は失敗させない。
  */
 async function getCachedVTuberPageBundle(
   channelId: string,
@@ -219,6 +223,8 @@ async function getCachedVTuberPageBundle(
 
   const shown = displayVtuberName(detail.name);
   const isPersonal = detail.office === "個人";
+  const hasDebutYear =
+    detail.officeFlg !== true && typeof detail.debut?.year === "number";
   const [
     officeMembers,
     nearby,
@@ -229,6 +235,7 @@ async function getCachedVTuberPageBundle(
     activityText,
     officeKey,
     indexableIds,
+    debutYears,
   ] = await Promise.all([
     getCachedOfficeMembers(detail.office, detail.channelId, 12),
     getCachedNearby(detail.channelId, isPersonal ? 12 : 24),
@@ -258,9 +265,23 @@ async function getCachedVTuberPageBundle(
       console.error("Failed to load indexable VTuber ids", error);
       return null;
     }),
+    // デビュー年が分かる人だけ、同じデビュー年の一覧を計算する
+    (hasDebutYear ? getDebutYears() : Promise.resolve(null)).catch((error) => {
+      console.error("Failed to load debut years", error);
+      return null;
+    }),
   ]);
 
   const noindex = indexableIds ? !indexableIds.has(channelId) : false;
+
+  const debutYear = detail.debut?.year;
+  const debutPeers: DebutPeer[] =
+    hasDebutYear &&
+    debutYear !== undefined &&
+    debutYear >= MIN_DEBUT_YEAR &&
+    debutYear <= currentYear
+      ? getSameDebutPeers(debutYear, detail.channelId, debutYears)
+      : [];
 
   return {
     detail,
@@ -273,6 +294,7 @@ async function getCachedVTuberPageBundle(
     activityText,
     officeKey,
     noindex,
+    debutPeers,
   };
 }
 
@@ -526,6 +548,7 @@ export default async function VTuberDetailPage({ params }: PageProps) {
     threadNames,
     activityText,
     officeKey,
+    debutPeers,
   } = bundle;
 
   const shown = displayVtuberName(detail.name);
@@ -631,6 +654,11 @@ export default async function VTuberDetailPage({ params }: PageProps) {
   };
 
   const hasLinksBelow = Boolean(officeKey) || debutYearLink !== null;
+
+  const sameDebutList =
+    debutYearLink !== null ? (
+      <SameDebutYearList year={debutYearLink} peers={debutPeers} />
+    ) : null;
 
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-5 md:px-6 md:py-8">
@@ -751,17 +779,21 @@ export default async function VTuberDetailPage({ params }: PageProps) {
       )}
 
       {isPersonal ? (
-        <RelatedVTuberGrid
-          title="登録者数が近いVTuber"
-          members={nearbyMembers}
-          showSubscriberCount
-        />
+        <>
+          {sameDebutList}
+          <RelatedVTuberGrid
+            title="登録者数が近いVTuber"
+            members={nearbyMembers}
+            showSubscriberCount
+          />
+        </>
       ) : (
         <>
           <RelatedVTuberGrid
             title="同じ事務所のVTuber（登録者数上位）"
             members={officeMembers}
           />
+          {sameDebutList}
           <RelatedVTuberGrid
             title="登録者数が近いVTuber"
             members={nearbyMembers}

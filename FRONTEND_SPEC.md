@@ -459,6 +459,11 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 - **VTuber 詳細のデータ取得の一本化（COST-1）**: `app/vtuber/[channelId]/page.tsx` の `getCachedVTuberPageBundle(channelId)`（`"use cache"` + `cacheLife("hours")`）が、`detail`・`officeMembers`・`nearby`・`ranks`・`currentYear`・`relatedNews`・`threadNames`・`activityText`・`officeKey`・`noindex` を 1 つのオブジェクトで返す。`detail` が null なら `null` を返し、ほかは取得しない。
   - 関連ニュース・スレ名・最近の活動・事務所キー・`getIndexableVTuberIds`（失敗時は `noindex = false`）は、関数内で `.catch` して `null` / `false` にし、1 つが失敗しても全体は失敗させない。返す値はシリアライズ可能な形のみで、`Set` や `Date` は入れない。
   - `generateMetadata` と `VTuberDetailPage` は、この関数を 1 回ずつ呼ぶだけにする（`getCachedVTuberDetail` や `getIndexableVTuberIds` を直接呼ばない）。bundle が null のとき、メタデータは既定のもの、ページは `notFound()`。表示と HTML は変えない。
+- **同じデビュー年の仲間（AI-BM-20261219-5）**: `/vtuber/[channelId]` の「同じ事務所のVTuber」の後（個人勢は「登録者数が近いVTuber」の前）に、`components/SameDebutYearList.tsx`（Server Component）で `同じ{year}年デビューのVTuber` を出す。`/vtuber` 一覧のタブ UI 内の詳細には出さない。
+  - `lib/debut-peers.ts` の純粋関数 `getSameDebutPeers(year, selfChannelId, debutYears)` が、`getDebutYears()` の結果から同じデビュー年の VTuber を登録者数の降順で最大 5 人（本人除く）返す（`DebutPeer`: channelId / name / thumbnail / office / subscriberCount）。
+  - 計算は `getCachedVTuberPageBundle` の中で行い、bundle の `debutPeers` に入れる。ページ側で新しい取得は追加しない。取得に失敗しても全体は失敗させず空配列にする。
+  - 公式チャンネル（`officeFlg`）・デビュー年が不明・2010 年より前・今年より後は対象外。該当者が 3 人未満（`MIN_DEBUT_PEERS_TO_SHOW`）なら欄ごと出さない。
+  - カードは アイコン・名前（`displayVtuberName`）・事務所（`個人` は `個人勢`）・登録者数（`formatCompact`）。一覧の下に `{year}年デビューのVTuber一覧を見る`（`/debut/{year}`）のリンクを置く。
 
 ### 5.5 ランキング（3 カテゴリのタブ）
 1. **週間同時視聴者数**（見出し `MM/dd 〜 MM/ddの同時視聴者数`＝今日から 6 日前〜今日、`weeklyLiveViewRanking.json`）
