@@ -103,3 +103,45 @@ export function monthGrid(year: number, month: number): (number | null)[][] {
   for (let i = 0; i < cells.length; i += 7) rows.push(cells.slice(i, i + 7));
   return rows;
 }
+
+/** 日ごとの誕生日の人数 */
+export type BirthdayDayCount = {
+  slug: string;
+  month: number;
+  day: number;
+  count: number;
+};
+
+/**
+ * 日ごとのイベントから誕生日（eventType === "birthday"）の人数を集計する純粋関数。
+ * 人数0の日は除き、人数の多い順（同数なら日付の早い順）に並べる。
+ * `top` は先頭 limit 件、`total` は月全体の誕生日の合計人数。
+ */
+export function summarizeBirthdayDays(
+  days: {
+    slug: string;
+    month: number;
+    day: number;
+    events: Pick<VEvent, "eventType">[];
+  }[],
+  limit = 5,
+): { total: number; top: BirthdayDayCount[] } {
+  const counts: BirthdayDayCount[] = [];
+  for (const entry of days) {
+    const count = entry.events.filter(
+      (event) => event.eventType === "birthday",
+    ).length;
+    if (count <= 0) continue;
+    counts.push({
+      slug: entry.slug,
+      month: entry.month,
+      day: entry.day,
+      count,
+    });
+  }
+  counts.sort(
+    (a, b) => b.count - a.count || a.month - b.month || a.day - b.day,
+  );
+  const total = counts.reduce((sum, item) => sum + item.count, 0);
+  return { total, top: counts.slice(0, Math.max(0, limit)) };
+}
