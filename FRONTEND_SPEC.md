@@ -467,6 +467,11 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 - **事務所ページの登録者規模別内訳表（AI-BM-20261219-6）**: `/office/{officeKey}` の要約文の下、メンバー一覧の表より上に、`components/OfficeScaleTable.tsx`（Server Component）で h2 `{事務所名}の登録者規模別メンバー数` と規模・人数・割合の表（100万人以上／50万〜100万人未満／10万〜50万人未満／10万人未満の 4 行）を出す。表の下に合計・平均・中央値の文と `{事務所名}には登録者10万人以上のVTuberがN人在籍しています。` を置く。
   - 集計は `lib/office-stats.ts` の純粋関数 `computeOfficeScaleStats(subscriberCounts)`（合計・平均・中央値・10万人以上の人数・各規模の割合を返す。割合は小数第 1 位表示）。新しいデータ取得は追加せず、`getOffices()` のメンバー（公式チャンネル除外済み）の登録者数を使う。
   - 所属が `MIN_MEMBERS_FOR_SCALE_TABLE`（5）人未満の事務所では表・文とも出さない。個人は `個人勢` 表記。
+- **事務所ページの登録者規模別の内訳（AI-BM-20261221-1）**: `/office/{officeKey}` の要約文の下、メンバー一覧の表より上に `components/OfficeSizeBreakdown.tsx`（Server Component）を置く。AI-BM-20261219-6 の `OfficeScaleTable` はページから外し、この部品に置き換えた。
+  - h2 `登録者規模別の内訳`、直前に要約 `{事務所名}には{N}人が所属し、最も多いのは{区分}（{N}人）です。`、表（規模／人数／割合）の順。区分は 100万人以上／50万〜100万人未満／10万〜50万人未満／10万人未満の 4 行で、割合は小数第 1 位。
+  - 登録者数が取得できない（0 以下・非数）メンバーは集計から除き、割合の分母にも含めない。1 人以上いるときだけ表の下に `登録者数が未取得の◯人は除いています。` を出す。
+  - メンバーが `MIN_MEMBERS_FOR_SCALE_TABLE`（5）人未満の事務所では表を出さず、要約文のみにする。
+  - 集計は `lib/office-stats.ts` の純粋関数 `computeOfficeSizeBreakdown(subscriberCounts)`（memberCount / measuredCount / unknownCount / buckets / topBucket。同数のときは大きい規模を優先）。新しいデータ取得は追加しない。
 
 ### 5.5 ランキング（3 カテゴリのタブ）
 1. **週間同時視聴者数**（見出し `MM/dd 〜 MM/ddの同時視聴者数`＝今日から 6 日前〜今日、`weeklyLiveViewRanking.json`）

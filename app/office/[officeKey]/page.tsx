@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import OfficeScaleTable from "@/components/OfficeScaleTable";
+import OfficeSizeBreakdown from "@/components/OfficeSizeBreakdown";
 import { formatCompact, formatNumber } from "@/lib/format";
 import {
   getOffices,
@@ -176,7 +176,7 @@ export default async function OfficePage({ params }: PageProps) {
         }}
       />
 
-      <OfficeScaleTable
+      <OfficeSizeBreakdown
         officeName={displayName}
         subscriberCounts={office.members.map((m) => m.subscriberCount)}
       />

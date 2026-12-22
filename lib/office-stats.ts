@@ -73,3 +73,53 @@ export function computeOfficeScaleStats(
     over100k: counts[0] + counts[1] + counts[2],
   };
 }
+
+export type OfficeSizeBreakdown = {
+  /** 所属メンバー数（登録者数が未取得の人も含む） */
+  memberCount: number;
+  /** 登録者数が取得できていて集計対象になった人数 */
+  measuredCount: number;
+  /** 登録者数が未取得で集計から除いた人数 */
+  unknownCount: number;
+  /** 4 区分（大きい規模から）。割合は集計対象人数に対する 0〜100 */
+  buckets: ScaleBucket[];
+  /** 最も人数が多い区分（同数なら大きい規模を優先）。集計対象が 0 人なら null */
+  topBucket: ScaleBucket | null;
+};
+
+/**
+ * 登録者数が取得できない（0 以下・数値でない）メンバーを除いて規模別に数える。
+ * 割合は集計対象の人数を分母にする。
+ */
+export function computeOfficeSizeBreakdown(
+  subscriberCounts: number[],
+): OfficeSizeBreakdown {
+  const memberCount = subscriberCounts.length;
+  const measured = subscriberCounts.filter((n) => Number.isFinite(n) && n > 0);
+  const measuredCount = measured.length;
+
+  const counts = BUCKET_DEFS.map(() => 0);
+  for (const v of measured) counts[bucketIndex(v)] += 1;
+
+  const buckets: ScaleBucket[] = BUCKET_DEFS.map((d, i) => ({
+    key: d.key,
+    label: d.label,
+    count: counts[i],
+    ratio: measuredCount > 0 ? (counts[i] / measuredCount) * 100 : 0,
+  }));
+
+  let topBucket: ScaleBucket | null = null;
+  if (measuredCount > 0) {
+    for (const b of buckets) {
+      if (!topBucket || b.count > topBucket.count) topBucket = b;
+    }
+  }
+
+  return {
+    memberCount,
+    measuredCount,
+    unknownCount: memberCount - measuredCount,
+    buckets,
+    topBucket,
+  };
+}
