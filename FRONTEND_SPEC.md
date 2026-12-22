@@ -472,6 +472,11 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - 登録者数が取得できない（0 以下・非数）メンバーは集計から除き、割合の分母にも含めない。1 人以上いるときだけ表の下に `登録者数が未取得の◯人は除いています。` を出す。
   - メンバーが `MIN_MEMBERS_FOR_SCALE_TABLE`（5）人未満の事務所では表を出さず、要約文のみにする。
   - 集計は `lib/office-stats.ts` の純粋関数 `computeOfficeSizeBreakdown(subscriberCounts)`（memberCount / measuredCount / unknownCount / buckets / topBucket。同数のときは大きい規模を優先）。新しいデータ取得は追加しない。
+- **事務所内の近い規模の比較表（AI-BM-20261221-3）**: `/vtuber/[channelId]` の順位チップ（`RankChips`）の下、`ShareButtons` の上に、`components/NearbyRankTable.tsx`（Server Component）で h2 `登録者数が近いメンバー` の表を出す。`/vtuber` 一覧のタブ UI 内の詳細には出さない。
+  - 同じ事務所の登録者数順（公式チャンネルを除く）で、本人の前 2 人・後ろ 2 人と本人の最大 5 行。本人行は強調（violet 系背景・太字・`（本人）`・`aria-current`）しリンクにしない。他の行は `/vtuber/{channelId}` へリンクする。
+  - 列は `事務所内順位`・`名前`（`displayVtuberName`）・`登録者数`（`formatCompact`）・`本人との差`（本人は `—`、他は `+1.2万` / `-3,400` の符号付き短縮表記）。
+  - 個人勢・事務所が空・所属が 1 人・本人の登録者数が欠けているときは表を出さない。登録者数が欠けている（0 以下・非数）人は除外し、順位はそれらを除いて数える。
+  - 抽出は `lib/nearby-rank.ts` の純粋関数 `getNearbyInOffice(items, selfChannelId, office)`（`NearbyRankRow[]` を返す）。ページの `getCachedVTuberPageBundle` が `nearbyRank` として返し、新しい GCS 取得は追加しない。取得に失敗しても全体は失敗させず空配列にする。
 
 ### 5.5 ランキング（3 カテゴリのタブ）
 1. **週間同時視聴者数**（見出し `MM/dd 〜 MM/ddの同時視聴者数`＝今日から 6 日前〜今日、`weeklyLiveViewRanking.json`）
