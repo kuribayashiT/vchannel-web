@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { PenLine } from "lucide-react";
 import { DataSourceNote } from "@/components/DataSourceNote";
 import { MilestoneForecast } from "@/components/MilestoneForecast";
+import { NearbyRankTable } from "@/components/NearbyRankTable";
 import { NewsExternalLink } from "@/components/NewsExternalLink";
 import { RankChips } from "@/components/RankChips";
 import { SameDebutYearList } from "@/components/SameDebutYearList";
@@ -17,6 +18,7 @@ import { formatDateSlug, todayJstParts } from "@/lib/events";
 import { listThreads } from "@/lib/firestore";
 import { formatCompact, formatNumber } from "@/lib/format";
 import { estimateMilestone, getTransitionSpanDays } from "@/lib/milestone";
+import { getNearbyInOffice, type NearbyRankRow } from "@/lib/nearby-rank";
 import type { NewsCluster } from "@/lib/news";
 import { getOfficeKeyByName } from "@/lib/office-data";
 import { getIndexableVTuberIds } from "@/lib/seo-index";
@@ -61,6 +63,8 @@ type VTuberPageBundle = {
   noindex: boolean;
   /** 同じデビュー年の VTuber（最大 5 人。デビュー年が分からない・取得失敗時は空） */
   debutPeers: DebutPeer[];
+  /** 同じ事務所内で登録者数が近いメンバー（本人込み最大 5 行。出さないときは空） */
+  nearbyRank: NearbyRankRow[];
 };
 
 const jstDate = new Intl.DateTimeFormat("ja-JP", {
@@ -184,6 +188,17 @@ async function getCachedNearby(
   };
 }
 
+/** 同じ事務所内で登録者数が近いメンバー（本人の前 2 人・後ろ 2 人） */
+async function getCachedNearbyRank(
+  channelId: string,
+  office: string,
+): Promise<NearbyRankRow[]> {
+  "use cache";
+  cacheLife("hours");
+  const ranked = await getRankedItems();
+  return getNearbyInOffice(ranked, channelId, office);
+}
+
 /** 上下を交互に拾って（本人に近い順）最大 max 人にし、登録者数の降順に戻す */
 function pickBalanced(
   nearby: NearbyVTubers,
@@ -236,6 +251,7 @@ async function getCachedVTuberPageBundle(
     officeKey,
     indexableIds,
     debutYears,
+    nearbyRank,
   ] = await Promise.all([
     getCachedOfficeMembers(detail.office, detail.channelId, 12),
     getCachedNearby(detail.channelId, isPersonal ? 12 : 24),
@@ -270,6 +286,14 @@ async function getCachedVTuberPageBundle(
       console.error("Failed to load debut years", error);
       return null;
     }),
+    // 個人勢は表を出さないので計算しない
+    (isPersonal
+      ? Promise.resolve<NearbyRankRow[]>([])
+      : getCachedNearbyRank(detail.channelId, detail.office)
+    ).catch((error) => {
+      console.error("Failed to load nearby rank", error);
+      return [] as NearbyRankRow[];
+    }),
   ]);
 
   const noindex = indexableIds ? !indexableIds.has(channelId) : false;
@@ -295,6 +319,7 @@ async function getCachedVTuberPageBundle(
     officeKey,
     noindex,
     debutPeers,
+    nearbyRank,
   };
 }
 
@@ -549,6 +574,7 @@ export default async function VTuberDetailPage({ params }: PageProps) {
     activityText,
     officeKey,
     debutPeers,
+    nearbyRank,
   } = bundle;
 
   const shown = displayVtuberName(detail.name);
@@ -733,6 +759,10 @@ export default async function VTuberDetailPage({ params }: PageProps) {
             officeTotal={ranks.officeTotal}
           />
         </div>
+      )}
+
+      {!isPersonal && nearbyRank.length >= 2 && (
+        <NearbyRankTable rows={nearbyRank} office={detail.office} />
       )}
 
       <div className="mb-5">

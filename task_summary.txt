@@ -1,11 +1,9 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-BM-20261221-2. 月別ページに誕生日の多い日TOP5の表を追加**
+- **タスク**: **AI-BM-20261221-3. VTuber詳細に事務所内の近い規模の比較表を追加**
 - **変更したファイル**:
-  - `lib/events.ts`
-  - `components/BirthdayTopDays.tsx`
-  - `app/events/month/[month]/page.tsx`
-- **仕様書の追記**: `### 5.7 イベントカレンダー`
-- **改善内容**: 月別ページの一覧の上に表示する「誕生日の多い日 TOP5」を、新規コンポーネント `components/BirthdayTopDays.tsx` に切り出しました。表の列は「順位」「日付（◯月◯日）」「人数」の3つにしました。
-集計は `lib/events.ts` の純粋関数 `summarizeBirthdayDays` で行います。人数の多い順、同数なら日付の早い順です。誕生日のある日が5日未満の月は、ある日数分だけ表示します。
-日付は `/events/{MM-DD}` へリンクします。表の上の要約文は「◯月生まれは◯人。最も多いのは◯月◯日の◯人です。」の形です。
-`npx tsc --noEmit` と `npm run build` は実行していません。
+  - `lib/nearby-rank.ts`
+  - `components/NearbyRankTable.tsx`
+  - `app/vtuber/[channelId]/page.tsx`
+- **仕様書の追記**: `### 5.4 VTuber`
+- **改善内容**: VTuber詳細ページの順位チップの下に、同じ事務所で登録者数が近いメンバーの表「登録者数が近いメンバー」を追加しました。前2人・後ろ2人と本人の最大5行で、本人行は強調し、他の行は詳細ページへリンクします。個人勢・所属1人・登録者数が欠けた人は対象外です。
+抽出ロジックは `lib/nearby-rank.ts` の純粋関数にまとめ、`getCachedVTuberPageBundle` の `nearbyRank` で返します。`npx tsc --noEmit` と `npm run build` は実行していません。
