@@ -1,52 +1,24 @@
-import Link from "next/link";
-import { formatCompact, formatNumber } from "@/lib/format";
-import {
-  formatUpdatedDateShort,
-  type RankingSummaryData,
-} from "@/lib/ranking-summary";
-
-const linkClass =
-  "font-medium text-blue-600 hover:underline dark:text-blue-400";
-
-function PersonLink({
-  channelId,
-  name,
-}: {
-  channelId: string;
-  name: string;
-}) {
-  return (
-    <Link href={`/vtuber/${encodeURIComponent(channelId)}`} className={linkClass}>
-      {name}
-    </Link>
-  );
-}
+type RankingSummaryProps = {
+  /** 要約文（サーバーで作成済みの文字列） */
+  summary: string;
+  /** 更新日の表示用文字列（例: 2026年12月21日） */
+  updated: string;
+};
 
 /**
- * ランキング表の上に出す要約文。
- * データの更新日が無い、または登録者数 1 位が取れないときは何も出さない。
+ * ランキングの読み方の直後に出す、更新日つきの要約文。
+ * props は文字列だけ。要約文が空のときは何も出さない。
  */
-export function RankingSummary({ data }: { data: RankingSummaryData }) {
-  const date = formatUpdatedDateShort(data.updatedYmd);
-  const top = data.topSubscriber;
-  if (!date || !top) return null;
-  const growth = data.topGrowth;
-
+export function RankingSummary({ summary, updated }: RankingSummaryProps) {
+  if (!summary) return null;
   return (
-    <p
-      className="mb-4 rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm leading-7 text-zinc-700 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
-    >
-      {date}時点の登録者数1位は
-      <PersonLink channelId={top.channelId} name={top.name} />（
-      {formatCompact(top.count)}人）。
-      {growth && (
-        <>
-          今週の増加数1位は
-          <PersonLink channelId={growth.channelId} name={growth.name} />
-          （+{formatNumber(growth.growth)}人）
-        </>
+    <div className="mt-6">
+      <p className="text-sm leading-7 text-zinc-700 dark:text-zinc-300">
+        {summary}
+      </p>
+      {updated && (
+        <p className="mt-1 text-xs text-zinc-500">更新日: {updated}</p>
       )}
-      。
-    </p>
+    </div>
   );
 }

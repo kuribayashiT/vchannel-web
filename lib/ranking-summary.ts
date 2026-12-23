@@ -1,21 +1,33 @@
 import { getYoutubeSubscriberRanking } from "@/lib/gcs";
+import { formatCompact } from "@/lib/format";
 import { getGrowthData } from "@/lib/growth-data";
 
-export type RankingSummaryPerson = {
+/** 要約に使う 1 人分のデータ */
+export type RankingSummaryEntry = {
   channelId: string;
   name: string;
+  /** 現在の登録者数 */
+  count: number;
+  /** 先週時点の登録者数。取得できないときは null / 未設定 */
+  previousCount?: number | null;
+};
+
+export type RankingSummaryInput = {
+  /** データの更新日（YYYYMMDD） */
+  updatedYmd: string | null | undefined;
+  /** 登録者数ランキングの候補（内部で多い順に並べ、上位 10 人だけを使う） */
+  entries: RankingSummaryEntry[];
 };
 
 export type RankingSummaryData = {
   /** データの更新日（YYYYMMDD）。取得できないときは null */
   updatedYmd: string | null;
-  /** 登録者数 1 位 */
-  topSubscriber: (RankingSummaryPerson & { count: number }) | null;
-  /** 今週の増加数 1 位 */
-  topGrowth: (RankingSummaryPerson & { growth: number }) | null;
+  /** 要約文。作れないときは null */
+  summary: string | null;
 };
 
 export const RANKING_DESCRIPTION_MAX = 120;
+export const RANKING_SUMMARY_TOP_N = 10;
 
 type YmdParts = { year: number; month: number; day: number };
 
@@ -61,42 +73,85 @@ export function clampDescription(text: string): string {
 }
 
 /**
- * ランキング要約用のデータを取得する。
- * どれかの取得に失敗しても例外は投げず、取れた分だけ返す（日付が無ければ要約は出さない）。
+ * 登録者数ランキングの上位 10 人と先週値から要約文を作る純粋関数。
+ *
+ * - 先週値がある人が 1 人もいない（または増えた人がいない）ときは先週比の文を出さず、
+ *   「◯月◯日時点の登録者数1位は◯◯（◯万人）。」だけを返す。
+ * - 更新日が不正、または 1 位が決まらないときは null。
  */
-export async function loadRankingSummaryData(): Promise<RankingSummaryData> {
-  const [growth, subscribers] = await Promise.all([
-    getGrowthData().catch(() => null),
-    getYoutubeSubscriberRanking().catch(() => null),
-  ]);
+export function buildRankingSummaryText(
+  input: RankingSummaryInput,
+): string | null {
+  const date = formatUpdatedDateShort(input.updatedYmd);
+  if (!date) return null;
 
-  const to = growth?.week.to ?? null;
-  const updatedYmd = parseYmd(to) ? to : null;
+  const top = input.entries
+    .filter(
+      (e) =>
+        !!e.channelId &&
+        !!e.name &&
+        Number.isFinite(e.count) &&
+        e.count > 0,
+    )
+    .sort((a, b) => b.count - a.count)
+    .slice(0, RANKING_SUMMARY_TOP_N);
 
-  let topSubscriber: RankingSummaryData["topSubscriber"] = null;
-  if (subscribers) {
-    for (const item of subscribers) {
-      if (!item.channelId || !item.name) continue;
-      if (!(item.youtubeSubscriberCount > 0)) continue;
-      if (!topSubscriber || item.youtubeSubscriberCount > topSubscriber.count) {
-        topSubscriber = {
-          channelId: item.channelId,
-          name: item.name,
-          count: item.youtubeSubscriberCount,
-        };
-      }
+  const first = top[0];
+  if (!first) return null;
+
+  let text = `${date}時点の登録者数1位は${first.name}（${formatCompact(first.count)}人）。`;
+
+  let best: { name: string; diff: number } | null = null;
+  for (const e of top) {
+    const prev = e.previousCount;
+    if (prev === null || prev === undefined || !Number.isFinite(prev)) continue;
+    const diff = e.count - prev;
+    if (diff > 0 && (!best || diff > best.diff)) {
+      best = { name: e.name, diff };
     }
   }
-
-  let topGrowth: RankingSummaryData["topGrowth"] = null;
-  const first = growth?.week.items[0];
-  if (first && first.channelId && first.name && first.growth > 0) {
-    topGrowth = {
-      channelId: first.channelId,
-      name: first.name,
-      growth: first.growth,
-    };
+  if (best) {
+    text += `先週から最も増えたのは上位${RANKING_SUMMARY_TOP_N}人中${best.name}（+${formatCompact(best.diff)}人）です。`;
   }
+  return text;
+}
 
-  return { updatedYmd, topSubscriber, topGrowth };
+/**
+ * ランキング要約用のデータをサーバーで取得して要約文まで作る。
+ * 取得に失敗しても例外は投げない（日付や要約が作れなければ null を返し、何も表示しない）。
+ */
+export async function loadRankingSummaryData(): Promise<RankingSummaryData> {
+  try {
+    const [growth, subscribers] = await Promise.all([
+      getGrowthData().catch(() => null),
+      getYoutubeSubscriberRanking().catch(() => null),
+    ]);
+
+    const to = growth?.week.to ?? null;
+    const updatedYmd = parseYmd(to) ? to : null;
+    if (!subscribers) return { updatedYmd, summary: null };
+
+    // 先週値 = 現在値 − 週間の増加数（増加が 0 以下のチャンネルは先週値なし）
+    const previous = new Map<string, number>();
+    for (const item of growth?.week.items ?? []) {
+      const prev = item.current - item.growth;
+      if (item.channelId && Number.isFinite(prev) && prev >= 0) {
+        previous.set(item.channelId, prev);
+      }
+    }
+
+    const entries: RankingSummaryEntry[] = subscribers.map((s) => ({
+      channelId: s.channelId,
+      name: s.name,
+      count: s.youtubeSubscriberCount,
+      previousCount: previous.get(s.channelId) ?? null,
+    }));
+
+    return {
+      updatedYmd,
+      summary: buildRankingSummaryText({ updatedYmd, entries }),
+    };
+  } catch {
+    return { updatedYmd: null, summary: null };
+  }
 }

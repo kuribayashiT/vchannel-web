@@ -62,7 +62,7 @@ export async function generateMetadata({
       : "VTuber登録者数ランキング | Vちゃんねる";
     title = { absolute: ogTitle };
     description = date
-      ? `${date}時点のVTuber登録者数ランキング。YouTube登録者数・今週の登録者急上昇・伸び率・週間同時視聴者数・動画本数を、登録者規模での絞り込みとあわせて毎日更新しています。`
+      ? `${date}時点のYouTube登録者数・再生数ランキング。登録者急上昇・伸び率・週間同時視聴者数・動画本数も、登録者規模での絞り込みとあわせて毎日更新しています。`
       : "VTuberのYouTube登録者数・登録者急上昇・伸び率・週間同時視聴者数・動画本数のランキングを、登録者規模での絞り込みとあわせて毎日更新しています。";
   } else {
     const t = date ? `${meta.title}（${date}時点）` : meta.title;
@@ -179,7 +179,9 @@ export default async function RankingPage({ searchParams }: PageProps) {
   }
 
   const topGrowth = await loadTopGrowth();
+  // 取得に失敗しても例外にならず、summary / updatedYmd が null になるだけ
   const summaryData = await loadRankingSummaryData();
+  const updatedLong = formatUpdatedDateLong(summaryData.updatedYmd);
   const now = await getRankingRenderTime();
   const rows = visibleRows(state, weekly ?? [], otherData);
   const summary = summaryText(state, rows, otherData, now);
@@ -219,7 +221,6 @@ export default async function RankingPage({ searchParams }: PageProps) {
       <div className="mb-4">
         <ReadingLinks variant="chips" />
       </div>
-      <RankingSummary data={summaryData} />
       {top10.length > 0 && (
         <script
           type="application/ld+json"
@@ -242,6 +243,9 @@ export default async function RankingPage({ searchParams }: PageProps) {
         </p>
       )}
       <RankingGuide topGrowth={topGrowth} />
+      {summaryData.summary && updatedLong && (
+        <RankingSummary summary={summaryData.summary} updated={updatedLong} />
+      )}
       <DataSourceNote />
       <RakutenMotionWidget />
       <p className="mt-6 text-right text-xs text-zinc-500">

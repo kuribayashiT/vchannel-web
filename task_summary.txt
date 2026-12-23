@@ -1,10 +1,11 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-BM-20261221-4. ランキングに「今日の更新日」と先週比の要約文を追加**
+- **タスク**: **AI-RF-20261223-1. ランキングに更新日と先週比の要約文を追加**
 - **変更したファイル**:
   - `lib/ranking-summary.ts`
   - `components/RankingSummary.tsx`
   - `app/ranking/page.tsx`
 - **仕様書の追記**: `### 5.5 ランキング（3 カテゴリのタブ）`
-- **改善内容**: /ranking の title を「VTuber登録者数ランキング（◯年◯月◯日時点）| Vちゃんねる」にし、description にも同じ日付を入れて 120 字以内に収めました。ランキング表の上に、登録者数 1 位と今週の増加数 1 位の要約文を追加し、名前は詳細ページにリンクします。
-更新日は登録者推移データの最新日（週間集計の終了日）を使います。取得できないときは日付と要約を省き、エラーにはしません。
+- **改善内容**: `lib/ranking-summary.ts` に、登録者数の上位10人と先週値から要約文を作る純粋関数 `buildRankingSummaryText` を追加しました。先週値が1人も取れないときは先週比の文を出さず、更新日と1位の情報だけにします。
+`components/RankingSummary.tsx` は文字列の props（`summary` と `updated`）だけを受け取り、要約文の p タグの直下に小さく「更新日: YYYY年M月D日」を出します。
+`app/ranking/page.tsx` では、`RankingGuide`（ランキングの読み方）の直後に `RankingSummary` を置きました。データはサーバー側で既存の取得関数（`getYoutubeSubscriberRanking` と `getGrowthData`）から計算します。取得に失敗した場合は何も出さず、ページは壊れません。description は「2026年12月21日時点のYouTube登録者数・再生数ランキング」の形に変えました。
 `npx tsc --noEmit` と `npm run build` は実行していません。
