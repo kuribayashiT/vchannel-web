@@ -1,9 +1,10 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-BM-20261221-3. VTuber詳細に事務所内の近い規模の比較表を追加**
+- **タスク**: **AI-BM-20261221-4. ランキングに「今日の更新日」と先週比の要約文を追加**
 - **変更したファイル**:
-  - `lib/nearby-rank.ts`
-  - `components/NearbyRankTable.tsx`
-  - `app/vtuber/[channelId]/page.tsx`
-- **仕様書の追記**: `### 5.4 VTuber`
-- **改善内容**: VTuber詳細ページの順位チップの下に、同じ事務所で登録者数が近いメンバーの表「登録者数が近いメンバー」を追加しました。前2人・後ろ2人と本人の最大5行で、本人行は強調し、他の行は詳細ページへリンクします。個人勢・所属1人・登録者数が欠けた人は対象外です。
-抽出ロジックは `lib/nearby-rank.ts` の純粋関数にまとめ、`getCachedVTuberPageBundle` の `nearbyRank` で返します。`npx tsc --noEmit` と `npm run build` は実行していません。
+  - `lib/ranking-summary.ts`
+  - `components/RankingSummary.tsx`
+  - `app/ranking/page.tsx`
+- **仕様書の追記**: `### 5.5 ランキング（3 カテゴリのタブ）`
+- **改善内容**: /ranking の title を「VTuber登録者数ランキング（◯年◯月◯日時点）| Vちゃんねる」にし、description にも同じ日付を入れて 120 字以内に収めました。ランキング表の上に、登録者数 1 位と今週の増加数 1 位の要約文を追加し、名前は詳細ページにリンクします。
+更新日は登録者推移データの最新日（週間集計の終了日）を使います。取得できないときは日付と要約を省き、エラーにはしません。
+`npx tsc --noEmit` と `npm run build` は実行していません。
