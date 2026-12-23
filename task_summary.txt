@@ -1,11 +1,11 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-RF-20261223-1. ランキングに更新日と先週比の要約文を追加**
+- **タスク**: **AI-RF-20261223-2. VTuberページに誕生日・デビュー日の記念日カード追加**
 - **変更したファイル**:
-  - `lib/ranking-summary.ts`
-  - `components/RankingSummary.tsx`
-  - `app/ranking/page.tsx`
-- **仕様書の追記**: `### 5.5 ランキング（3 カテゴリのタブ）`
-- **改善内容**: `lib/ranking-summary.ts` に、登録者数の上位10人と先週値から要約文を作る純粋関数 `buildRankingSummaryText` を追加しました。先週値が1人も取れないときは先週比の文を出さず、更新日と1位の情報だけにします。
-`components/RankingSummary.tsx` は文字列の props（`summary` と `updated`）だけを受け取り、要約文の p タグの直下に小さく「更新日: YYYY年M月D日」を出します。
-`app/ranking/page.tsx` では、`RankingGuide`（ランキングの読み方）の直後に `RankingSummary` を置きました。データはサーバー側で既存の取得関数（`getYoutubeSubscriberRanking` と `getGrowthData`）から計算します。取得に失敗した場合は何も出さず、ページは壊れません。description は「2026年12月21日時点のYouTube登録者数・再生数ランキング」の形に変えました。
+  - `lib/anniversary-text.ts`
+  - `components/VTuberAnniversaryCard.tsx`
+  - `app/vtuber/[channelId]/page.tsx`
+- **仕様書の追記**: `### 5.4 VTuber`
+- **改善内容**: VTuber 詳細ページに「◯◯の誕生日・デビュー日」カードを追加しました。文章は `lib/anniversary-text.ts` の純粋関数で作ります。カードは誕生日・デビュー日を dl で見やすく表示し、`/events/MM-DD` と `/debut/{year}` へのリンクを付けています。どちらのデータも無いときはカードを出しません。
+現在日は、既存の `"use cache"` と同じ方式で、JST の今日の日付を `getCachedVTuberPageBundle` に含めて取得します（`Date.now()` は使っていません）。
+ページ側で重複していた要約文末尾の「誕生日は…、デビューは…」と、FAQ の誕生日・デビュー日の 2 項目は削除してカードに統合しました。`DetailView`（`VTuberTabs.tsx`）の既存のプロフィール行は、対象ファイル外なので残しています。
 `npx tsc --noEmit` と `npm run build` は実行していません。

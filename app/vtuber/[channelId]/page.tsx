@@ -10,11 +10,12 @@ import { NewsExternalLink } from "@/components/NewsExternalLink";
 import { RankChips } from "@/components/RankChips";
 import { SameDebutYearList } from "@/components/SameDebutYearList";
 import { ShareButtons } from "@/components/ShareButtons";
+import { VTuberAnniversaryCard } from "@/components/VTuberAnniversaryCard";
 import { DetailView } from "@/components/VTuberTabs";
 import { VTuberUpcomingStreams } from "@/components/VTuberUpcomingStreams";
 import { MIN_DEBUT_YEAR, getDebutYears } from "@/lib/debut-data";
 import { getSameDebutPeers, type DebutPeer } from "@/lib/debut-peers";
-import { formatDateSlug, todayJstParts } from "@/lib/events";
+import { todayJstParts } from "@/lib/events";
 import { listThreads } from "@/lib/firestore";
 import { formatCompact, formatNumber } from "@/lib/format";
 import { estimateMilestone, getTransitionSpanDays } from "@/lib/milestone";
@@ -56,6 +57,8 @@ type VTuberPageBundle = {
   nearby: NearbyVTubers;
   ranks: VTuberRanks | null;
   currentYear: number;
+  /** JST の今日（キャッシュ内で取得。誕生日・デビュー日カードの基準日） */
+  today: { y: number; m: number; d: number };
   relatedNews: NewsCluster[] | null;
   threadNames: string[] | null;
   activityText: string | null;
@@ -223,6 +226,13 @@ async function getCurrentJstYear(): Promise<number> {
   return todayJstParts().y;
 }
 
+/** JST の今日。プリレンダーで Date.now() を直接使わないよう、キャッシュ内で取得する */
+async function getCachedJstToday(): Promise<{ y: number; m: number; d: number }> {
+  "use cache";
+  cacheLife("hours");
+  return todayJstParts();
+}
+
 /**
  * 詳細ページとメタデータが使うデータをまとめて取得する（1 つのキャッシュ）。
  * detail が無ければ null。個別の取得が失敗しても（関連ニュース・スレ名・
@@ -245,6 +255,7 @@ async function getCachedVTuberPageBundle(
     nearby,
     ranks,
     currentYear,
+    today,
     relatedNews,
     threadNames,
     activityText,
@@ -257,6 +268,7 @@ async function getCachedVTuberPageBundle(
     getCachedNearby(detail.channelId, isPersonal ? 12 : 24),
     getCachedRanks(detail.channelId),
     getCurrentJstYear(),
+    getCachedJstToday(),
     getCachedVTuberRelatedNews(detail.channelId, 5).catch((error) => {
       console.error("Failed to load related news", error);
       return null;
@@ -313,6 +325,7 @@ async function getCachedVTuberPageBundle(
     nearby,
     ranks,
     currentYear,
+    today,
     relatedNews,
     threadNames,
     activityText,
@@ -419,20 +432,7 @@ function buildSummary(detail: VTuberDetail, ranks: VTuberRanks | null): string {
   if (statSummary.length > 0) {
     summary.push(`${statSummary.join("、")}です。`);
   }
-  const profileDates = [
-    detail.birthday &&
-      `誕生日は${detail.birthday.month}月${detail.birthday.day}日`,
-    detail.debut &&
-      `デビューは${detail.debut.year ? `${detail.debut.year}年` : ""}${detail.debut.month}月${detail.debut.day}日`,
-  ].filter((value): value is string => Boolean(value));
-  if (profileDates.length > 0) {
-    summary.push(`${profileDates.join("、")}です。`);
-  }
   return summary.join("");
-}
-
-function anniversaryText(years: number): string {
-  return `今年で${formatNumber(years)}周年です。`;
 }
 
 function RelatedVTuberGrid({
@@ -569,6 +569,7 @@ export default async function VTuberDetailPage({ params }: PageProps) {
     nearby,
     ranks,
     currentYear,
+    today,
     relatedNews,
     threadNames,
     activityText,
@@ -591,13 +592,6 @@ export default async function VTuberDetailPage({ params }: PageProps) {
     ? [...nearby.above].reverse().concat(nearby.below)
     : pickBalanced(nearby, 6, officeMemberIds);
   const latest = detail.transition.at(-1);
-  const birthdaySlug = detail.birthday
-    ? formatDateSlug(detail.birthday.month, detail.birthday.day)
-    : null;
-  const debutSlug = detail.debut
-    ? formatDateSlug(detail.debut.month, detail.debut.day)
-    : null;
-  const debutYears = detail.debut?.year ? currentYear - detail.debut.year : 0;
   // デビュー年別ページ（公式チャンネルは載らない・2010 年〜今年のみ）への導線
   const debutYearLink =
     detail.officeFlg !== true &&
@@ -788,6 +782,14 @@ export default async function VTuberDetailPage({ params }: PageProps) {
 
       <DetailView detail={detail} />
 
+      <VTuberAnniversaryCard
+        name={shown}
+        birthday={detail.birthday}
+        debut={detail.debut}
+        today={today}
+        debutYearLink={debutYearLink}
+      />
+
       <VTuberUpcomingStreams channelId={channelId} />
 
       {hasBoard && (
@@ -900,51 +902,6 @@ export default async function VTuberDetailPage({ params }: PageProps) {
               <dd className="mt-1">
                 直近{forecastSpanDays}日の増加ペースが続いた場合、{forecast.eta.year}年
                 {forecast.eta.month}月ごろの見込みです（目安）。
-              </dd>
-            </div>
-          )}
-          {detail.birthday && birthdaySlug && (
-            <div className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
-              <dt className="font-bold text-zinc-900 dark:text-zinc-100">
-                {shown}の誕生日はいつ？
-              </dt>
-              <dd className="mt-1">
-                {detail.birthday.month}月{detail.birthday.day}日です。{" "}
-                <Link
-                  href={`/events/${birthdaySlug}`}
-                  className="text-blue-600 hover:underline dark:text-blue-400"
-                >
-                  {detail.birthday.month}月{detail.birthday.day}日が誕生日のVTuberを見る
-                </Link>
-              </dd>
-            </div>
-          )}
-          {detail.debut && debutSlug && (
-            <div className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
-              <dt className="font-bold text-zinc-900 dark:text-zinc-100">
-                {shown}のデビュー日はいつ？
-              </dt>
-              <dd className="mt-1">
-                {detail.debut.year ? `${detail.debut.year}年` : ""}
-                {detail.debut.month}月{detail.debut.day}日です。{" "}
-                {debutYears >= 1 ? <>{anniversaryText(debutYears)} </> : null}
-                <Link
-                  href={`/events/${debutSlug}`}
-                  className="text-blue-600 hover:underline dark:text-blue-400"
-                >
-                  {detail.debut.month}月{detail.debut.day}日の記念日VTuberを見る
-                </Link>
-                {debutYearLink !== null && (
-                  <>
-                    {" "}
-                    <Link
-                      href={`/debut/${debutYearLink}`}
-                      className="text-blue-600 hover:underline dark:text-blue-400"
-                    >
-                      {debutYearLink}年デビューのVTuber一覧へ
-                    </Link>
-                  </>
-                )}
               </dd>
             </div>
           )}
