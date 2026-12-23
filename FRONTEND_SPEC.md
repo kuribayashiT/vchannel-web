@@ -505,6 +505,9 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 - **ランキングの読み方（AI-BM-20261219-4）**: `/ranking` の `RankingTabs` の下、`DataSourceNote` の上に、折りたたみなしの節 `components/RankingGuide.tsx`（Server Component）を置く。h2 `ランキングの読み方` と h3 の 4 項目（1. 登録者数ランキングは何を表すか / 2. 増加数と伸び率の違い / 3. 集計の基準日と更新頻度 / 4. 数字の注意点）で、各項目は 2〜3 文。
   - props は `topGrowth: { name: string; growth: number } | null`。項目 2 に `今週の増加数 1位は{name}（+{N}人）です。` を差し込む。ページ側の `loadTopGrowth()` が `getGrowthData()`（既存の `"use cache"`）の週間先頭を使い、取得失敗・先頭なし・増加数 0 以下のときは `null` にして固定文のみ表示する。新しい GCS 取得は増やさない。
   - 節の末尾に `/editorial-policy`（編集方針・データについて）へのリンクを置く。伸び率の対象下限は `RATE_MIN_SUBSCRIBERS` から文言を作る。
+- **今日の更新日と先週比の要約（AI-BM-20261221-4）**: `/ranking` の title を `VTuber登録者数ランキング（{YYYY年M月D日}時点）| Vちゃんねる`（`title.absolute`）にし、description にも同じ日付を入れて 120 字以内に収める。タブ指定時（`?tab=`）は既存の title の後ろに `（{日付}時点）`、description の先頭に `{日付}時点。` を付ける。日付は `lib/ranking-summary.ts` の `loadRankingSummaryData()` が返す `updatedYmd`（`getGrowthData().week.to`、登録者推移の最新日）を使う。
+  - ランキング表（`RankingTabs`）の上に `components/RankingSummary.tsx`（Server Component）で `{M}月{D}日時点の登録者数1位は{名前}（{N万}人）。今週の増加数1位は{名前}（+{N}人）。` を出す。名前は `/vtuber/{channelId}` へのリンク。
+  - 更新日が取得できないとき、または登録者数 1 位が取れないときは、title・description から日付を省き、要約も出さない（エラーにしない）。増加数 1 位だけ取れない場合は後半の文を省く。取得失敗は例外にせず、取れた分だけで表示する。
 
 ### 5.6 チャット（掲示板）
 - 画面の構成（上から）: 注意事項（1 行）→ `いま話題のスレ`（配信ごとの話題スレ）→ `事務所の雑談`（事務所スレッドのタブ）→ 選んだスレッドの中身。選択は事務所スレッドか話題スレのどちらか 1 つ。

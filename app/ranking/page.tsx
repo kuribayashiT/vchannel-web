@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { DataSourceNote } from "@/components/DataSourceNote";
 import { RakutenMotionWidget } from "@/components/RakutenMotionWidget";
 import { RankingGuide } from "@/components/RankingGuide";
+import { RankingSummary } from "@/components/RankingSummary";
 import { RankingTabs } from "@/components/RankingTabs";
 import { ReadingLinks } from "@/components/ReadingLinks";
 import { formatNumber } from "@/lib/format";
@@ -22,6 +23,11 @@ import {
 } from "@/lib/ranking";
 import { getOtherRankingData } from "@/lib/ranking-data";
 import {
+  clampDescription,
+  formatUpdatedDateLong,
+  loadRankingSummaryData,
+} from "@/lib/ranking-summary";
+import {
   buildRankingQuery,
   type RankingViewState,
   parseRankingQuery,
@@ -38,15 +44,40 @@ export async function generateMetadata({
   searchParams,
 }: PageProps): Promise<Metadata> {
   const state = parseRankingQuery(await searchParams);
-  const { title, description } = rankingMeta(state);
+  const meta = rankingMeta(state);
   const query = buildRankingQuery(state);
   const canonical = query ? `/ranking?${query}` : "/ranking";
+
+  // 更新日が取得できない場合は日付を省く
+  const summaryData = await loadRankingSummaryData();
+  const date = formatUpdatedDateLong(summaryData.updatedYmd);
+
+  let title: Metadata["title"];
+  let ogTitle: string;
+  let description: string;
+
+  if (query === "") {
+    ogTitle = date
+      ? `VTuber登録者数ランキング（${date}時点）| Vちゃんねる`
+      : "VTuber登録者数ランキング | Vちゃんねる";
+    title = { absolute: ogTitle };
+    description = date
+      ? `${date}時点のVTuber登録者数ランキング。YouTube登録者数・今週の登録者急上昇・伸び率・週間同時視聴者数・動画本数を、登録者規模での絞り込みとあわせて毎日更新しています。`
+      : "VTuberのYouTube登録者数・登録者急上昇・伸び率・週間同時視聴者数・動画本数のランキングを、登録者規模での絞り込みとあわせて毎日更新しています。";
+  } else {
+    const t = date ? `${meta.title}（${date}時点）` : meta.title;
+    title = t;
+    ogTitle = `${t} | Vちゃんねる`;
+    description = date ? `${date}時点。${meta.description}` : meta.description;
+  }
+  description = clampDescription(description);
+
   return {
     title,
     description,
     alternates: { canonical },
-    openGraph: { title, description, url: canonical },
-    twitter: { title, description },
+    openGraph: { title: ogTitle, description, url: canonical },
+    twitter: { title: ogTitle, description },
   };
 }
 
@@ -148,6 +179,7 @@ export default async function RankingPage({ searchParams }: PageProps) {
   }
 
   const topGrowth = await loadTopGrowth();
+  const summaryData = await loadRankingSummaryData();
   const now = await getRankingRenderTime();
   const rows = visibleRows(state, weekly ?? [], otherData);
   const summary = summaryText(state, rows, otherData, now);
@@ -187,6 +219,7 @@ export default async function RankingPage({ searchParams }: PageProps) {
       <div className="mb-4">
         <ReadingLinks variant="chips" />
       </div>
+      <RankingSummary data={summaryData} />
       {top10.length > 0 && (
         <script
           type="application/ld+json"
