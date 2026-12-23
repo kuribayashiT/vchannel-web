@@ -508,6 +508,10 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 - **今日の更新日と先週比の要約（AI-BM-20261221-4）**: `/ranking` の title を `VTuber登録者数ランキング（{YYYY年M月D日}時点）| Vちゃんねる`（`title.absolute`）にし、description にも同じ日付を入れて 120 字以内に収める。タブ指定時（`?tab=`）は既存の title の後ろに `（{日付}時点）`、description の先頭に `{日付}時点。` を付ける。日付は `lib/ranking-summary.ts` の `loadRankingSummaryData()` が返す `updatedYmd`（`getGrowthData().week.to`、登録者推移の最新日）を使う。
   - ランキング表（`RankingTabs`）の上に `components/RankingSummary.tsx`（Server Component）で `{M}月{D}日時点の登録者数1位は{名前}（{N万}人）。今週の増加数1位は{名前}（+{N}人）。` を出す。名前は `/vtuber/{channelId}` へのリンク。
   - 更新日が取得できないとき、または登録者数 1 位が取れないときは、title・description から日付を省き、要約も出さない（エラーにしない）。増加数 1 位だけ取れない場合は後半の文を省く。取得失敗は例外にせず、取れた分だけで表示する。
+- **更新日と先週比の要約文（AI-RF-20261223-1）**: `/ranking` の `RankingGuide`（ランキングの読み方）の直後に、`components/RankingSummary.tsx`（Server Component、props は文字列の `summary` と `updated` のみ）で要約文の `<p>` と、直下に小さく `更新日: YYYY年M月D日`（`text-xs text-zinc-500`）を出す。AI-BM-20261221-4 で表の上に置いていた要約はこの位置に移した。
+  - 要約文は `lib/ranking-summary.ts` の純粋関数 `buildRankingSummaryText({ updatedYmd, entries })` が作る。形式は `{M}月{D}日時点の登録者数1位は{名前}（{formatCompact}人）。先週から最も増えたのは上位10人中{名前}（+{formatCompact}人）です。`。上位 10 人は登録者数の多い順で、先週値は `getGrowthData().week` の `current - growth`。先週値のある人が 1 人もいない（または増えた人がいない）ときは先週比の文を出さず、更新日と 1 位の文だけにする。
+  - `loadRankingSummaryData()` は既存の取得関数（`getYoutubeSubscriberRanking` と `getGrowthData`）だけを使い、失敗しても例外にしない（日付や要約が作れなければ何も表示しない）。新しい GCS 取得は増やさない。
+  - description の既定は `{YYYY年M月D日}時点のYouTube登録者数・再生数ランキング。…`（120 字以内）。更新日が取得できないときは日付を省く。
 
 ### 5.6 チャット（掲示板）
 - 画面の構成（上から）: 注意事項（1 行）→ `いま話題のスレ`（配信ごとの話題スレ）→ `事務所の雑談`（事務所スレッドのタブ）→ 選んだスレッドの中身。選択は事務所スレッドか話題スレのどちらか 1 つ。
