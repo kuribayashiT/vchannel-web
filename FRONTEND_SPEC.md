@@ -477,6 +477,11 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - 列は `事務所内順位`・`名前`（`displayVtuberName`）・`登録者数`（`formatCompact`）・`本人との差`（本人は `—`、他は `+1.2万` / `-3,400` の符号付き短縮表記）。
   - 個人勢・事務所が空・所属が 1 人・本人の登録者数が欠けているときは表を出さない。登録者数が欠けている（0 以下・非数）人は除外し、順位はそれらを除いて数える。
   - 抽出は `lib/nearby-rank.ts` の純粋関数 `getNearbyInOffice(items, selfChannelId, office)`（`NearbyRankRow[]` を返す）。ページの `getCachedVTuberPageBundle` が `nearbyRank` として返し、新しい GCS 取得は追加しない。取得に失敗しても全体は失敗させず空配列にする。
+- **誕生日・デビュー日の記念日カード（AI-RF-20261223-2）**: `/vtuber/[channelId]` の `DetailView` の直後（配信中・次の配信予定カードの前）に、`components/VTuberAnniversaryCard.tsx`（Server Component）で h2 `{表示名}の誕生日・デビュー日` のカードを出す。`/vtuber` 一覧のタブ UI 内の詳細には出さない。誕生日もデビュー日も無いときはカード自体を出さない。
+  - 文章は `lib/anniversary-text.ts` の純粋関数 `buildAnniversaryText({ name, birthday, debut, today })`（現在時刻は使わない）が作る。誕生日は `{名前}の誕生日は{M}月{D}日です。`＋`/events/MM-DD` へのリンク。デビュー日（年あり）は `{名前}のデビュー日は{Y}年{M}月{D}日。デビューから{N}年{M}か月です。`、次の周年までの日数が分かれば `次の周年まであと{N}日（{n}周年）。`（当日は `今日は{n}周年の記念日です。`）を足す。年なしは `{名前}のデビュー日は{M}月{D}日です。` のみ。デビュー日が未来のときは経過・周年の文を出さない。2/29 はうるう年でない年には 3/1 として数える。
+  - 表示は `dl`（`dt` に `Cake` / `PartyPopper` アイコン付きの 見出し、`dd` に文とリンク）。デビュー年が `/debut/{year}` のあるデビュー年（公式チャンネルを除く 2010 年〜今年）のときは `{year}年デビューのVTuber一覧へ` も出す。
+  - 現在日は `getCachedVTuberPageBundle` の `today`（`"use cache"` 内で `todayJstParts()` から取得）を使い、`Date.now()` をプリレンダーで直接使わない。
+  - 重複していた、要約文末尾の `誕生日は…、デビューは…です。` と「よくある質問」の誕生日・デビュー日の 2 項目は削除し、カードに統合した（`DetailView` のプロフィール行は `/vtuber` のタブ UI と共有のため残す）。
 
 ### 5.5 ランキング（3 カテゴリのタブ）
 1. **週間同時視聴者数**（見出し `MM/dd 〜 MM/ddの同時視聴者数`＝今日から 6 日前〜今日、`weeklyLiveViewRanking.json`）
