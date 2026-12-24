@@ -259,6 +259,9 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - 終了時刻は開始の 1 時間後で固定。`text` は `【{チャンネル名}】{タイトル}`、`details` は YouTube の URL と `Vちゃんねるから追加`。`.ics` のテキスト値は `\`・`;`・`,`・改行をエスケープし、75 オクテットを超える行は折り返す。
   - 表示の判定（現在より後か）はマウント後にクライアントで行う（マウント前は `null`。ISR の HTML とのハイドレーション不一致を避ける）。`<details>` の項目を押す・外側をタップする・`Esc` で閉じる。
   - `VideoCard` は、現在時刻を使わないデータ条件（`live` でない・`actualEndTime` が空・`scheduledStartTime` が有効）を満たすカードにだけ `min-h-9` の領域を確保し、レイアウトのずれを防ぐ。終了済みの過去アーカイブには確保しない。過去アーカイブ・お気に入り・VTuber 詳細の終了済み動画には出ない。
+- **今日のデータまとめ（AI-RF-20261224-2）**: トップ `/` の「今日が誕生日のVTuber」帯の直下（配信セクション `#streams` の前）に、`components/HomeDataSummary.tsx`（Server Component）で h2 `今日のデータまとめ` のカードを 1 つ出す。既存セクションの順序・内容は変えない。
+  - 3 行: `データ更新日: YYYY年M月D日`（`loadVTubers()` の `latestTransitionDate` の最新値）、`登録者数1位: 名前(◯◯万人)`（公式チャンネルを除く登録者数の最大）、`今週の登録者増加1位: 名前(+◯◯万人)`（`getGrowthData().week` の先頭）。数値は `formatCompact`、名前は `displayVtuberName` で短くして `/vtuber/{channelId}` へのリンクにする。
+  - 取れない行は非表示にし、3 行とも取れないときはカード自体を出さない。取得失敗でもページはエラーにしない。キャッシュ済みデータから算出し、新しい外部 fetch は追加しない。
 
 ### 5.3 ニュース（2026-11-19 改訂: P1-NEWS）
 
