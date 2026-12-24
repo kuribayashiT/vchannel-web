@@ -1,11 +1,6 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-RF-20261223-2. VTuberページに誕生日・デビュー日の記念日カード追加**
+- **タスク**: **AI-RF-20261224-1. クロール済み未登録の主要ページに内部リンクを足す**
 - **変更したファイル**:
-  - `lib/anniversary-text.ts`
-  - `components/VTuberAnniversaryCard.tsx`
-  - `app/vtuber/[channelId]/page.tsx`
-- **仕様書の追記**: `### 5.4 VTuber`
-- **改善内容**: VTuber 詳細ページに「◯◯の誕生日・デビュー日」カードを追加しました。文章は `lib/anniversary-text.ts` の純粋関数で作ります。カードは誕生日・デビュー日を dl で見やすく表示し、`/events/MM-DD` と `/debut/{year}` へのリンクを付けています。どちらのデータも無いときはカードを出しません。
-現在日は、既存の `"use cache"` と同じ方式で、JST の今日の日付を `getCachedVTuberPageBundle` に含めて取得します（`Date.now()` は使っていません）。
-ページ側で重複していた要約文末尾の「誕生日は…、デビューは…」と、FAQ の誕生日・デビュー日の 2 項目は削除してカードに統合しました。`DetailView`（`VTuberTabs.tsx`）の既存のプロフィール行は、対象ファイル外なので残しています。
-`npx tsc --noEmit` と `npm run build` は実行していません。
+  - `components/SiteFooter.tsx`
+- **仕様書の追記**: `### 6.2 AdSense 審査対応の方針（2026-11-17 策定）`
+- **改善内容**: 共通フッター(components/SiteFooter.tsx)の既存リンク群の上に、見出し「データから探す」と8つの主要ページへのリンクを追加。スマホ2列・PC4列のグリッドで、通常のLink(a要素)として指定順に出力する。既存のフッターリンクは残している。
