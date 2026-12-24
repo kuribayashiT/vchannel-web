@@ -4,6 +4,10 @@ import { Suspense } from "react";
 import { BarChart3, Radio, Sparkles, Trophy, Users } from "lucide-react";
 import { GrowthTop3 } from "@/components/GrowthTop3";
 import { GuideCard } from "@/components/GuideCard";
+import {
+  HomeDataSummary,
+  type HomeSummaryPerson,
+} from "@/components/HomeDataSummary";
 import { RakutenMotionWidget } from "@/components/RakutenMotionWidget";
 import { ReadingLinks } from "@/components/ReadingLinks";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -14,6 +18,7 @@ import { GcsFetchError } from "@/lib/gcs";
 import { getGrowthData } from "@/lib/growth-data";
 import { getAllGuides } from "@/lib/guide";
 import { getCurrentReportContext, getReportComment } from "@/lib/reports";
+import { loadVTubers } from "@/lib/server-data";
 import type { SubscriberGrowthItem } from "@/types";
 
 export const metadata: Metadata = {
@@ -30,6 +35,41 @@ async function loadWeeklyGrowth(): Promise<SubscriberGrowthItem[]> {
   } catch (e) {
     if (!(e instanceof GcsFetchError)) throw e;
     return [];
+  }
+}
+
+/**
+ * 「今日のデータまとめ」用の、更新日と登録者数 1 位。
+ * キャッシュ済みの loadVTubers() から算出し、失敗してもページは落とさない。
+ */
+async function loadSummaryBase(): Promise<{
+  updatedYmd: string | null;
+  topSubscriber: HomeSummaryPerson | null;
+}> {
+  try {
+    const { index, latestTransitionDate } = await loadVTubers();
+    let updatedYmd: string | null = null;
+    for (const value of Object.values(latestTransitionDate)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) continue;
+      if (updatedYmd === null || value > updatedYmd) updatedYmd = value;
+    }
+    let top: HomeSummaryPerson | null = null;
+    for (const item of index) {
+      if (item.officeFlg || !item.channelId) continue;
+      if (!Number.isFinite(item.subscriberCount) || item.subscriberCount <= 0) {
+        continue;
+      }
+      if (top === null || item.subscriberCount > top.value) {
+        top = {
+          channelId: item.channelId,
+          name: item.name,
+          value: item.subscriberCount,
+        };
+      }
+    }
+    return { updatedYmd, topSubscriber: top };
+  } catch {
+    return { updatedYmd: null, topSubscriber: null };
   }
 }
 
@@ -159,14 +199,25 @@ function getReportExcerpt(commentHtml: string): ReportParagraphPart[][] {
 export default async function Home() {
   const growthPromise = loadWeeklyGrowth();
   const reportContextPromise = getCurrentReportContext();
-  const [growth, { month }] = await Promise.all([
+  const summaryBasePromise = loadSummaryBase();
+  const [growth, { month }, summaryBase] = await Promise.all([
     growthPromise,
     reportContextPromise,
+    summaryBasePromise,
   ]);
   const latestGuides = getAllGuides().slice(0, 4);
   const reportComment = getReportComment(month);
   const reportExcerpt = reportComment ? getReportExcerpt(reportComment) : [];
   const monthLabel = Number(month.slice(5, 7));
+  const topGrowthItem = growth[0];
+  const topGrowth: HomeSummaryPerson | null =
+    topGrowthItem && topGrowthItem.growth > 0
+      ? {
+          channelId: topGrowthItem.channelId,
+          name: topGrowthItem.name,
+          value: topGrowthItem.growth,
+        }
+      : null;
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-5 md:px-6 md:py-8">
@@ -237,6 +288,11 @@ export default async function Home() {
           <TodayBirthday />
         </Suspense>
       </div>
+      <HomeDataSummary
+        updatedYmd={summaryBase.updatedYmd}
+        topSubscriber={summaryBase.topSubscriber}
+        topGrowth={topGrowth}
+      />
       <section id="streams" aria-labelledby="home-streams-title" className="scroll-mt-20">
         <SectionHeader
           id="home-streams-title"
