@@ -1,9 +1,10 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-RF-20261225-1. クロール済み未登録の主要ページに読みものリンク**
+- **タスク**: **AI-RF-20261225-2. VTuber一覧の検索向け導入文と事務所リンク**
 - **変更したファイル**:
-  - `app/page.tsx`
-- **仕様書の追記**: `### 5.13 読みもの（特集・月間レポート）への導線（2026-11-21 追加）`
-- **改善内容**: トップページの既存の読みもの欄（ReadingLinks）の直後に、「データから探す」欄を追加しました。/milestones、/debut、/office、/events、/reports、/guide の6件を指定順に並べ、それぞれ20〜40字程度の説明文を付けています。
-リンクはすべて next/link の通常の `<a>` で出力され、JavaScript なしでもクロールできます。
-SiteFooter.tsx は変更していません。/debut と /milestones は、すでにフッターの「データから探す」群に載っているためです。
+  - `app/vtuber/page.tsx`
+- **仕様書の追記**: `### 5.4 VTuber`
+- **改善内容**: `/vtuber` の h1 直下に、サーバー側で作る 4 文の導入文を追加しました。掲載人数は `getCachedVTuberPageData()` の `memberCount` から出しており、固定の数字はありません。
+導入文の下に「あわせて見る」として `/ranking`・`/office`・`/debut`・`/milestones` へのチップリンクを置きました。`next/link` なので初期 HTML に `<a href>` が含まれます。
+`metadata` の description を導入文の要約（約 120 字）に更新しました。title は変更していません。
+データ取得に失敗した場合は、人数を含まない文面にフォールバックします。
 `npx tsc --noEmit` と `npm run build` は実行していません。

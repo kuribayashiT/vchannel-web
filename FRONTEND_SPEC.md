@@ -485,6 +485,9 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - 表示は `dl`（`dt` に `Cake` / `PartyPopper` アイコン付きの 見出し、`dd` に文とリンク）。デビュー年が `/debut/{year}` のあるデビュー年（公式チャンネルを除く 2010 年〜今年）のときは `{year}年デビューのVTuber一覧へ` も出す。
   - 現在日は `getCachedVTuberPageBundle` の `today`（`"use cache"` 内で `todayJstParts()` から取得）を使い、`Date.now()` をプリレンダーで直接使わない。
   - 重複していた、要約文末尾の `誕生日は…、デビューは…です。` と「よくある質問」の誕生日・デビュー日の 2 項目は削除し、カードに統合した（`DetailView` のプロフィール行は `/vtuber` のタブ UI と共有のため残す）。
+- **VTuber 一覧の導入文と「あわせて見る」（AI-RF-20261225-2）**: `/vtuber` の h1 直下に、サーバーで 4 文の導入文を出す。掲載人数は `getCachedVTuberPageData()` の `memberCount` から算出し、固定の数字は書かない（取得失敗時は人数を含まない文面にする）。内容は 掲載人数／YouTube 登録者数・誕生日・デビュー日・配信予定が見られること／データは YouTube の公開情報であること／事務所別の一覧と名前検索で探せること。
+  - 導入文の下に `あわせて見る` ラベルと、`/ranking`・`/office`・`/debut`・`/milestones` への丸いチップ（`next/link`、`min-h-9`、横並び・折り返し）を置く。続けて `事務所から探す ↓` のページ内リンク。
+  - `metadata.description` は導入文の要約（約 120 字、人数を含む）。title は `VTuber一覧（事務所別）` のまま。事務所別メンバーリンク（`VTuberDirectory`）と検索 UI（`VTuberTabs`）は変更していない。
 
 ### 5.5 ランキング（3 カテゴリのタブ）
 1. **週間同時視聴者数**（見出し `MM/dd 〜 MM/ddの同時視聴者数`＝今日から 6 日前〜今日、`weeklyLiveViewRanking.json`）
