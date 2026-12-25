@@ -774,6 +774,9 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 ---
 - READ-3 実装済み: `/ranking` では説明文の `<p>`（下余白 `mb-2`）の直後に `<div className="mb-4"><ReadingLinks variant="chips" /></div>` を置く。`weekly` の成否に関わらず表示するため、ランキングの読み込み失敗時もチップは出る。表の開始位置の下がりを約 44px に抑えるため、説明文の下余白を `mb-4` から `mb-2` に縮めている。
 - READ-4 実装済み: `/settings` の `SettingsList` の「共有する」ボタンの前に、`<section>` で見出し `<h2 className="text-sm font-bold">読みもの</h2>` と `next/link` の `<Link>` 3 つ（`ガイド・特集` → `/guide`、`月間レポート` → `/reports`、`誕生日・周年カレンダー` → `/events`）を置いた。各リンクは既存の `btn` と同じ見た目（`flex items-center justify-between`）で、右端に `ChevronRight`（`aria-hidden`）を付ける。`"use client"` のままでデータは使わない。
+- **AI-RF-20261225-1 実装済み（トップの「データから探す」欄）**: `app/page.tsx` の `ReadingLinks`（`variant="card"`）の直後、`mb-6` の `<section aria-labelledby="home-data-explore-title">` に h2 `データから探す`（`text-base font-bold`）と 6 件のリンクカードを置いた。順序は 登録者の節目が近いVTuber(`/milestones`)・デビュー年から探す(`/debut`)・事務所から探す(`/office`)・誕生日・記念日カレンダー(`/events`)・月間レポート(`/reports`)・ガイド一覧(`/guide`)。各リンクに 20〜40 字程度の説明文を付ける。
+  - すべて `next/link` の `<Link>`（HTML 上は `<a href>`）で、JavaScript なしでもクロールできる。`sm` 以上で 2 列、`lg` で 3 列、`min-h-11` のタップ領域。新しいデータ取得は追加しない。
+  - `SiteFooter` には `/debut` と `/milestones` が既に載っているため変更していない。既存の読みもの欄・レポート抜粋・ガイド欄の順序と内容は変えていない。
 
 ## 6. 非機能・移行時の注意
 
