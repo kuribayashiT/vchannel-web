@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { BarChart3, Radio, Sparkles, Trophy, Users } from "lucide-react";
+import {
+  BarChart3,
+  ChevronRight,
+  Radio,
+  Sparkles,
+  Trophy,
+  Users,
+} from "lucide-react";
 import { GrowthTop3 } from "@/components/GrowthTop3";
 import { GuideCard } from "@/components/GuideCard";
 import {
@@ -27,6 +34,75 @@ export const metadata: Metadata = {
 
 const TOP_CANDIDATES = 30;
 type ReportParagraphPart = { text: string; href?: string };
+
+/** 「データから探す」欄のリンク。順序と文言は仕様どおり */
+const DATA_EXPLORE_LINKS = [
+  {
+    href: "/milestones",
+    label: "登録者の節目が近いVTuber",
+    description: "もうすぐ登録者数の節目を迎えるVTuberを一覧で確認できます",
+  },
+  {
+    href: "/debut",
+    label: "デビュー年から探す",
+    description: "デビューした年ごとに、VTuberを登録者数の順に見比べられます",
+  },
+  {
+    href: "/office",
+    label: "事務所から探す",
+    description: "所属する事務所ごとに、メンバーと登録者数をまとめて探せます",
+  },
+  {
+    href: "/events",
+    label: "誕生日・記念日カレンダー",
+    description: "VTuberの誕生日やデビュー記念日を日付ごとにチェックできます",
+  },
+  {
+    href: "/reports",
+    label: "月間レポート",
+    description: "登録者数の伸びや人気の配信を、月ごとにデータでふりかえります",
+  },
+  {
+    href: "/guide",
+    label: "ガイド一覧",
+    description: "VTuberの楽しみ方やデータの読み方を解説した記事の一覧です",
+  },
+] as const;
+
+/** トップの「データから探す」欄。通常の <Link>（a タグ）でクロール可能 */
+function DataExploreLinks() {
+  return (
+    <section aria-labelledby="home-data-explore-title" className="mb-6">
+      <h2 id="home-data-explore-title" className="mb-2 text-base font-bold">
+        データから探す
+      </h2>
+      <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {DATA_EXPLORE_LINKS.map((item) => (
+          <li key={item.href} className="min-w-0">
+            <Link
+              href={item.href}
+              className="flex h-full min-h-11 touch-manipulation items-center gap-2 rounded-xl border border-zinc-200 bg-white px-3 py-2 shadow-sm transition hover:border-violet-400 active:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-violet-500 dark:active:bg-zinc-800"
+            >
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  {item.label}
+                </span>
+                <span className="mt-0.5 block text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  {item.description}
+                </span>
+              </span>
+              <ChevronRight
+                size={18}
+                aria-hidden="true"
+                className="shrink-0 text-zinc-400 dark:text-zinc-500"
+              />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 /** 取得に失敗しても配信タブは表示したいので空配列にフォールバック */
 async function loadWeeklyGrowth(): Promise<SubscriberGrowthItem[]> {
@@ -226,6 +302,7 @@ export default async function Home() {
       <div className="mb-6">
         <ReadingLinks variant="card" />
       </div>
+      <DataExploreLinks />
       {reportExcerpt.length > 0 && (
         <section className="mt-8" aria-labelledby="home-report-highlight-title">
           <SectionHeader
