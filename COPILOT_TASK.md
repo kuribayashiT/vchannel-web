@@ -32,6 +32,24 @@
     - `FRONTEND_SPEC.md` に「10 人」と書いた所があれば「3 人」に戻し、「2026-12-26: 検索の表示実績があったため 3 人に戻した」と 1 行足す。
   - **完了条件**: `npx tsc --noEmit` と `npm run build` が通る。`/events/11-25` と `/events/10-03` に `noindex` が付かず、sitemap の `/events/{MM-DD}` が 300 前後に戻る。
 
+### 🚨 P0-LIVEMISS: 配信中なのに「配信中」タブに出ない配信をなくす（2026-12-26 追加・【Copilot】のみ）
+
+> **背景**: 2026-12-26 の「ツクヨミ感謝祭」（『超かぐや姫！』公式、`Dkw4N6AsChk`、同時視聴 約 10 万人）が「配信中」タブに出なかった。チャンネルは登録済みで `streamVideos.json` にも入っていたが、`livevideoList.json` に無かった。`scheduledLiveDataUpdate` は Holodex の結果だけで配信中一覧を作るため、Holodex の取得結果に無い配信は必ず漏れる。
+
+- [ ] **【Copilot】LIVEMISS-1. Holodex の取得結果に無い配信を YouTube Data API で補う**
+  - **対象ファイル**:
+    `backend-repo/functions/index.js`（`scheduledLiveDataUpdate`）
+  - **仕様**:
+    - Holodex の結果を `liveVideos` に変換した後、並び替えの前に補完処理を入れる。以降の処理（並び替え・`livevideoList.json`・週間ランキング）には補完分も流す。
+    - 候補: GCS の `streamVideos.json` のうち、`channelId` が `channelMap` にあり、`comparisonDay` が「6 時間前〜5 分後」で、Holodex の結果に無い `videoID`。
+    - 候補を 50 件ずつ YouTube Data API `videos.list`（`part=snippet,liveStreamingDetails`）で調べる。API キーは既存の定数を使い、新しく書かない。
+    - 追加するのは `snippet.liveBroadcastContent === 'live'` かつ `actualEndTime` が無いものだけ。形式は Holodex 分と同じにする（`concurrent_viewers` は `concurrentViewers` の文字列。非公開なら空文字）。
+    - `none` だった動画の ID はメモリに覚え、次回から調べない（`upcoming` は再度調べる）。候補の時間帯を過ぎた ID は消す。
+    - 補完が失敗しても（クォータ超過など）、警告ログだけ出して Holodex 分は必ず書き込む。
+    - ログに候補数・補完数を出す。
+  - **クォータの目安**: 2026-12-26 21:50 JST ごろの候補は約 390 件 = 1 回 8 ユニット。5 分ごとに全件調べても 1 日 約 2,300 ユニットで、`none` を除外すればさらに減る。実装前に現在の使用量と上限を確認すること。
+  - **完了条件**: Holodex の結果に無い配信中の動画が `livevideoList.json` に入り、終了後の更新で消える。同じ `videoID` が重複しない。YouTube API を失敗させても Holodex 分が書き込まれる。関数をデプロイ済みであること。
+
 ### 🔎 P0-QUALITY2: 検索に見せるページをさらに絞り、重いページ・誤解を招く表記を直す（2026-12-19 追加・**最優先。QUAL-6 → OFFICE-3 → COPY-1 の順**）
 
 > **背景**: 12/14 時点の Search Console で、登録済みは 291 ページ（12/5 の 358 からさらに減少）、「クロール済み - インデックス未登録」1,129、「検出 - インデックス未登録」892。調べたところ、(1) `/events/{MM-DD}` の日付ページは sitemap に 303 ページあるが、1 ページあたり 3〜7 人の名前が並ぶだけで本文がほとんどない（10 人以上の日は 31 日だけ）。月のページ（`/events/month/{M}`）の方が中身が多い。(2) `/office/personal`（個人勢 847 人）の HTML が **約 2.2MB** あり、クロールにも表示にも重い。タイトルも「個人のVTuber登録者数ランキング」と不自然。(3) トップページの「運営者が書いた特集やガイド」は、AI の支援を受けて作っている実態（`/editorial-policy` に記載）と合わない。
