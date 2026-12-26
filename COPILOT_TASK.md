@@ -3171,6 +3171,45 @@
     - metadata の description が更新されている
     - npx tsc --noEmit と npm run build が通る
 
+- [x] **AI-RF-20261226-1. /debutと/milestonesに事務所別の内部リンクを追加**
+  - **ねらい**: アクセス増
+  - **背景**: 資料2のURL検査で /debut と /milestones は「URL is unknown to Google」、/office と /vtuber は「Crawled - currently not indexed」。主要ページが検索に認識されていない。既存の内部リンク追加タスク(AI-RF-20261224-1)の対象外の /debut と /milestones に、中身のある導線を足してクロールの手がかりを増やす。新規ページは作らない。
+  - **対象ファイル**:
+    `app/debut/page.tsx`
+    `app/milestones/page.tsx`
+    `components/ReadingLinks.tsx`（任意）
+    `app/page.tsx`（任意）
+    `FRONTEND_SPEC.md`（任意）
+  - **仕様**:
+    - トップページ(app/page.tsx)の本文内に「デビュー年から探す」「もうすぐ節目の登録者数」の2つのテキストリンク(/debut, /milestones)を、既存の読みものリンク付近に追加する。既にあれば追加しない。
+    - /debut ページの本文末尾に「関連ページ」見出しを置き、「もうすぐ節目の登録者数(/milestones)」「事務所から探す(/office)」「誕生日・記念日カレンダー(/events)」「VTuber一覧(/vtuber)」へのリンクを、この順で1行の説明文付きで表示する。
+    - /milestones ページの本文末尾にも「関連ページ」見出しを置き、「デビュー年別VTuber一覧(/debut)」「登録者数ランキング(/ranking)」「事務所から探す(/office)」「VTuber一覧(/vtuber)」へのリンクを説明文付きで表示する。
+    - リンクは next/link の通常のアンカーとし、クロール可能にする。既存の表示は変更しない。
+  - **完了条件**:
+    - /debut と /milestones の本文末尾に「関連ページ」見出しと4件のリンクが表示される
+    - トップページから /debut と /milestones へのリンクがHTMLに含まれる
+    - 既存の表示が崩れていない
+    - npx tsc --noEmit と npm run build が通る
+
+- [ ] **AI-RF-20261226-2. ページ最終更新日と出典をガイド・月報に明示**
+  - **ねらい**: AdSense 合格
+  - **背景**: 資料2のURL検査で /guide 配下の多くが「Crawled - currently not indexed」で、コンテンツの新鮮さや信頼性が伝わっていない可能性がある。AdSense審査では運営の透明性と情報の更新性が重要。既存のADS3-1はデータページ向けなので、ガイド記事と月報(/guide/[slug], /reports/[month])に更新日と出典を明記する。
+  - **対象ファイル**:
+    `app/guide/[slug]/page.tsx`
+    `app/reports/[month]/page.tsx`
+    `components/DataSourceNote.tsx`（任意）
+    `lib/guides.ts`（任意）
+    `FRONTEND_SPEC.md`（任意）
+  - **仕様**:
+    - ガイド記事ページの見出し直下に「最終更新: YYYY年M月D日」を表示する。日付は記事データに更新日があればそれを使い、無ければ公開日を使う。日付が取れない場合は表示しない。
+    - ガイド記事と月報ページの本文末尾に「データの出どころ」の小さな枠を置き、「YouTube Data APIで取得した登録者数・再生数、公開されている配信予定・プロフィール情報をもとに、Vちゃんねるが集計しています。」と表示し、末尾に「編集方針(/editorial-policy)」へのリンクを付ける。
+    - 既存の DataSourceNote があれば再利用し、文言が違う場合はその部品に props を足して対応する。
+    - Article構造化データに dateModified があれば、表示と同じ日付にそろえる。
+  - **完了条件**:
+    - ガイド記事と月報ページに最終更新日とデータの出どころ枠が表示される
+    - 編集方針ページへのリンクが機能する
+    - npx tsc --noEmit と npm run build が通る
+
 ### P0-ADSENSE2: AdSense 再申請に向けた整理（2026-12-01 追加・最優先。次の未完了タスクより先に着手）
 
 > **背景**: 2026-12-01、AdSense の審査で「有用性の低いコンテンツ」により不合格になった（ads.txt は承認済み）。もしもアフィリエイトでも「ほぼ引用や他メディアへのリンクで占められている」と指摘されている。`/news` は外部記事へのリンク集で、検索からの流入もほぼない（Search Console で平均約 50 位）。利用者向けの機能としては残しつつ、検索の評価対象からは外す。再申請は 2027 年 1 月中旬〜下旬の予定。

@@ -11,6 +11,30 @@ export const metadata: Metadata = {
   alternates: { canonical: "/debut" },
 };
 
+/** 本文末尾の「関連ページ」。順序と文言は仕様どおり */
+const RELATED_PAGES = [
+  {
+    href: "/milestones",
+    label: "もうすぐ節目の登録者数",
+    description: "登録者10万人・50万人・100万人にもうすぐ届くVTuberを予測つきで見られます。",
+  },
+  {
+    href: "/office",
+    label: "事務所から探す",
+    description: "所属事務所ごとに、メンバーと登録者数をまとめて確認できます。",
+  },
+  {
+    href: "/events",
+    label: "誕生日・記念日カレンダー",
+    description: "VTuberの誕生日やデビュー記念日を、日付ごとにチェックできます。",
+  },
+  {
+    href: "/vtuber",
+    label: "VTuber一覧",
+    description: "登録されているVTuberを名前や事務所から探して、詳細を見られます。",
+  },
+] as const;
+
 export default async function DebutIndexPage() {
   let years: DebutYear[] | null;
   try {
@@ -56,6 +80,27 @@ export default async function DebutIndexPage() {
           ))}
         </ul>
       )}
+
+      <section aria-labelledby="debut-related-title" className="mt-8">
+        <h2 id="debut-related-title" className="mb-2 text-lg font-bold">
+          関連ページ
+        </h2>
+        <ul className="divide-y divide-zinc-100 rounded-xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
+          {RELATED_PAGES.map((item) => (
+            <li key={item.href} className="px-4 py-3">
+              <Link
+                href={item.href}
+                className="text-sm font-bold text-blue-600 hover:underline dark:text-blue-400"
+              >
+                {item.label}
+              </Link>
+              <p className="mt-1 text-xs leading-relaxed text-zinc-500">
+                {item.description}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <DataSourceNote />
     </main>

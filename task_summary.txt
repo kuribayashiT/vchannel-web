@@ -1,10 +1,9 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-RF-20261225-2. VTuber一覧の検索向け導入文と事務所リンク**
+- **タスク**: **AI-RF-20261226-1. /debutと/milestonesに事務所別の内部リンクを追加**
 - **変更したファイル**:
-  - `app/vtuber/page.tsx`
-- **仕様書の追記**: `### 5.4 VTuber`
-- **改善内容**: `/vtuber` の h1 直下に、サーバー側で作る 4 文の導入文を追加しました。掲載人数は `getCachedVTuberPageData()` の `memberCount` から出しており、固定の数字はありません。
-導入文の下に「あわせて見る」として `/ranking`・`/office`・`/debut`・`/milestones` へのチップリンクを置きました。`next/link` なので初期 HTML に `<a href>` が含まれます。
-`metadata` の description を導入文の要約（約 120 字）に更新しました。title は変更していません。
-データ取得に失敗した場合は、人数を含まない文面にフォールバックします。
-`npx tsc --noEmit` と `npm run build` は実行していません。
+  - `app/debut/page.tsx`
+  - `app/milestones/page.tsx`
+- **仕様書の追記**: `### 6.1 SEO / AIO 方針（2026-11-09 策定）`
+- **改善内容**: /debut と /milestones の本文末尾に、h2「関連ページ」と、1行の説明文付きの内部リンク4件を指定の順で追加しました(next/link の通常のアンカー)。
+トップページ(app/page.tsx)の「データから探す」欄には /debut と /milestones へのリンクが既にあるため、重複を避けて変更していません。
+既存の表示は変えていません。取得失敗時や0件時も関連ページは表示します。
