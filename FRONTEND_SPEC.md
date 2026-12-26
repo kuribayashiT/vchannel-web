@@ -98,6 +98,7 @@ Cloud Functions が定期更新する。アプリは 1 時間 TTL でキャッ�
 ### 2.3 Realtime Database
 - 読み取りは `officeMapping` のみ（Firestore の事務所名 → 表示名の変換表、約 600B）。`office` ノードは管理画面が REST で読む。
 - **RTDB ルールは `.read:false` を既定とし `officeMapping` / `office` のみ公開**（2026-11 に料金急増対策で変更済み）。Web から `/` などを読まないこと。
+- `livevideoList.json` は `scheduledLiveDataUpdate`（5 分ごと）で更新する。基本は Holodex の `status=live` を使い、取りこぼし対策として `streamVideos.json` の近傍時刻（6 時間前〜5 分後）から Holodex 未掲載の動画 ID を YouTube Data API `videos.list(part=snippet,liveStreamingDetails)` で 50 件ずつ再確認して補完する。`liveBroadcastContent === "none"` は関数メモリで一時的に除外し、`upcoming` は次回も再確認する。補完失敗時も Holodex 分は必ず書き込む。
 
 ### 2.3.1 VTuber 自動発見・自動登録（バックエンド、2026-11-11 追加）
 - 実装: `backend-repo/functions/vtuberDiscovery.js`。`index.js` の `scheduledVtuberDiscovery`（毎日 0:30 JST）が実行し、`previewVtuberDiscovery`（HTTP GET）は書き込みなしの試走結果を返す。
