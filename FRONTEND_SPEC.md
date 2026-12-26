@@ -610,7 +610,7 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 ### 5.11 収益化（アフィリエイト）
 - 提携状況（2026-11-23）: **もしも経由の楽天市場: 提携済み（p_id=54）/ もしも経由の Amazon: 申請中 / 楽天アフィリエイト（直接）: 利用中（ウィジェットだけ）**。
 - アフィリエイトリンクは `lib/affiliate.ts` の関数だけで生成する（URL の手書き禁止）。
-  - グッズ検索リンク（`AffiliateLinks`）はもしも経由にし、`buildMoshimoRakutenUrl(buildSearchUrl(keyword))` で作る。形式は `https://af.moshimo.com/af/c/click?a_id=5893757&p_id=54&pc_id=54&pl_id=27059&url=<エンコードした楽天検索URL>`（どこでもリンク）（MOSHIMO-1）。
+  - グッズ検索リンク（`AffiliateLinks`）はもしも経由にし、`buildMoshimoRakutenUrl(buildSearchUrl(keyword))` で作る。形式は `https://af.moshimo.com/af/c/click?a_id=5935190&p_id=54&pc_id=54&pl_id=616&url=<エンコードした楽天検索URL>`（どこでもリンク）（MOSHIMO-1）。
   - 楽天モーションウィジェットは楽天直接の ID を使う。ID は `NEXT_PUBLIC_RAKUTEN_AFFILIATE_ID` を優先し、未設定時は公開 ID `5964c172.78b60cce.5964c173.d6c6def5` を使う（`getRakutenAffiliateId`）。
 - 共通表示は `AffiliateLinks`（`PR` バッジ付き、`rel="nofollow sponsored noopener"`、`referrerPolicy="no-referrer-when-downgrade"`、楽天ボタン1つ）を使う。インプレッション画像（もしもの `i.moshimo.com` を含む）は使わない。
 - 設置箇所は VTuber 詳細（`登録者数の推移` と `最新動画` の間）とイベントカレンダー（日付選択のイベント一覧下）とする。
