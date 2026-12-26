@@ -19,6 +19,30 @@ const GROUP_LABELS: Record<number, string> = {
   100_000: "10万人",
 };
 
+/** 本文末尾の「関連ページ」。順序と文言は仕様どおり */
+const RELATED_PAGES = [
+  {
+    href: "/debut",
+    label: "デビュー年別VTuber一覧",
+    description: "デビューした年ごとに、VTuberを登録者数の多い順に見比べられます。",
+  },
+  {
+    href: "/ranking",
+    label: "登録者数ランキング",
+    description: "YouTube登録者数や急上昇など、VTuberのランキングを確認できます。",
+  },
+  {
+    href: "/office",
+    label: "事務所から探す",
+    description: "所属事務所ごとに、メンバーと登録者数をまとめて確認できます。",
+  },
+  {
+    href: "/vtuber",
+    label: "VTuber一覧",
+    description: "登録されているVTuberを名前や事務所から探して、詳細を見られます。",
+  },
+] as const;
+
 async function loadGroups(): Promise<{
   groups: MilestoneGroup[];
   asOf: string | null;
@@ -132,6 +156,27 @@ export default async function MilestonesPage() {
           </section>
         ))
       )}
+
+      <section aria-labelledby="milestones-related-title" className="mt-8">
+        <h2 id="milestones-related-title" className="mb-2 text-lg font-bold">
+          関連ページ
+        </h2>
+        <ul className="divide-y divide-zinc-100 rounded-xl border border-zinc-200 bg-white shadow-sm dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
+          {RELATED_PAGES.map((item) => (
+            <li key={item.href} className="px-4 py-3">
+              <Link
+                href={item.href}
+                className="text-sm font-bold text-blue-600 hover:underline dark:text-blue-400"
+              >
+                {item.label}
+              </Link>
+              <p className="mt-1 text-xs leading-relaxed text-zinc-500">
+                {item.description}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <DataSourceNote {...(asOf ? { updatedAt: asOf } : {})} />
     </main>
