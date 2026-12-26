@@ -3,10 +3,15 @@ import Link from "next/link";
 type DataSourceNoteProps = {
   /** YYYY-MM-DD または YYYYMMDD */
   updatedAt?: string;
+  /**
+   * default: 従来の「データについて」
+   * source: ガイド・月報の本文末尾に置く「データの出どころ」の小さな枠
+   */
+  variant?: "default" | "source";
 };
 
 /** `YYYY-MM-DD` / `YYYYMMDD` を `YYYY年M月D日` にする。不正な値は null */
-function formatUpdatedAt(value: string | undefined): string | null {
+export function formatUpdatedAt(value: string | undefined): string | null {
   if (!value) return null;
   const match = /^(\d{4})-?(\d{2})-?(\d{2})$/.exec(value.trim());
   if (!match) return null;
@@ -26,8 +31,31 @@ function formatUpdatedAt(value: string | undefined): string | null {
 
 const linkClass = "text-blue-600 hover:underline dark:text-blue-400";
 
-export function DataSourceNote({ updatedAt }: DataSourceNoteProps) {
+export function DataSourceNote({
+  updatedAt,
+  variant = "default",
+}: DataSourceNoteProps) {
   const updated = formatUpdatedAt(updatedAt);
+
+  if (variant === "source") {
+    return (
+      <aside
+        aria-label="データの出どころ"
+        className="mt-8 rounded-lg border border-zinc-200 bg-zinc-50 p-3 text-xs leading-6 text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
+      >
+        <h2 className="mb-1 text-xs font-bold text-zinc-700 dark:text-zinc-300">
+          データの出どころ
+        </h2>
+        <p>
+          YouTube Data APIで取得した登録者数・再生数、公開されている配信予定・プロフィール情報をもとに、Vちゃんねるが集計しています。
+          <Link href="/editorial-policy" className={linkClass}>
+            編集方針
+          </Link>
+        </p>
+      </aside>
+    );
+  }
+
   return (
     <section
       aria-label="データについて"
