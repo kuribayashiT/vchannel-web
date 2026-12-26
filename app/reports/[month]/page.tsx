@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DataSourceNote, formatUpdatedAt } from "@/components/DataSourceNote";
 import {
   getCurrentReportContext,
   getReportComment,
@@ -60,12 +61,21 @@ export default async function MonthlyReportPage({ params }: PageProps) {
   const commentHtml = getReportComment(month);
   const articleUrl = `${SITE_URL}/reports/${month}`;
   const publishedAt = `${month}-01`;
+
+  // 最終更新日: 集計の最終日があればそれ、無ければ月初（公開日）。取れなければ表示しない
+  const lastUpdatedRaw =
+    [report.dataThrough, publishedAt].find(
+      (value): value is string =>
+        typeof value === "string" && formatUpdatedAt(value) !== null,
+    ) ?? null;
+  const lastUpdatedLabel = formatUpdatedAt(lastUpdatedRaw ?? undefined);
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: report.title,
     datePublished: publishedAt,
-    dateModified: report.dataThrough ?? publishedAt,
+    ...(lastUpdatedRaw ? { dateModified: lastUpdatedRaw } : {}),
     author: {
       "@type": "Organization",
       name: OPERATOR_NAME,
@@ -125,6 +135,12 @@ export default async function MonthlyReportPage({ params }: PageProps) {
           <h1 className="text-2xl font-extrabold leading-tight tracking-tight md:text-3xl">
             {report.title}
           </h1>
+          {lastUpdatedRaw && lastUpdatedLabel && (
+            <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+              最終更新:{" "}
+              <time dateTime={lastUpdatedRaw}>{lastUpdatedLabel}</time>
+            </p>
+          )}
           <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
             {report.isCurrentMonth
               ? "今月分は集計途中です。データがそろった範囲の暫定レポートを掲載しています。"
@@ -311,6 +327,8 @@ export default async function MonthlyReportPage({ params }: PageProps) {
             </ol>
           </section>
         )}
+
+        <DataSourceNote variant="source" />
       </article>
     </main>
   );
