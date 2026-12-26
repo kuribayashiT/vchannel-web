@@ -17,10 +17,10 @@ const RAKUTEN_AFFILIATE_BASE = "https://hb.afl.rakuten.co.jp/hgc";
 const RAKUTEN_AFFILIATE_ID = "5964c172.78b60cce.5964c173.d6c6def5";
 
 /** もしもアフィリエイトのアカウント ID（リンクに公開される値で、秘密情報ではない） */
-export const MOSHIMO_A_ID = "5893757";
+export const MOSHIMO_A_ID = "5935190";
 
 /** もしも経由の楽天市場（どこでもリンク）の提携情報（公開される値） */
-export const MOSHIMO_RAKUTEN = { pId: "54", pcId: "54", plId: "27059" } as const;
+export const MOSHIMO_RAKUTEN = { pId: "54", pcId: "54", plId: "616" } as const;
 
 function clean(value: string | undefined): string | null {
   const v = value?.trim();
