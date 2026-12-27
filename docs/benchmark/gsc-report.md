@@ -1,91 +1,43 @@
-# Search Console（2026-12-21 取得・sc-domain:vchannel.net）
+# Search Console（2026-12-27 取得・sc-domain:vchannel.net）
 
 自動生成（scripts/benchmark/fetch-gsc.mjs）。編集しないこと。
 
 ## 合計
 
-- 直近 28 日（2026-11-21〜2026-12-18）: クリック 10 / 表示 865 / CTR 1.2% / 平均掲載順位 17.1
-- その前の 28 日（2026-10-24〜2026-11-20）: クリック 28 / 表示 1928 / CTR 1.5% / 平均掲載順位 15.4
+- 直近 28 日（2026-11-27〜2026-12-24）: クリック 0 / 表示 22 / CTR 0.0% / 平均掲載順位 48.5
+- その前の 28 日（2026-10-30〜2026-11-26）: クリック 38 / 表示 2775 / CTR 1.4% / 平均掲載順位 15.7
 
 ## 検索語（表示回数の多い順・直近 28 日）
 
 | 検索語 | 表示 | クリック | 順位 |
 |---|---|---|---|
-| うつろ ネオポルテ | 8 | 0 | 9.4 |
-| korone ch. 戌神ころね | 7 | 0 | 21.6 |
-| くろくも vtuber | 7 | 0 | 8.4 |
-| mixstgirls | 6 | 0 | 25.0 |
-| deluta | 4 | 0 | 7.5 |
-| うつろ | 3 | 0 | 26.7 |
-| かふ | 3 | 0 | 60.0 |
-| こまわりこま デビュー日 | 3 | 0 | 6.7 |
-| 8/20 誕生日 にじさんじ | 2 | 0 | 10.0 |
-| hoshimiya choco | 2 | 0 | 28.5 |
-| konnkonnaria | 2 | 0 | 9.0 |
-| miko ch. さくらみこ | 2 | 0 | 11.0 |
-| miru vtuber | 2 | 0 | 21.5 |
-| rica ch. / 花宮莉歌 | 2 | 0 | 18.5 |
-| v デビュー日 | 2 | 0 | 70.5 |
-| vみる | 2 | 0 | 3.5 |
-| vチャンネル | 2 | 0 | 2.5 |
-| クロフォル | 1 | 1 | 39.0 |
-| annin miru | 1 | 0 | 18.0 |
-| dika豚足姬 | 1 | 0 | 9.0 |
-| hoozuki irys | 1 | 0 | 7.0 |
-| korone | 1 | 0 | 10.0 |
-| koseki bijou | 1 | 0 | 79.0 |
-| marika | 1 | 0 | 31.0 |
-| marika ch. 真理果 | 1 | 0 | 9.0 |
-| miko ch | 1 | 0 | 11.0 |
-| mixst | 1 | 0 | 35.0 |
-| nimi nightmare | 1 | 0 | 29.0 |
-| nimi vtuber | 1 | 0 | 10.0 |
-| nisha nixyeva | 1 | 0 | 6.0 |
-| rica ch | 1 | 0 | 11.0 |
-| sirayukireido | 1 | 0 | 72.0 |
-| umeru | 1 | 0 | 7.0 |
-| v チャンネル | 1 | 0 | 22.0 |
-| vta 小雪 riot | 1 | 0 | 10.0 |
-| vta 小雪 転生 | 1 | 0 | 6.0 |
-| vtuber らでん | 1 | 0 | 14.0 |
-| vtuber アリア | 1 | 0 | 9.0 |
-| vtuber 個人勢 | 1 | 0 | 21.0 |
 | vtuber 情報 サイト | 1 | 0 | 81.0 |
+| ぶい | 1 | 0 | 71.0 |
+| 蕾蒂希婭letizia本人 | 1 | 0 | 49.0 |
+| 魔乃アロエ | 1 | 0 | 69.0 |
 
 ## ページ（表示回数の多い順・直近 28 日）
 
 | ページ | 表示 | クリック | 順位 |
 |---|---|---|---|
-| /vtuber | 50 | 1 | 12.3 |
-| / | 27 | 2 | 35.0 |
-| /events/11-25 | 15 | 0 | 7.7 |
-| /events/07-07 | 14 | 1 | 5.4 |
-| /vtuber/UC5UPG3fV3zzuq-JLPw-XdWQ | 12 | 1 | 18.8 |
-| /vtuber/UC9Cvblf51Ji0BZorqLy7HjQ | 7 | 1 | 6.4 |
-| /events/12-18 | 4 | 0 | 27.5 |
-| /vtuber/UCXN-ZRdGnFtLiJ8EY1i_alg | 3 | 1 | 24.0 |
-| /events/05-25 | 3 | 0 | 92.7 |
-| /events/10-03 | 3 | 0 | 2.0 |
-| /events/12-01 | 3 | 0 | 5.3 |
-| /events/02-18 | 2 | 1 | 4.5 |
-| /events/11-15 | 2 | 1 | 4.0 |
-| /events/08-06 | 2 | 0 | 13.0 |
-| /events/08-20 | 2 | 0 | 10.0 |
-| /events/10-04 | 2 | 0 | 12.5 |
-| /events/10-25 | 2 | 0 | 10.5 |
-| /events/11-06 | 2 | 0 | 6.0 |
-| /events/11-23 | 2 | 0 | 9.5 |
-| /events/11-27 | 2 | 0 | 2.5 |
-| /events/12-13 | 2 | 0 | 7.0 |
-| /events/10-31 | 1 | 1 | 1.0 |
-| /vtuber/UCz6vnIbgiqFT9xUcD6Bp65Q | 1 | 1 | 39.0 |
-| /about | 1 | 0 | 10.0 |
-| /events/02-15 | 1 | 0 | 6.0 |
-| /events/02-17 | 1 | 0 | 8.0 |
-| /events/02-29 | 1 | 0 | 11.0 |
-| /events/03-06 | 1 | 0 | 7.0 |
-| /events/03-08 | 1 | 0 | 5.0 |
-| /events/04-01 | 1 | 0 | 9.0 |
+| / | 13 | 0 | 63.4 |
+| /events/07-23 | 1 | 0 | 8.0 |
+| /events/08-06 | 1 | 0 | 16.0 |
+| /events/12-07 | 1 | 0 | 1.0 |
+| /guide/subscriber-ranking-guide | 1 | 0 | 10.0 |
+| /guide/vspo-guide | 1 | 0 | 71.0 |
+| /terms | 1 | 0 | 1.0 |
+| /vtuber | 1 | 0 | 10.0 |
+| /vtuber/UC2x1yPEJF2qe_m8B6tgpUNg | 1 | 0 | 49.0 |
+| /vtuber/UCMyvP0GM_l4khRYDZ5eKvxA | 1 | 0 | 7.0 |
+| /vtuber/UCQm--lgPz5Sq_b5hW9UXXQQ | 1 | 0 | 10.0 |
+| /vtuber/UCVAyRbZsu5lrv2_xvgliB2Q | 1 | 0 | 10.0 |
+| /vtuber/UCZphYueZZE2NVcriExbnkBw | 1 | 0 | 8.0 |
+| /vtuber/UCawGfU44CZxd2ZVf_VGijbA | 1 | 0 | 9.0 |
+| /vtuber/UCgZuwn-O7Szh9cAgHqJ6vjw | 1 | 0 | 69.0 |
+| /vtuber/UCiDSFTxFuXIzZkpzobjen4Q | 1 | 0 | 5.0 |
+| /vtuber/UCwL7dgTxKo8Y4RFIKWaf8gA | 1 | 0 | 4.0 |
+| /vtuber/UCycCBxHNj4QvCXxkC8tFa3w | 1 | 0 | 6.0 |
 
 ## 主要ページのインデックス状況（URL 検査）
 
@@ -119,5 +71,6 @@
 | /guide/weekly-celebrations-2026-11-23 | URL is unknown to Google | - |
 | /guide/weekly-celebrations-2026-12-15 | URL is unknown to Google | - |
 | /guide/weekly-live-2026-11-30 | URL is unknown to Google | - |
+| /guide/weekly-live-2026-12-21 | URL is unknown to Google | - |
 | /guide/weekly-rising-2026-11-21 | Crawled - currently not indexed | 2026-11-23 |
 | /guide/weekly-rising-2026-12-07 | URL is unknown to Google | - |

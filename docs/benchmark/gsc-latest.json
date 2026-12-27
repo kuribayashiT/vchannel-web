@@ -1,319 +1,31 @@
 {
- "fetchedAt": "2026-12-21T00:58:24.988Z",
+ "fetchedAt": "2026-12-27T22:10:17.012Z",
  "siteUrl": "sc-domain:vchannel.net",
  "periods": {
   "cur": {
-   "startDate": "2026-11-21",
-   "endDate": "2026-12-18"
+   "startDate": "2026-11-27",
+   "endDate": "2026-12-24"
   },
   "prev": {
-   "startDate": "2026-10-24",
-   "endDate": "2026-11-20"
+   "startDate": "2026-10-30",
+   "endDate": "2026-11-26"
   }
  },
  "totals": {
   "cur": {
-   "clicks": 10,
-   "impressions": 865,
-   "ctr": 0.011560693641618497,
-   "position": 17.06242774566474
+   "clicks": 0,
+   "impressions": 22,
+   "ctr": 0,
+   "position": 48.5
   },
   "prev": {
-   "clicks": 28,
-   "impressions": 1928,
-   "ctr": 0.014522821576763486,
-   "position": 15.42219917012448
+   "clicks": 38,
+   "impressions": 2775,
+   "ctr": 0.013693693693693694,
+   "position": 15.726126126126125
   }
  },
  "queries": [
-  {
-   "keys": [
-    "クロフォル"
-   ],
-   "clicks": 1,
-   "impressions": 1,
-   "ctr": 1,
-   "position": 39
-  },
-  {
-   "keys": [
-    "8/20 誕生日 にじさんじ"
-   ],
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 10
-  },
-  {
-   "keys": [
-    "annin miru"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 18
-  },
-  {
-   "keys": [
-    "deluta"
-   ],
-   "clicks": 0,
-   "impressions": 4,
-   "ctr": 0,
-   "position": 7.5
-  },
-  {
-   "keys": [
-    "dika豚足姬"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 9
-  },
-  {
-   "keys": [
-    "hoozuki irys"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 7
-  },
-  {
-   "keys": [
-    "hoshimiya choco"
-   ],
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 28.5
-  },
-  {
-   "keys": [
-    "konnkonnaria"
-   ],
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 9
-  },
-  {
-   "keys": [
-    "korone"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 10
-  },
-  {
-   "keys": [
-    "korone ch. 戌神ころね"
-   ],
-   "clicks": 0,
-   "impressions": 7,
-   "ctr": 0,
-   "position": 21.571428571428573
-  },
-  {
-   "keys": [
-    "koseki bijou"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 79
-  },
-  {
-   "keys": [
-    "marika"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 31
-  },
-  {
-   "keys": [
-    "marika ch. 真理果"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 9
-  },
-  {
-   "keys": [
-    "miko ch"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 11
-  },
-  {
-   "keys": [
-    "miko ch. さくらみこ"
-   ],
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 11
-  },
-  {
-   "keys": [
-    "miru vtuber"
-   ],
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 21.5
-  },
-  {
-   "keys": [
-    "mixst"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 35
-  },
-  {
-   "keys": [
-    "mixstgirls"
-   ],
-   "clicks": 0,
-   "impressions": 6,
-   "ctr": 0,
-   "position": 25
-  },
-  {
-   "keys": [
-    "nimi nightmare"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 29
-  },
-  {
-   "keys": [
-    "nimi vtuber"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 10
-  },
-  {
-   "keys": [
-    "nisha nixyeva"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 6
-  },
-  {
-   "keys": [
-    "rica ch"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 11
-  },
-  {
-   "keys": [
-    "rica ch. / 花宮莉歌"
-   ],
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 18.5
-  },
-  {
-   "keys": [
-    "sirayukireido"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 72
-  },
-  {
-   "keys": [
-    "umeru"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 7
-  },
-  {
-   "keys": [
-    "v チャンネル"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 22
-  },
-  {
-   "keys": [
-    "v デビュー日"
-   ],
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 70.5
-  },
-  {
-   "keys": [
-    "vta 小雪 riot"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 10
-  },
-  {
-   "keys": [
-    "vta 小雪 転生"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 6
-  },
-  {
-   "keys": [
-    "vtuber らでん"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 14
-  },
-  {
-   "keys": [
-    "vtuber アリア"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 9
-  },
-  {
-   "keys": [
-    "vtuber 個人勢"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 21
-  },
   {
    "keys": [
     "vtuber 情報 サイト"
@@ -325,156 +37,30 @@
   },
   {
    "keys": [
-    "vtuberスケジュール"
+    "ぶい"
    ],
    "clicks": 0,
    "impressions": 1,
    "ctr": 0,
-   "position": 13
+   "position": 71
   },
   {
    "keys": [
-    "vみる"
-   ],
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 3.5
-  },
-  {
-   "keys": [
-    "vチャンネル"
-   ],
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 2.5
-  },
-  {
-   "keys": [
-    "vチューバー"
+    "蕾蒂希婭letizia本人"
    ],
    "clicks": 0,
    "impressions": 1,
    "ctr": 0,
-   "position": 25
+   "position": 49
   },
   {
    "keys": [
-    "v見る"
+    "魔乃アロエ"
    ],
    "clicks": 0,
    "impressions": 1,
    "ctr": 0,
-   "position": 37
-  },
-  {
-   "keys": [
-    "あむ vtuber"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 18
-  },
-  {
-   "keys": [
-    "あんず チャンネル"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 33
-  },
-  {
-   "keys": [
-    "あんずちゃんねる"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 10
-  },
-  {
-   "keys": [
-    "あんずチャンネル"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 25
-  },
-  {
-   "keys": [
-    "うつろ"
-   ],
-   "clicks": 0,
-   "impressions": 3,
-   "ctr": 0,
-   "position": 26.666666666666668
-  },
-  {
-   "keys": [
-    "うつろ ネオポルテ"
-   ],
-   "clicks": 0,
-   "impressions": 8,
-   "ctr": 0,
-   "position": 9.375
-  },
-  {
-   "keys": [
-    "かふ"
-   ],
-   "clicks": 0,
-   "impressions": 3,
-   "ctr": 0,
-   "position": 60
-  },
-  {
-   "keys": [
-    "かふかな"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 10
-  },
-  {
-   "keys": [
-    "くるる てん て ー"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 34
-  },
-  {
-   "keys": [
-    "くるる甲子園"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 6
-  },
-  {
-   "keys": [
-    "くろくも vtuber"
-   ],
-   "clicks": 0,
-   "impressions": 7,
-   "ctr": 0,
-   "position": 8.428571428571429
-  },
-  {
-   "keys": [
-    "こまわりこま デビュー日"
-   ],
-   "clicks": 0,
-   "impressions": 3,
-   "ctr": 0,
-   "position": 6.666666666666667
+   "position": 69
   }
  ],
  "pages": [
@@ -482,208 +68,10 @@
    "keys": [
     "https://www.vchannel.net/"
    ],
-   "clicks": 2,
-   "impressions": 27,
-   "ctr": 0.07407407407407407,
-   "position": 34.96296296296296
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/02-18"
-   ],
-   "clicks": 1,
-   "impressions": 2,
-   "ctr": 0.5,
-   "position": 4.5
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/07-07"
-   ],
-   "clicks": 1,
-   "impressions": 14,
-   "ctr": 0.07142857142857142,
-   "position": 5.428571428571429
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/10-31"
-   ],
-   "clicks": 1,
-   "impressions": 1,
-   "ctr": 1,
-   "position": 1
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/11-15"
-   ],
-   "clicks": 1,
-   "impressions": 2,
-   "ctr": 0.5,
-   "position": 4
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/vtuber"
-   ],
-   "clicks": 1,
-   "impressions": 50,
-   "ctr": 0.02,
-   "position": 12.3
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/vtuber/UC5UPG3fV3zzuq-JLPw-XdWQ"
-   ],
-   "clicks": 1,
-   "impressions": 12,
-   "ctr": 0.08333333333333333,
-   "position": 18.833333333333332
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/vtuber/UC9Cvblf51Ji0BZorqLy7HjQ"
-   ],
-   "clicks": 1,
-   "impressions": 7,
-   "ctr": 0.14285714285714285,
-   "position": 6.428571428571429
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/vtuber/UCXN-ZRdGnFtLiJ8EY1i_alg"
-   ],
-   "clicks": 1,
-   "impressions": 3,
-   "ctr": 0.3333333333333333,
-   "position": 24
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/vtuber/UCz6vnIbgiqFT9xUcD6Bp65Q"
-   ],
-   "clicks": 1,
-   "impressions": 1,
-   "ctr": 1,
-   "position": 39
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/about"
-   ],
    "clicks": 0,
-   "impressions": 1,
+   "impressions": 13,
    "ctr": 0,
-   "position": 10
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/02-15"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 6
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/02-17"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 8
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/02-29"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 11
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/03-06"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 7
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/03-08"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 5
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/04-01"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 9
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/04-11"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 9
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/04-17"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 4
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/05-25"
-   ],
-   "clicks": 0,
-   "impressions": 3,
-   "ctr": 0,
-   "position": 92.66666666666667
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/06-20"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 6
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/06-25"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 98
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/07-10"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 7
+   "position": 63.38461538461539
   },
   {
    "keys": [
@@ -699,189 +87,9 @@
     "https://www.vchannel.net/events/08-06"
    ],
    "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 13
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/08-17"
-   ],
-   "clicks": 0,
    "impressions": 1,
    "ctr": 0,
-   "position": 11
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/08-19"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 6
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/08-20"
-   ],
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 10
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/08-31"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 10
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/09-11"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 10
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/10-03"
-   ],
-   "clicks": 0,
-   "impressions": 3,
-   "ctr": 0,
-   "position": 2
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/10-04"
-   ],
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 12.5
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/10-07"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 10
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/10-25"
-   ],
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 10.5
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/10-30"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 6
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/11-06"
-   ],
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 6
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/11-11"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 2
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/11-14"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 9
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/11-18"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 6
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/11-23"
-   ],
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 9.5
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/11-25"
-   ],
-   "clicks": 0,
-   "impressions": 15,
-   "ctr": 0,
-   "position": 7.733333333333333
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/11-27"
-   ],
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 2.5
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/12-01"
-   ],
-   "clicks": 0,
-   "impressions": 3,
-   "ctr": 0,
-   "position": 5.333333333333333
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/12-03"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 2
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/12-05"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 10
+   "position": 16
   },
   {
    "keys": [
@@ -894,39 +102,129 @@
   },
   {
    "keys": [
-    "https://www.vchannel.net/events/12-13"
+    "https://www.vchannel.net/guide/subscriber-ranking-guide"
    ],
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/guide/vspo-guide"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 71
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/terms"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/vtuber"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/vtuber/UC2x1yPEJF2qe_m8B6tgpUNg"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 49
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/vtuber/UCMyvP0GM_l4khRYDZ5eKvxA"
+   ],
+   "clicks": 0,
+   "impressions": 1,
    "ctr": 0,
    "position": 7
   },
   {
    "keys": [
-    "https://www.vchannel.net/events/12-18"
+    "https://www.vchannel.net/vtuber/UCQm--lgPz5Sq_b5hW9UXXQQ"
    ],
    "clicks": 0,
-   "impressions": 4,
+   "impressions": 1,
    "ctr": 0,
-   "position": 27.5
+   "position": 10
   },
   {
    "keys": [
-    "https://www.vchannel.net/events/12-20"
+    "https://www.vchannel.net/vtuber/UCVAyRbZsu5lrv2_xvgliB2Q"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/vtuber/UCZphYueZZE2NVcriExbnkBw"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/vtuber/UCawGfU44CZxd2ZVf_VGijbA"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/vtuber/UCgZuwn-O7Szh9cAgHqJ6vjw"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 69
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/vtuber/UCiDSFTxFuXIzZkpzobjen4Q"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 5
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/vtuber/UCwL7dgTxKo8Y4RFIKWaf8gA"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 4
+  },
+  {
+   "keys": [
+    "https://www.vchannel.net/vtuber/UCycCBxHNj4QvCXxkC8tFa3w"
    ],
    "clicks": 0,
    "impressions": 1,
    "ctr": 0,
    "position": 6
-  },
-  {
-   "keys": [
-    "https://www.vchannel.net/events/12-27"
-   ],
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 2
   }
  ],
  "daily": [
@@ -1271,6 +569,60 @@
    "impressions": 0,
    "ctr": 0,
    "position": 0
+  },
+  {
+   "keys": [
+    "2026-12-19"
+   ],
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "keys": [
+    "2026-12-20"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 8.5
+  },
+  {
+   "keys": [
+    "2026-12-21"
+   ],
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "keys": [
+    "2026-12-22"
+   ],
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "keys": [
+    "2026-12-23"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 98.5
+  },
+  {
+   "keys": [
+    "2026-12-24"
+   ],
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
   }
  ],
  "inspect": [
@@ -1438,6 +790,12 @@
   },
   {
    "path": "/guide/weekly-live-2026-11-30",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "lastCrawlTime": null
+  },
+  {
+   "path": "/guide/weekly-live-2026-12-21",
    "verdict": "NEUTRAL",
    "coverageState": "URL is unknown to Google",
    "lastCrawlTime": null
