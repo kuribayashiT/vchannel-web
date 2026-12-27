@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { VTuberDirectory } from "@/components/VTuberDirectory";
 import { VTuberTabsIsland } from "@/components/VTuberTabsIsland";
+import { SizeBandSummary } from "@/components/vtuber/SizeBandSummary";
 import { formatNumber } from "@/lib/format";
 import { getCachedVTuberPageData } from "@/lib/server-data";
-import type { VTuberOfficeGroup, VTuberTabItem } from "@/types";
+import type { VTuberIndexItem, VTuberOfficeGroup, VTuberTabItem } from "@/types";
 
 const PAGE_TITLE = "VTuber一覧（事務所別）";
 
@@ -57,12 +58,14 @@ export default async function VTuberPage() {
   let initialIndex: VTuberTabItem[] | undefined;
   let initialOfficeGroups: VTuberOfficeGroup[] | undefined;
   let memberCount: number | null = null;
+  let sizeBandItems: VTuberIndexItem[] = [];
 
   try {
     const data = await getCachedVTuberPageData();
     initialIndex = data.tabItems;
     initialOfficeGroups = data.officeGroups;
     memberCount = data.memberCount;
+    sizeBandItems = data.directoryItems;
   } catch {
     // 取得失敗時はクライアント fetch にフォールバックする
   }
@@ -77,6 +80,7 @@ export default async function VTuberPage() {
       <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
         {intro}
       </p>
+      {sizeBandItems.length > 0 && <SizeBandSummary items={sizeBandItems} />}
       <nav aria-label="あわせて見る" className="mt-3">
         <p className="mb-1.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
           あわせて見る
