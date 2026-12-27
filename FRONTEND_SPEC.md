@@ -489,6 +489,9 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 - **VTuber 一覧の導入文と「あわせて見る」（AI-RF-20261225-2）**: `/vtuber` の h1 直下に、サーバーで 4 文の導入文を出す。掲載人数は `getCachedVTuberPageData()` の `memberCount` から算出し、固定の数字は書かない（取得失敗時は人数を含まない文面にする）。内容は 掲載人数／YouTube 登録者数・誕生日・デビュー日・配信予定が見られること／データは YouTube の公開情報であること／事務所別の一覧と名前検索で探せること。
   - 導入文の下に `あわせて見る` ラベルと、`/ranking`・`/office`・`/debut`・`/milestones` への丸いチップ（`next/link`、`min-h-9`、横並び・折り返し）を置く。続けて `事務所から探す ↓` のページ内リンク。
   - `metadata.description` は導入文の要約（約 120 字、人数を含む）。title は `VTuber一覧（事務所別）` のまま。事務所別メンバーリンク（`VTuberDirectory`）と検索 UI（`VTuberTabs`）は変更していない。
+- **登録者数の規模別表（AI-RF-20261227-2）**: `/vtuber` の導入文の直下に、`components/vtuber/SizeBandSummary.tsx`（Server Component）で h2 `登録者数の規模から探す` と表（区分／人数／割合／上位3人）を出す。区分は 100万人以上／50万〜100万人未満／10万〜50万人未満／1万〜10万人未満／1万人未満の 5 つで、割合は小数第 1 位。表の下に `登録者数は YouTube の公開データをもとに毎日更新しています。` を添える。
+  - 区分の定義と集計は `lib/size-band.ts`（`SIZE_BANDS`・`computeSizeBandSummary`）。事務所公式チャンネル（`officeFlg`）は除き、`getCachedVTuberPageData()` の `directoryItems` を使う（新しい取得なし）。集計はサーバーで行い、クライアントには渡さない。
+  - 各区分の行に登録者数上位 3 人の名前を `/vtuber/{channelId}` へのリンクで出す。取得に失敗したとき・0 件のときは表を出さない。
 
 ### 5.5 ランキング（3 カテゴリのタブ）
 1. **週間同時視聴者数**（見出し `MM/dd 〜 MM/ddの同時視聴者数`＝今日から 6 日前〜今日、`weeklyLiveViewRanking.json`）
