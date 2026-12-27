@@ -1,8 +1,10 @@
 ### 🚀 自動実装の成果
-- **タスク**: **REVERT-1. 日付ページを検索に見せる人数のしきい値を 10 人から 3 人に戻す**
+- **タスク**: **AI-RF-20261227-1. ランキングに規模別・週間急上昇の事務所別TOP表**
 - **変更したファイル**:
-  - `lib/seo-index.ts`
-- **仕様書の追記**: `### 6.1 SEO / AIO 方針（2026-11-09 策定）`
-- **改善内容**: `lib/seo-index.ts` の `MIN_EVENT_COUNT_FOR_INDEX` を 10 から 3 に戻しました。ほかのコードは変えていません。`/events/[date]` の noindex 判定と sitemap は `isIndexableEventCount` 経由でこの値に従います。
-`FRONTEND_SPEC.md` には SPEC ブロックで、3 人に戻した旨の 1 行を追記します。既存行の「10 人」は書き換えられないため、追記で読み替えを明記しています。
-`npx tsc --noEmit` と `npm run build` は実行していません。`/events/11-25`・`/events/10-03` の noindex と sitemap の件数（300 前後）も未確認です。
+  - `lib/ranking-office-summary.ts`
+  - `components/ranking/OfficeSummaryTable.tsx`
+  - `app/ranking/page.tsx`
+- **仕様書の追記**: `### 5.5 ランキング（3 カテゴリのタブ）`
+- **改善内容**: /ranking に「事務所別の登録者数まとめ」表を追加しました。事務所ごとの所属人数・登録者数合計・中央値を `lib/ranking-office-summary.ts` で集計し、合計の降順で上位10件を表示します。個人は「個人勢」と表示し、所属5人未満の事務所と公式チャンネルは除きます。
+`app/ranking/page.tsx` では、説明文の下・ReadingLinks の前に表を置きました。取得に失敗した場合や該当が0件の場合は表を出さず、ページはエラーになりません。
+`npx tsc --noEmit` と `npm run build` は実行していません。

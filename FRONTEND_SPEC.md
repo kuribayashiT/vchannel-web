@@ -524,6 +524,9 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - 要約文は `lib/ranking-summary.ts` の純粋関数 `buildRankingSummaryText({ updatedYmd, entries })` が作る。形式は `{M}月{D}日時点の登録者数1位は{名前}（{formatCompact}人）。先週から最も増えたのは上位10人中{名前}（+{formatCompact}人）です。`。上位 10 人は登録者数の多い順で、先週値は `getGrowthData().week` の `current - growth`。先週値のある人が 1 人もいない（または増えた人がいない）ときは先週比の文を出さず、更新日と 1 位の文だけにする。
   - `loadRankingSummaryData()` は既存の取得関数（`getYoutubeSubscriberRanking` と `getGrowthData`）だけを使い、失敗しても例外にしない（日付や要約が作れなければ何も表示しない）。新しい GCS 取得は増やさない。
   - description の既定は `{YYYY年M月D日}時点のYouTube登録者数・再生数ランキング。…`（120 字以内）。更新日が取得できないときは日付を省く。
+- **事務所別の登録者数まとめ（AI-RF-20261227-1）**: `/ranking` の説明文の下、`ReadingLinks`（chips）の前に、`components/ranking/OfficeSummaryTable.tsx`（Server Component、props は `rows`）で h2 `事務所別の登録者数まとめ` と表（事務所名／所属人数／登録者数合計／中央値）を出す。表の直前に `登録者数の合計が大きい事務所を10件まとめました。データは毎日更新しています。` を置く。
+  - 集計は `lib/ranking-office-summary.ts` の純粋関数 `computeOfficeSummary(vtubers, limit = 10)`。公式チャンネル（`officeFlg`）と `officeKey` が空のものは除き、所属 5 人未満の事務所は表から除外、登録者数合計の降順で上位 10 件。個人は `個人勢` と表示する。サーバー側で `loadOfficeSummaryRows()`（`getVTuberIndexRaw()` の既存データを使用。新しい取得先は追加しない）が集計し、表に必要な値だけを渡す。
+  - 事務所名は `/office/{officeKey}` へのリンク。取得に失敗したとき・該当 0 件のときは表を出さず、ページはエラーにしない。
 
 ### 5.6 チャット（掲示板）
 - 画面の構成（上から）: 注意事項（1 行）→ `いま話題のスレ`（配信ごとの話題スレ）→ `事務所の雑談`（事務所スレッドのタブ）→ 選んだスレッドの中身。選択は事務所スレッドか話題スレのどちらか 1 つ。

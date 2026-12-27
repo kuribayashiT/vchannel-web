@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 import { Suspense } from "react";
 import { DataSourceNote } from "@/components/DataSourceNote";
 import { RakutenMotionWidget } from "@/components/RakutenMotionWidget";
+import { OfficeSummaryTable } from "@/components/ranking/OfficeSummaryTable";
 import { RankingGuide } from "@/components/RankingGuide";
 import { RankingSummary } from "@/components/RankingSummary";
 import { RankingTabs } from "@/components/RankingTabs";
@@ -22,6 +23,7 @@ import {
   type RankingRow,
 } from "@/lib/ranking";
 import { getOtherRankingData } from "@/lib/ranking-data";
+import { loadOfficeSummaryRows } from "@/lib/ranking-office-summary";
 import {
   clampDescription,
   formatUpdatedDateLong,
@@ -181,6 +183,8 @@ export default async function RankingPage({ searchParams }: PageProps) {
   const topGrowth = await loadTopGrowth();
   // 取得に失敗しても例外にならず、summary / updatedYmd が null になるだけ
   const summaryData = await loadRankingSummaryData();
+  // 事務所別まとめ。取得に失敗した場合は空配列（表を出さない）
+  const officeSummaryRows = await loadOfficeSummaryRows();
   const updatedLong = formatUpdatedDateLong(summaryData.updatedYmd);
   const now = await getRankingRenderTime();
   const rows = visibleRows(state, weekly ?? [], otherData);
@@ -215,9 +219,10 @@ export default async function RankingPage({ searchParams }: PageProps) {
       <h1 className="mb-5 text-2xl font-extrabold tracking-tight">
         ランキング
       </h1>
-      <p className="mb-2 text-sm text-zinc-600 dark:text-zinc-300">
+      <p className="mb-4 text-sm text-zinc-600 dark:text-zinc-300">
         {summary} 登録者規模で絞り込めます。
       </p>
+      <OfficeSummaryTable rows={officeSummaryRows} />
       <div className="mb-4">
         <ReadingLinks variant="chips" />
       </div>
