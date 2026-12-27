@@ -1,9 +1,9 @@
 {
- "fetchedAt": "2026-12-19T08:32:45.007Z",
+ "fetchedAt": "2026-12-21T00:55:12.796Z",
  "sitemap": {
-  "total": 5440,
+  "total": 5445,
   "counts": {
-   "/vtuber/*": 5216,
+   "/vtuber/*": 5221,
    "/group/*": 182,
    "/articles/*": 19,
    "/ranking/youtube/*": 10,
@@ -88,7 +88,7 @@
   {
    "path": "/",
    "status": 200,
-   "bytes": 312566,
+   "bytes": 317410,
    "title": "ぶいまと！データ速報 | VTuberの登録者数・再生数ランキング",
    "description": "VTuberの登録者数・再生数・伸び（週間／月間）などを、ランキングとグラフで見やすく確認できる『ぶいまと！データ速報』のトップページです。",
    "headings": [
@@ -113,7 +113,7 @@
     "BreadcrumbList",
     "ListItem"
    ],
-   "textLength": 1622,
+   "textLength": 1625,
    "internalLinkPatterns": {
     "/": 4,
     "/login-features": 1,
@@ -163,7 +163,7 @@
   {
    "path": "/birthdays",
    "status": 200,
-   "bytes": 1424393,
+   "bytes": 1424391,
    "title": "誕生日カレンダー | ぶいまと！データ速報",
    "description": "VTuberの誕生日をカレンダー形式で一覧できます。推しの誕生日チェックにどうぞ。",
    "headings": [
@@ -352,9 +352,9 @@
   {
    "path": "/ranking/youtube/followers",
    "status": 200,
-   "bytes": 1578130,
-   "title": "YouTube登録者数ランキングTOP1000（2026/12/19時点） | ぶいまと！データ速報",
-   "description": "最新YouTube登録者数ランキングTOP1000を（2026/12/19時点）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "bytes": 1578134,
+   "title": "YouTube登録者数ランキングTOP1000（2026/12/21時点） | ぶいまと！データ速報",
+   "description": "最新YouTube登録者数ランキングTOP1000を（2026/12/21時点）掲載しています。VTuberの推移データもあわせてチェックできます。",
    "headings": [
     "h1 YouTube 登録者数 ランキング TOP1000"
    ],
@@ -363,7 +363,7 @@
     "BreadcrumbList",
     "ListItem"
    ],
-   "textLength": 21683,
+   "textLength": 21686,
    "internalLinkPatterns": {
     "/ranking/youtube/*": 5,
     "/login-features": 2,
@@ -382,9 +382,9 @@
   {
    "path": "/ranking/youtube/totalViews",
    "status": 200,
-   "bytes": 1584111,
-   "title": "YouTube総再生数ランキングTOP1000（2026/12/19時点） | ぶいまと！データ速報",
-   "description": "最新YouTube総再生数ランキングTOP1000を（2026/12/19時点）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "bytes": 1583968,
+   "title": "YouTube総再生数ランキングTOP1000（2026/12/21時点） | ぶいまと！データ速報",
+   "description": "最新YouTube総再生数ランキングTOP1000を（2026/12/21時点）掲載しています。VTuberの推移データもあわせてチェックできます。",
    "headings": [
     "h1 YouTube 総再生回数 ランキング TOP1000"
    ],
@@ -393,7 +393,7 @@
     "BreadcrumbList",
     "ListItem"
    ],
-   "textLength": 23783,
+   "textLength": 23788,
    "internalLinkPatterns": {
     "/ranking/youtube/*": 5,
     "/login-features": 2,
@@ -412,9 +412,9 @@
   {
    "path": "/ranking/youtube/weeklyFollowerGrowth",
    "status": 200,
-   "bytes": 1728795,
-   "title": "週間YouTube登録者増加数ランキングTOP1000（2026年12月07日～2026年12月13日） | ぶいまと！データ速報",
-   "description": "週間YouTube登録者増加数ランキングTOP1000を（2026年12月07日～2026年12月13日）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "bytes": 1729024,
+   "title": "週間YouTube登録者増加数ランキングTOP1000（2026年12月14日～2026年12月20日） | ぶいまと！データ速報",
+   "description": "週間YouTube登録者増加数ランキングTOP1000を（2026年12月14日～2026年12月20日）掲載しています。VTuberの推移データもあわせてチェックできます。",
    "headings": [
     "h1 YouTube 週間登録者増加数 ランキング TOP1000"
    ],
@@ -423,7 +423,7 @@
     "BreadcrumbList",
     "ListItem"
    ],
-   "textLength": 20237,
+   "textLength": 20169,
    "internalLinkPatterns": {
     "/ranking/youtube/*": 5,
     "/login-features": 2,
@@ -453,7 +453,7 @@
     "BreadcrumbList",
     "ListItem"
    ],
-   "textLength": 20588,
+   "textLength": 20584,
    "internalLinkPatterns": {
     "/ranking/youtube/*": 5,
     "/login-features": 2,
@@ -472,9 +472,9 @@
   {
    "path": "/ranking/youtube/weeklyViewGrowth",
    "status": 200,
-   "bytes": 1741400,
-   "title": "週間YouTube再生数増加ランキングTOP1000（2026年12月07日～2026年12月13日） | ぶいまと！データ速報",
-   "description": "週間YouTube再生数増加ランキングTOP1000を（2026年12月07日～2026年12月13日）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "bytes": 1740029,
+   "title": "週間YouTube再生数増加ランキングTOP1000（2026年12月14日～2026年12月20日） | ぶいまと！データ速報",
+   "description": "週間YouTube再生数増加ランキングTOP1000を（2026年12月14日～2026年12月20日）掲載しています。VTuberの推移データもあわせてチェックできます。",
    "headings": [
     "h1 YouTube 週間再生数増加 ランキング TOP1000"
    ],
@@ -483,7 +483,7 @@
     "BreadcrumbList",
     "ListItem"
    ],
-   "textLength": 22537,
+   "textLength": 22498,
    "internalLinkPatterns": {
     "/ranking/youtube/*": 5,
     "/login-features": 2,
@@ -532,9 +532,9 @@
   {
    "path": "/ranking/youtube/weeklyGrowthRate",
    "status": 200,
-   "bytes": 1742586,
-   "title": "週間YouTube登録者増加率ランキングTOP1000（2026年12月07日～2026年12月13日） | ぶいまと！データ速報",
-   "description": "週間YouTube登録者増加率ランキングTOP1000を（2026年12月07日～2026年12月13日）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "bytes": 1744784,
+   "title": "週間YouTube登録者増加率ランキングTOP1000（2026年12月14日～2026年12月20日） | ぶいまと！データ速報",
+   "description": "週間YouTube登録者増加率ランキングTOP1000を（2026年12月14日～2026年12月20日）掲載しています。VTuberの推移データもあわせてチェックできます。",
    "headings": [
     "h1 YouTube 週間登録者伸び率 ランキング TOP1000"
    ],
@@ -543,7 +543,7 @@
     "BreadcrumbList",
     "ListItem"
    ],
-   "textLength": 20950,
+   "textLength": 20900,
    "internalLinkPatterns": {
     "/ranking/youtube/*": 5,
     "/login-features": 2,
@@ -562,7 +562,7 @@
   {
    "path": "/ranking/youtube/monthlyGrowthRate",
    "status": 200,
-   "bytes": 1740735,
+   "bytes": 1740736,
    "title": "月間YouTube登録者増加率ランキングTOP1000（2026年11月度） | ぶいまと！データ速報",
    "description": "月間YouTube登録者増加率ランキングTOP1000を（2026年11月度）掲載しています。VTuberの推移データもあわせてチェックできます。",
    "headings": [
@@ -573,7 +573,7 @@
     "BreadcrumbList",
     "ListItem"
    ],
-   "textLength": 20850,
+   "textLength": 20849,
    "internalLinkPatterns": {
     "/ranking/youtube/*": 5,
     "/login-features": 2,
@@ -592,9 +592,9 @@
   {
    "path": "/ranking/youtube/weeklyViewGrowthRate",
    "status": 200,
-   "bytes": 1747267,
-   "title": "週間YouTube再生率ランキングTOP1000（2026年12月07日～2026年12月13日） | ぶいまと！データ速報",
-   "description": "週間YouTube再生率ランキングTOP1000を（2026年12月07日～2026年12月13日）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "bytes": 1747430,
+   "title": "週間YouTube再生率ランキングTOP1000（2026年12月14日～2026年12月20日） | ぶいまと！データ速報",
+   "description": "週間YouTube再生率ランキングTOP1000を（2026年12月14日～2026年12月20日）掲載しています。VTuberの推移データもあわせてチェックできます。",
    "headings": [
     "h1 YouTube 週間再生率 ランキング TOP1000"
    ],
@@ -603,7 +603,7 @@
     "BreadcrumbList",
     "ListItem"
    ],
-   "textLength": 23814,
+   "textLength": 23826,
    "internalLinkPatterns": {
     "/ranking/youtube/*": 5,
     "/login-features": 2,
@@ -622,7 +622,7 @@
   {
    "path": "/ranking/youtube/monthlyViewGrowthRate",
    "status": 200,
-   "bytes": 1747476,
+   "bytes": 1747431,
    "title": "月間YouTube再生率ランキングTOP1000（2026年11月度） | ぶいまと！データ速報",
    "description": "月間YouTube再生率ランキングTOP1000を（2026年11月度）掲載しています。VTuberの推移データもあわせてチェックできます。",
    "headings": [
@@ -633,7 +633,7 @@
     "BreadcrumbList",
     "ListItem"
    ],
-   "textLength": 24277,
+   "textLength": 24275,
    "internalLinkPatterns": {
     "/ranking/youtube/*": 5,
     "/login-features": 2,
@@ -653,8 +653,8 @@
    "path": "/ranking/twitch/followers",
    "status": 200,
    "bytes": 1603627,
-   "title": "Twitchフォロワー数ランキングTOP1000（2026/12/19時点） | ぶいまと！データ速報",
-   "description": "最新Twitchフォロワー数ランキングTOP1000を（2026/12/19時点）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "title": "Twitchフォロワー数ランキングTOP1000（2026/12/21時点） | ぶいまと！データ速報",
+   "description": "最新Twitchフォロワー数ランキングTOP1000を（2026/12/21時点）掲載しています。VTuberの推移データもあわせてチェックできます。",
    "headings": [
     "h1 Twitch フォロワー数 ランキング TOP1000"
    ],
@@ -663,7 +663,7 @@
     "BreadcrumbList",
     "ListItem"
    ],
-   "textLength": 21937,
+   "textLength": 21940,
    "internalLinkPatterns": {
     "/ranking/twitch/*": 3,
     "/login-features": 2,
@@ -682,9 +682,9 @@
   {
    "path": "/ranking/twitch/weeklyFollowerGrowth",
    "status": 200,
-   "bytes": 1506273,
-   "title": "週間Twitchフォロワー増加数ランキングTOP1000（2026年12月07日～2026年12月13日） | ぶいまと！データ速報",
-   "description": "週間Twitchフォロワー増加数ランキングTOP1000を（2026年12月07日～2026年12月13日）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "bytes": 1475491,
+   "title": "週間Twitchフォロワー増加数ランキングTOP1000（2026年12月14日～2026年12月20日） | ぶいまと！データ速報",
+   "description": "週間Twitchフォロワー増加数ランキングTOP1000を（2026年12月14日～2026年12月20日）掲載しています。VTuberの推移データもあわせてチェックできます。",
    "headings": [
     "h1 Twitch 週間フォロワー増加数 ランキング TOP1000"
    ],
@@ -693,7 +693,7 @@
     "BreadcrumbList",
     "ListItem"
    ],
-   "textLength": 15864,
+   "textLength": 15605,
    "internalLinkPatterns": {
     "/ranking/twitch/*": 3,
     "/login-features": 2,
@@ -704,7 +704,7 @@
     "/groups": 1,
     "/birthdays": 1,
     "/articles": 2,
-    "/vtuber/*": 848,
+    "/vtuber/*": 831,
     "/terms": 1,
     "/privacy": 1
    }
@@ -712,7 +712,7 @@
   {
    "path": "/ranking/twitch/monthlyFollowerGrowth",
    "status": 200,
-   "bytes": 1730353,
+   "bytes": 1728550,
    "title": "月間Twitchフォロワー増加数ランキングTOP1000（2026年11月度） | ぶいまと！データ速報",
    "description": "月間Twitchフォロワー増加数ランキングTOP1000を（2026年11月度）掲載しています。VTuberの推移データもあわせてチェックできます。",
    "headings": [
@@ -723,7 +723,7 @@
     "BreadcrumbList",
     "ListItem"
    ],
-   "textLength": 18680,
+   "textLength": 18666,
    "internalLinkPatterns": {
     "/ranking/twitch/*": 3,
     "/login-features": 2,
@@ -734,7 +734,7 @@
     "/groups": 1,
     "/birthdays": 1,
     "/articles": 2,
-    "/vtuber/*": 981,
+    "/vtuber/*": 980,
     "/terms": 1,
     "/privacy": 1
    }
@@ -742,9 +742,9 @@
   {
    "path": "/ranking/twitch/weeklyGrowthRate",
    "status": 200,
-   "bytes": 687795,
-   "title": "週間Twitchフォロワー増加率ランキングTOP1000（2026年12月07日～2026年12月13日） | ぶいまと！データ速報",
-   "description": "週間Twitchフォロワー増加率ランキングTOP1000を（2026年12月07日～2026年12月13日）掲載しています。VTuberの推移データもあわせてチェックできます。",
+   "bytes": 655468,
+   "title": "週間Twitchフォロワー増加率ランキングTOP1000（2026年12月14日～2026年12月20日） | ぶいまと！データ速報",
+   "description": "週間Twitchフォロワー増加率ランキングTOP1000を（2026年12月14日～2026年12月20日）掲載しています。VTuberの推移データもあわせてチェックできます。",
    "headings": [
     "h1 Twitch 週間フォロワー伸び率 ランキング TOP1000"
    ],
@@ -753,7 +753,7 @@
     "BreadcrumbList",
     "ListItem"
    ],
-   "textLength": 8099,
+   "textLength": 7748,
    "internalLinkPatterns": {
     "/ranking/twitch/*": 3,
     "/login-features": 2,
@@ -764,7 +764,7 @@
     "/groups": 1,
     "/birthdays": 1,
     "/articles": 2,
-    "/vtuber/*": 365,
+    "/vtuber/*": 347,
     "/terms": 1,
     "/privacy": 1
    }
@@ -894,7 +894,7 @@
   {
    "path": "/articles/weekly-ranking-data-guide",
    "status": 200,
-   "bytes": 54571,
+   "bytes": 54559,
    "title": "VTuber週間ランキングの読み方：増加数と伸び率を実データで比較 | ぶいまと！データ速報",
    "description": "ぶいまと！の公開データを使い、週間登録者増加数と伸び率の違いを上位5人の比較で確かめます。集計対象、3,000人の条件、順位からわかることを説明します。",
    "headings": [
@@ -904,7 +904,7 @@
     "h2 目次",
     "h2 この記事でわかること",
     "h2 参考にした公開情報",
-    "h2 最新データで比較する：2026年12月07日～2026年12月13日",
+    "h2 最新データで比較する：2026年12月14日～2026年12月20日",
     "h3 増加した人数の上位5人",
     "h3 増加割合の上位5人"
    ],
@@ -916,7 +916,7 @@
     "BreadcrumbList",
     "ListItem"
    ],
-   "textLength": 1821,
+   "textLength": 1815,
    "internalLinkPatterns": {
     "/articles/*": 1,
     "/login-features": 1,
@@ -936,7 +936,7 @@
   {
    "path": "/vtuber/57ntt5nobq3f47ss72cmcu1z",
    "status": 200,
-   "bytes": 72087,
+   "bytes": 72092,
    "title": "1106(ひとり)のデータ | ぶいまと！データ速報",
    "description": "1106(ひとり)のYouTube登録者数・YouTube再生数を掲載しています。推移グラフは取得できた期間のデータを表示し、未取得の値は「—」で示します。",
    "headings": [
@@ -951,7 +951,7 @@
     "BreadcrumbList",
     "ListItem"
    ],
-   "textLength": 1046,
+   "textLength": 1048,
    "internalLinkPatterns": {
     "/vtuber/*": 1,
     "/login-features": 1,

@@ -1,18 +1,19 @@
-# ベンチマーク: data.vmato.jp（2026-12-21 取得）
+# ベンチマーク: data.vmato.jp（2026-12-27 取得）
 
 自動生成（scripts/benchmark/fetch-vmato.mjs）。編集しないこと。
 
 ## 先週からの変化
 
-- `/ranking/youtube/followers` の title: 「YouTube登録者数ランキングTOP1000（2026/12/19時点） | ぶいまと！データ速報」→「YouTube登録者数ランキングTOP1000（2026/12/21時点） | ぶいまと！データ速報」
-- `/ranking/youtube/totalViews` の title: 「YouTube総再生数ランキングTOP1000（2026/12/19時点） | ぶいまと！データ速報」→「YouTube総再生数ランキングTOP1000（2026/12/21時点） | ぶいまと！データ速報」
-- `/ranking/twitch/followers` の title: 「Twitchフォロワー数ランキングTOP1000（2026/12/19時点） | ぶいまと！データ速報」→「Twitchフォロワー数ランキングTOP1000（2026/12/21時点） | ぶいまと！データ速報」
+- `/birthdays` の見出し: 追加 h2 1 月 誕生日: 270 人 / h2 2 月 誕生日: 348 人 / h2 7 月 誕生日: 371 人 / h2 8 月 誕生日: 332 人 削除 h2 1 月 誕生日: 269 人 / h2 2 月 誕生日: 347 人 / h2 7 月 誕生日: 369 人 / h2 8 月 誕生日: 331 人
+- `/ranking/youtube/followers` の title: 「YouTube登録者数ランキングTOP1000（2026/12/21時点） | ぶいまと！データ速報」→「YouTube登録者数ランキングTOP1000（2026/12/28時点） | ぶいまと！データ速報」
+- `/ranking/youtube/totalViews` の title: 「YouTube総再生数ランキングTOP1000（2026/12/21時点） | ぶいまと！データ速報」→「YouTube総再生数ランキングTOP1000（2026/12/28時点） | ぶいまと！データ速報」
+- `/ranking/twitch/followers` の title: 「Twitchフォロワー数ランキングTOP1000（2026/12/21時点） | ぶいまと！データ速報」→「Twitchフォロワー数ランキングTOP1000（2026/12/28時点） | ぶいまと！データ速報」
 
 ## サイトの構成（sitemap）
 
-合計 5445 URL
+合計 5470 URL
 
-- `/vtuber/*`: 5221
+- `/vtuber/*`: 5246
 - `/group/*`: 182
 - `/articles/*`: 19
 - `/ranking/youtube/*`: 10
@@ -50,7 +51,7 @@
 
 ## ページごとの構造
 
-### `/`（HTTP 200・本文 約1625字）
+### `/`（HTTP 200・本文 約1620字）
 
 - title: ぶいまと！データ速報 | VTuberの登録者数・再生数ランキング
 - description: VTuberの登録者数・再生数・伸び（週間／月間）などを、ランキングとグラフで見やすく確認できる『ぶいまと！データ速報』のトップページです。
@@ -65,13 +66,13 @@
 - 見出し: h1 ランキングから見つける / h2 YouTube 登録者数 / h2 YouTube 再生数 / h2 Twitch フォロワー / h2 登録者規模で絞り込む / h2 過去のランキングを振り返る
 - 内部リンク先: /ranking/youtube/*×15, /ranking/twitch/*×6, /×5, /ranking×3, /login-features×2, /ranking/history×2, /articles×2, /groups×1, /birthdays×1, /terms×1, /privacy×1
 
-### `/birthdays`（HTTP 200・本文 約22955字）
+### `/birthdays`（HTTP 200・本文 約22980字）
 
 - title: 誕生日カレンダー | ぶいまと！データ速報
 - description: VTuberの誕生日をカレンダー形式で一覧できます。推しの誕生日チェックにどうぞ。
 - 構造化データ: CollectionPage, BreadcrumbList, ListItem
-- 見出し: h1 VTuber誕生日カレンダー / h2 1 月 誕生日: 269 人 / h2 2 月 誕生日: 347 人 / h2 3 月 誕生日: 351 人 / h2 4 月 誕生日: 306 人 / h2 5 月 誕生日: 287 人 / h2 6 月 誕生日: 333 人 / h2 7 月 誕生日: 369 人 / h2 8 月 誕生日: 331 人 / h2 9 月 誕生日: 320 人 / h2 10 月 誕生日: 324 人 / h2 11 月 誕生日: 370 人 / h2 12 月 誕生日: 268 人
-- 内部リンク先: /vtuber/*×3875, /×4, /birthdays×2, /ranking×2, /ranking/youtube/*×2, /articles×2, /login-features×1, /ranking/twitch/*×1, /ranking/history×1, /groups×1, /terms×1, /privacy×1
+- 見出し: h1 VTuber誕生日カレンダー / h2 1 月 誕生日: 270 人 / h2 2 月 誕生日: 348 人 / h2 3 月 誕生日: 351 人 / h2 4 月 誕生日: 306 人 / h2 5 月 誕生日: 287 人 / h2 6 月 誕生日: 333 人 / h2 7 月 誕生日: 371 人 / h2 8 月 誕生日: 332 人 / h2 9 月 誕生日: 320 人 / h2 10 月 誕生日: 324 人 / h2 11 月 誕生日: 370 人 / h2 12 月 誕生日: 268 人
+- 内部リンク先: /vtuber/*×3880, /×4, /birthdays×2, /ranking×2, /ranking/youtube/*×2, /articles×2, /login-features×1, /ranking/twitch/*×1, /ranking/history×1, /groups×1, /terms×1, /privacy×1
 
 ### `/articles`（HTTP 200・本文 約2688字）
 
@@ -95,31 +96,31 @@
 - 見出し: h1 ログインでできること / h2 いまの人気と伸びを知る / h2 過去の記録を振り返る / h2 3つのサイトを、ひとつのアカウントで。 / h2 よくある質問
 - 内部リンク先: /×5, /ranking×3, /login-features×2, /ranking/youtube/*×2, /ranking/history×2, /articles×2, /ranking/twitch/*×1, /groups×1, /birthdays×1, /auth×1, /terms×1, /privacy×1
 
-### `/ranking/youtube/followers`（HTTP 200・本文 約21686字）
+### `/ranking/youtube/followers`（HTTP 200・本文 約21693字）
 
-- title: YouTube登録者数ランキングTOP1000（2026/12/21時点） | ぶいまと！データ速報
-- description: 最新YouTube登録者数ランキングTOP1000を（2026/12/21時点）掲載しています。VTuberの推移データもあわせてチェックできます。
+- title: YouTube登録者数ランキングTOP1000（2026/12/28時点） | ぶいまと！データ速報
+- description: 最新YouTube登録者数ランキングTOP1000を（2026/12/28時点）掲載しています。VTuberの推移データもあわせてチェックできます。
 - 構造化データ: CollectionPage, BreadcrumbList, ListItem
 - 見出し: h1 YouTube 登録者数 ランキング TOP1000
 - 内部リンク先: /vtuber/*×1000, /ranking/youtube/*×5, /×4, /ranking×3, /login-features×2, /ranking/twitch/*×2, /ranking/history×2, /articles×2, /groups×1, /birthdays×1, /terms×1, /privacy×1
 
-### `/ranking/youtube/totalViews`（HTTP 200・本文 約23788字）
+### `/ranking/youtube/totalViews`（HTTP 200・本文 約23791字）
 
-- title: YouTube総再生数ランキングTOP1000（2026/12/21時点） | ぶいまと！データ速報
-- description: 最新YouTube総再生数ランキングTOP1000を（2026/12/21時点）掲載しています。VTuberの推移データもあわせてチェックできます。
+- title: YouTube総再生数ランキングTOP1000（2026/12/28時点） | ぶいまと！データ速報
+- description: 最新YouTube総再生数ランキングTOP1000を（2026/12/28時点）掲載しています。VTuberの推移データもあわせてチェックできます。
 - 構造化データ: CollectionPage, BreadcrumbList, ListItem
 - 見出し: h1 YouTube 総再生回数 ランキング TOP1000
 - 内部リンク先: /vtuber/*×1000, /ranking/youtube/*×5, /×4, /ranking×3, /login-features×2, /ranking/twitch/*×2, /ranking/history×2, /articles×2, /groups×1, /birthdays×1, /terms×1, /privacy×1
 
-### `/ranking/youtube/weeklyFollowerGrowth`（HTTP 200・本文 約20169字）
+### `/ranking/youtube/weeklyFollowerGrowth`（HTTP 200・本文 約20201字）
 
-- title: 週間YouTube登録者増加数ランキングTOP1000（2026年12月14日～2026年12月20日） | ぶいまと！データ速報
-- description: 週間YouTube登録者増加数ランキングTOP1000を（2026年12月14日～2026年12月20日）掲載しています。VTuberの推移データもあわせてチェックできます。
+- title: 週間YouTube登録者増加数ランキングTOP1000（2026年12月21日～2026年12月27日） | ぶいまと！データ速報
+- description: 週間YouTube登録者増加数ランキングTOP1000を（2026年12月21日～2026年12月27日）掲載しています。VTuberの推移データもあわせてチェックできます。
 - 構造化データ: CollectionPage, BreadcrumbList, ListItem
 - 見出し: h1 YouTube 週間登録者増加数 ランキング TOP1000
 - 内部リンク先: /vtuber/*×1000, /ranking/youtube/*×5, /×4, /ranking×3, /login-features×2, /ranking/twitch/*×2, /ranking/history×2, /articles×2, /groups×1, /birthdays×1, /terms×1, /privacy×1
 
-### `/ranking/youtube/monthlyFollowerGrowth`（HTTP 200・本文 約20584字）
+### `/ranking/youtube/monthlyFollowerGrowth`（HTTP 200・本文 約20583字）
 
 - title: 月間YouTube登録者増加数ランキングTOP1000（2026年11月度） | ぶいまと！データ速報
 - description: 月間YouTube登録者増加数ランキングTOP1000を（2026年11月度）掲載しています。VTuberの推移データもあわせてチェックできます。
@@ -127,15 +128,15 @@
 - 見出し: h1 YouTube 月間登録者増加数 ランキング TOP1000
 - 内部リンク先: /vtuber/*×1000, /ranking/youtube/*×5, /×4, /ranking×3, /login-features×2, /ranking/twitch/*×2, /ranking/history×2, /articles×2, /groups×1, /birthdays×1, /terms×1, /privacy×1
 
-### `/ranking/youtube/weeklyViewGrowth`（HTTP 200・本文 約22498字）
+### `/ranking/youtube/weeklyViewGrowth`（HTTP 200・本文 約22570字）
 
-- title: 週間YouTube再生数増加ランキングTOP1000（2026年12月14日～2026年12月20日） | ぶいまと！データ速報
-- description: 週間YouTube再生数増加ランキングTOP1000を（2026年12月14日～2026年12月20日）掲載しています。VTuberの推移データもあわせてチェックできます。
+- title: 週間YouTube再生数増加ランキングTOP1000（2026年12月21日～2026年12月27日） | ぶいまと！データ速報
+- description: 週間YouTube再生数増加ランキングTOP1000を（2026年12月21日～2026年12月27日）掲載しています。VTuberの推移データもあわせてチェックできます。
 - 構造化データ: CollectionPage, BreadcrumbList, ListItem
 - 見出し: h1 YouTube 週間再生数増加 ランキング TOP1000
 - 内部リンク先: /vtuber/*×1000, /ranking/youtube/*×5, /×4, /ranking×3, /login-features×2, /ranking/twitch/*×2, /ranking/history×2, /articles×2, /groups×1, /birthdays×1, /terms×1, /privacy×1
 
-### `/ranking/youtube/monthlyViewGrowth`（HTTP 200・本文 約23090字）
+### `/ranking/youtube/monthlyViewGrowth`（HTTP 200・本文 約23092字）
 
 - title: 月間YouTube再生数増加ランキングTOP1000（2026年11月度） | ぶいまと！データ速報
 - description: 月間YouTube再生数増加ランキングTOP1000を（2026年11月度）掲載しています。VTuberの推移データもあわせてチェックできます。
@@ -143,15 +144,15 @@
 - 見出し: h1 YouTube 月間再生数増加 ランキング TOP1000
 - 内部リンク先: /vtuber/*×1000, /ranking/youtube/*×5, /×4, /ranking×3, /login-features×2, /ranking/twitch/*×2, /ranking/history×2, /articles×2, /groups×1, /birthdays×1, /terms×1, /privacy×1
 
-### `/ranking/youtube/weeklyGrowthRate`（HTTP 200・本文 約20900字）
+### `/ranking/youtube/weeklyGrowthRate`（HTTP 200・本文 約20890字）
 
-- title: 週間YouTube登録者増加率ランキングTOP1000（2026年12月14日～2026年12月20日） | ぶいまと！データ速報
-- description: 週間YouTube登録者増加率ランキングTOP1000を（2026年12月14日～2026年12月20日）掲載しています。VTuberの推移データもあわせてチェックできます。
+- title: 週間YouTube登録者増加率ランキングTOP1000（2026年12月21日～2026年12月27日） | ぶいまと！データ速報
+- description: 週間YouTube登録者増加率ランキングTOP1000を（2026年12月21日～2026年12月27日）掲載しています。VTuberの推移データもあわせてチェックできます。
 - 構造化データ: CollectionPage, BreadcrumbList, ListItem
 - 見出し: h1 YouTube 週間登録者伸び率 ランキング TOP1000
 - 内部リンク先: /vtuber/*×1000, /ranking/youtube/*×5, /×4, /ranking×3, /login-features×2, /ranking/twitch/*×2, /ranking/history×2, /articles×2, /groups×1, /birthdays×1, /terms×1, /privacy×1
 
-### `/ranking/youtube/monthlyGrowthRate`（HTTP 200・本文 約20849字）
+### `/ranking/youtube/monthlyGrowthRate`（HTTP 200・本文 約20842字）
 
 - title: 月間YouTube登録者増加率ランキングTOP1000（2026年11月度） | ぶいまと！データ速報
 - description: 月間YouTube登録者増加率ランキングTOP1000を（2026年11月度）掲載しています。VTuberの推移データもあわせてチェックできます。
@@ -159,15 +160,15 @@
 - 見出し: h1 YouTube 月間登録者伸び率 ランキング TOP1000
 - 内部リンク先: /vtuber/*×1000, /ranking/youtube/*×5, /×4, /ranking×3, /login-features×2, /ranking/twitch/*×2, /ranking/history×2, /articles×2, /groups×1, /birthdays×1, /terms×1, /privacy×1
 
-### `/ranking/youtube/weeklyViewGrowthRate`（HTTP 200・本文 約23826字）
+### `/ranking/youtube/weeklyViewGrowthRate`（HTTP 200・本文 約23887字）
 
-- title: 週間YouTube再生率ランキングTOP1000（2026年12月14日～2026年12月20日） | ぶいまと！データ速報
-- description: 週間YouTube再生率ランキングTOP1000を（2026年12月14日～2026年12月20日）掲載しています。VTuberの推移データもあわせてチェックできます。
+- title: 週間YouTube再生率ランキングTOP1000（2026年12月21日～2026年12月27日） | ぶいまと！データ速報
+- description: 週間YouTube再生率ランキングTOP1000を（2026年12月21日～2026年12月27日）掲載しています。VTuberの推移データもあわせてチェックできます。
 - 構造化データ: CollectionPage, BreadcrumbList, ListItem
 - 見出し: h1 YouTube 週間再生率 ランキング TOP1000
 - 内部リンク先: /vtuber/*×1000, /ranking/youtube/*×5, /×4, /ranking×3, /login-features×2, /ranking/twitch/*×2, /ranking/history×2, /articles×2, /groups×1, /birthdays×1, /terms×1, /privacy×1
 
-### `/ranking/youtube/monthlyViewGrowthRate`（HTTP 200・本文 約24275字）
+### `/ranking/youtube/monthlyViewGrowthRate`（HTTP 200・本文 約24250字）
 
 - title: 月間YouTube再生率ランキングTOP1000（2026年11月度） | ぶいまと！データ速報
 - description: 月間YouTube再生率ランキングTOP1000を（2026年11月度）掲載しています。VTuberの推移データもあわせてチェックできます。
@@ -177,43 +178,43 @@
 
 ### `/ranking/twitch/followers`（HTTP 200・本文 約21940字）
 
-- title: Twitchフォロワー数ランキングTOP1000（2026/12/21時点） | ぶいまと！データ速報
-- description: 最新Twitchフォロワー数ランキングTOP1000を（2026/12/21時点）掲載しています。VTuberの推移データもあわせてチェックできます。
+- title: Twitchフォロワー数ランキングTOP1000（2026/12/28時点） | ぶいまと！データ速報
+- description: 最新Twitchフォロワー数ランキングTOP1000を（2026/12/28時点）掲載しています。VTuberの推移データもあわせてチェックできます。
 - 構造化データ: CollectionPage, BreadcrumbList, ListItem
 - 見出し: h1 Twitch フォロワー数 ランキング TOP1000
 - 内部リンク先: /vtuber/*×1000, /×4, /ranking/youtube/*×4, /ranking/twitch/*×3, /ranking×3, /login-features×2, /ranking/history×2, /articles×2, /groups×1, /birthdays×1, /terms×1, /privacy×1
 
-### `/ranking/twitch/weeklyFollowerGrowth`（HTTP 200・本文 約15605字）
+### `/ranking/twitch/weeklyFollowerGrowth`（HTTP 200・本文 約16314字）
 
-- title: 週間Twitchフォロワー増加数ランキングTOP1000（2026年12月14日～2026年12月20日） | ぶいまと！データ速報
-- description: 週間Twitchフォロワー増加数ランキングTOP1000を（2026年12月14日～2026年12月20日）掲載しています。VTuberの推移データもあわせてチェックできます。
+- title: 週間Twitchフォロワー増加数ランキングTOP1000（2026年12月21日～2026年12月27日） | ぶいまと！データ速報
+- description: 週間Twitchフォロワー増加数ランキングTOP1000を（2026年12月21日～2026年12月27日）掲載しています。VTuberの推移データもあわせてチェックできます。
 - 構造化データ: CollectionPage, BreadcrumbList, ListItem
 - 見出し: h1 Twitch 週間フォロワー増加数 ランキング TOP1000
-- 内部リンク先: /vtuber/*×831, /×4, /ranking/youtube/*×4, /ranking/twitch/*×3, /ranking×3, /login-features×2, /ranking/history×2, /articles×2, /groups×1, /birthdays×1, /terms×1, /privacy×1
+- 内部リンク先: /vtuber/*×867, /×4, /ranking/youtube/*×4, /ranking/twitch/*×3, /ranking×3, /login-features×2, /ranking/history×2, /articles×2, /groups×1, /birthdays×1, /terms×1, /privacy×1
 
-### `/ranking/twitch/monthlyFollowerGrowth`（HTTP 200・本文 約18666字）
+### `/ranking/twitch/monthlyFollowerGrowth`（HTTP 200・本文 約18593字）
 
 - title: 月間Twitchフォロワー増加数ランキングTOP1000（2026年11月度） | ぶいまと！データ速報
 - description: 月間Twitchフォロワー増加数ランキングTOP1000を（2026年11月度）掲載しています。VTuberの推移データもあわせてチェックできます。
 - 構造化データ: CollectionPage, BreadcrumbList, ListItem
 - 見出し: h1 Twitch 月間フォロワー増加数 ランキング TOP1000
-- 内部リンク先: /vtuber/*×980, /×4, /ranking/youtube/*×4, /ranking/twitch/*×3, /ranking×3, /login-features×2, /ranking/history×2, /articles×2, /groups×1, /birthdays×1, /terms×1, /privacy×1
+- 内部リンク先: /vtuber/*×976, /×4, /ranking/youtube/*×4, /ranking/twitch/*×3, /ranking×3, /login-features×2, /ranking/history×2, /articles×2, /groups×1, /birthdays×1, /terms×1, /privacy×1
 
-### `/ranking/twitch/weeklyGrowthRate`（HTTP 200・本文 約7748字）
+### `/ranking/twitch/weeklyGrowthRate`（HTTP 200・本文 約8652字）
 
-- title: 週間Twitchフォロワー増加率ランキングTOP1000（2026年12月14日～2026年12月20日） | ぶいまと！データ速報
-- description: 週間Twitchフォロワー増加率ランキングTOP1000を（2026年12月14日～2026年12月20日）掲載しています。VTuberの推移データもあわせてチェックできます。
+- title: 週間Twitchフォロワー増加率ランキングTOP1000（2026年12月21日～2026年12月27日） | ぶいまと！データ速報
+- description: 週間Twitchフォロワー増加率ランキングTOP1000を（2026年12月21日～2026年12月27日）掲載しています。VTuberの推移データもあわせてチェックできます。
 - 構造化データ: CollectionPage, BreadcrumbList, ListItem
 - 見出し: h1 Twitch 週間フォロワー伸び率 ランキング TOP1000
-- 内部リンク先: /vtuber/*×347, /×4, /ranking/youtube/*×4, /ranking/twitch/*×3, /ranking×3, /login-features×2, /ranking/history×2, /articles×2, /groups×1, /birthdays×1, /terms×1, /privacy×1
+- 内部リンク先: /vtuber/*×392, /×4, /ranking/youtube/*×4, /ranking/twitch/*×3, /ranking×3, /login-features×2, /ranking/history×2, /articles×2, /groups×1, /birthdays×1, /terms×1, /privacy×1
 
-### `/ranking/twitch/monthlyGrowthRate`（HTTP 200・本文 約8784字）
+### `/ranking/twitch/monthlyGrowthRate`（HTTP 200・本文 約8722字）
 
 - title: 月間Twitchフォロワー増加率ランキングTOP1000（2026年11月度） | ぶいまと！データ速報
 - description: 月間Twitchフォロワー増加率ランキングTOP1000を（2026年11月度）掲載しています。VTuberの推移データもあわせてチェックできます。
 - 構造化データ: CollectionPage, BreadcrumbList, ListItem
 - 見出し: h1 Twitch 月間フォロワー伸び率 ランキング TOP1000
-- 内部リンク先: /vtuber/*×398, /×4, /ranking/youtube/*×4, /ranking/twitch/*×3, /ranking×3, /login-features×2, /ranking/history×2, /articles×2, /groups×1, /birthdays×1, /terms×1, /privacy×1
+- 内部リンク先: /vtuber/*×395, /×4, /ranking/youtube/*×4, /ranking/twitch/*×3, /ranking×3, /login-features×2, /ranking/history×2, /articles×2, /groups×1, /birthdays×1, /terms×1, /privacy×1
 
 ### `/articles/17_indie_vs_agency`（HTTP 200・本文 約5175字）
 
@@ -231,15 +232,15 @@
 - 見出し: h1 2025年6月に開催したMadTown GTAで伸びたVTuberとその後の伸び / h2 MadTown GTAが特別だった理由 / h2 イベント中に伸びやすかったVTuber像 / h2 伸びが残る人と残らない人の差 / h2 MadTown後の通常配信が重要だった / h2 2025年の大型企画として見た意味 / h2 MadTownで印象を残したVTuberの具体例 / h2 まとめ / h2 MadTown GTA後の伸びも複数視点で読む / h2 目次 / h2 この記事でわかること / h2 関連記事 / h2 参考にした公開情報
 - 内部リンク先: /articles/*×18, /×4, /articles×3, /ranking×2, /ranking/youtube/*×2, /login-features×1, /ranking/twitch/*×1, /ranking/history×1, /groups×1, /birthdays×1, /terms×1, /privacy×1
 
-### `/articles/weekly-ranking-data-guide`（HTTP 200・本文 約1815字）
+### `/articles/weekly-ranking-data-guide`（HTTP 200・本文 約1814字）
 
 - title: VTuber週間ランキングの読み方：増加数と伸び率を実データで比較 | ぶいまと！データ速報
 - description: ぶいまと！の公開データを使い、週間登録者増加数と伸び率の違いを上位5人の比較で確かめます。集計対象、3,000人の条件、順位からわかることを説明します。
 - 構造化データ: Article, Organization, ImageObject, WebPage, BreadcrumbList, ListItem
-- 見出し: h1 VTuber週間ランキングの読み方：増加数と伸び率を実データで比較 / h2 増加数と伸び率を分けて読む / h2 最新データで比較する / h2 目次 / h2 この記事でわかること / h2 参考にした公開情報 / h2 最新データで比較する：2026年12月14日～2026年12月20日 / h3 増加した人数の上位5人 / h3 増加割合の上位5人
+- 見出し: h1 VTuber週間ランキングの読み方：増加数と伸び率を実データで比較 / h2 増加数と伸び率を分けて読む / h2 最新データで比較する / h2 目次 / h2 この記事でわかること / h2 参考にした公開情報 / h2 最新データで比較する：2026年12月21日～2026年12月27日 / h3 増加した人数の上位5人 / h3 増加割合の上位5人
 - 内部リンク先: /vtuber/*×10, /ranking/youtube/*×6, /×4, /articles×3, /ranking×2, /articles/*×1, /login-features×1, /ranking/twitch/*×1, /ranking/history×1, /groups×1, /birthdays×1, /terms×1
 
-### `/vtuber/57ntt5nobq3f47ss72cmcu1z`（HTTP 200・本文 約1048字）
+### `/vtuber/57ntt5nobq3f47ss72cmcu1z`（HTTP 200・本文 約1045字）
 
 - title: 1106(ひとり)のデータ | ぶいまと！データ速報
 - description: 1106(ひとり)のYouTube登録者数・YouTube再生数を掲載しています。推移グラフは取得できた期間のデータを表示し、未取得の値は「—」で示します。
