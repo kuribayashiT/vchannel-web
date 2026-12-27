@@ -1,10 +1,8 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-RF-20261226-2. ページ最終更新日と出典をガイド・月報に明示**
+- **タスク**: **REVERT-1. 日付ページを検索に見せる人数のしきい値を 10 人から 3 人に戻す**
 - **変更したファイル**:
-  - `components/DataSourceNote.tsx`
-  - `app/guide/[slug]/page.tsx`
-  - `app/reports/[month]/page.tsx`
-- **仕様書の追記**: `### 6.2 AdSense 審査対応の方針（2026-11-17 策定）`
-- **改善内容**: ガイド記事ページの見出し直下に「最終更新: YYYY年M月D日」を追加しました。日付は更新日があればそれを使い、無ければ公開日を使い、日付が不正なら出しません。月報ページにも同様の表示を追加しました。月報の日付は集計の最終日（無ければ月初）です。
-ガイド記事と月報ページの本文末尾に、`DataSourceNote` を再利用した「データの出どころ」の小さな枠を追加しました。枠の末尾から `/editorial-policy` の編集方針へリンクしています。`DataSourceNote` には `variant="source"` と日付整形関数 `formatUpdatedAt` の export を足しました。
-Article 構造化データの `dateModified` は、表示している最終更新日と同じ値にそろえました。
+  - `lib/seo-index.ts`
+- **仕様書の追記**: `### 6.1 SEO / AIO 方針（2026-11-09 策定）`
+- **改善内容**: `lib/seo-index.ts` の `MIN_EVENT_COUNT_FOR_INDEX` を 10 から 3 に戻しました。ほかのコードは変えていません。`/events/[date]` の noindex 判定と sitemap は `isIndexableEventCount` 経由でこの値に従います。
+`FRONTEND_SPEC.md` には SPEC ブロックで、3 人に戻した旨の 1 行を追記します。既存行の「10 人」は書き換えられないため、追記で読み替えを明記しています。
+`npx tsc --noEmit` と `npm run build` は実行していません。`/events/11-25`・`/events/10-03` の noindex と sitemap の件数（300 前後）も未確認です。

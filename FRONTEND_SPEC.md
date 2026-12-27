@@ -861,6 +861,8 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - 事務所名が `個人` のとき、画面表示（h1・title・description・パンくず・要約文・JSON-LD・「ほかの事務所」リンク・`/office` の一覧）は `個人勢` にする。title は `個人勢VTuberの登録者数ランキング（N人）`、h1 は `個人勢VTuber一覧・登録者数ランキング`。データの `office` の値と URL（`/office/personal`）は変えない。ほかの事務所の title・h1 は従来どおり。
   - 表示名の変換は `lib/office-data.ts` の `officeDisplayName(name)`（`個人` → `個人勢`）に一本化し、`/office` と `/office/[officeKey]` の両方から使う。`PERSONAL_OFFICE_NAME` も同ファイルから export する。
 - **AI-RF-20261226-1 実装済み（/debut・/milestones の関連ページ導線）**: `app/debut/page.tsx` と `app/milestones/page.tsx` の本文末尾（`DataSourceNote` の直前）に h2 `関連ページ` と、1 行の説明文付きの `next/link` の `<Link>` を 4 件置いた。`/debut` は もうすぐ節目の登録者数(`/milestones`)・事務所から探す(`/office`)・誕生日・記念日カレンダー(`/events`)・VTuber一覧(`/vtuber`)、`/milestones` は デビュー年別VTuber一覧(`/debut`)・登録者数ランキング(`/ranking`)・事務所から探す(`/office`)・VTuber一覧(`/vtuber`) の順。データ取得に失敗した場合や 0 件の場合も表示する。トップの「データから探す」欄（AI-RF-20261225-1）に `/debut` と `/milestones` へのリンクが既にあるため、`app/page.tsx` は変更していない。新しいページ・データ取得は追加していない。
+- **REVERT-1 実装済み**: `lib/seo-index.ts` の `MIN_EVENT_COUNT_FOR_INDEX` を 10 から 3 に戻した。QUAL-6 および本節にある「10 人以上」はすべて「3 人以上」に読み替える（QUAL-2 の記述が現行）。`/events/[date]` の noindex 判定と `/sitemap.xml` の日付ページは `isIndexableEventCount` に従うため、3 人以上の日だけを index・sitemap に載せる（sitemap の `/events/{MM-DD}` は 300 前後に戻る。`/events/11-25`・`/events/10-03` に noindex は付かない）。
+- 2026-12-26: 検索の表示実績があったため 3 人に戻した。
 
 ### 6.2 画面遷移の体感速度（2026-11-14 策定）
 
