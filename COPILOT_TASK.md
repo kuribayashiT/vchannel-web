@@ -45,7 +45,7 @@
     - `app/sitemap.ts` の `officeEntries` も同じ関数で 10 人未満の事務所を外す。人数の取得で新しい fetch を増やさない（`getOffices()` の結果に人数がなければ、同じキャッシュ済みデータから数える）。
   - **完了条件**: `npx tsc --noEmit` と `npm run build` が通る。sitemap の `/office/*` が減り、ホロライブ・にじさんじ・個人勢のページは index のまま。
 
-- [ ] **PRUNE-3. ガイド記事の frontmatter に `noindex: true` を書けるようにする**
+- [x] **PRUNE-3. ガイド記事の frontmatter に `noindex: true` を書けるようにする**
   - **対象ファイル**:
     `lib/guide.ts`
     `app/guide/[slug]/page.tsx`

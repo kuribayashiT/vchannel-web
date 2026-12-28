@@ -22,6 +22,8 @@ export type Guide = {
   updatedAt?: string;
   category: GuideCategory;
   relatedVtubers?: string[];
+  /** frontmatter の `noindex: true` のときだけ true（検索に見せない記事） */
+  noindex?: boolean;
   html: string;
   headings: GuideHeading[];
 };
@@ -165,6 +167,8 @@ function parseGuide(filename: string): Guide {
   };
   if (data.updatedAt) guide.updatedAt = data.updatedAt;
   if (data.relatedVtubers) guide.relatedVtubers = data.relatedVtubers;
+  // noindex は真偽値 true のときだけ有効。それ以外の値は無視する
+  if (data.noindex === true) guide.noindex = true;
   return guide;
 }
 

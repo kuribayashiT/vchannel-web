@@ -55,12 +55,14 @@ function monthEntries(): MetadataRoute.Sitemap {
 }
 
 function guideEntries(): MetadataRoute.Sitemap {
-  return getAllGuides().map((guide) => ({
-    url: `${SITE_URL}/guide/${guide.slug}`,
-    changeFrequency: "monthly",
-    priority: 0.5,
-    lastModified: guide.updatedAt ?? guide.publishedAt,
-  }));
+  return getAllGuides()
+    .filter((guide) => guide.noindex !== true)
+    .map((guide) => ({
+      url: `${SITE_URL}/guide/${guide.slug}`,
+      changeFrequency: "monthly",
+      priority: 0.5,
+      lastModified: guide.updatedAt ?? guide.publishedAt,
+    }));
 }
 
 async function reportEntries(): Promise<MetadataRoute.Sitemap> {

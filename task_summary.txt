@@ -1,11 +1,10 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-BM-20261228-1. ガイドの「週刊特集」を一覧から探しやすくする**
+- **タスク**: **PRUNE-3. ガイド記事の frontmatter に `noindex: true` を書けるようにする**
 - **変更したファイル**:
   - `lib/guide.ts`
-  - `app/guide/page.tsx`
   - `app/guide/[slug]/page.tsx`
-- **仕様書の追記**: `### 5.13 読みもの（特集・月間レポート）への導線（2026-11-21 追加）`
-- **改善内容**: /guide に「まず読みたい注目ガイド」（3件のカード）、「もっと読む」、「週刊特集」（新しい順で最大8件、日付と1行要約付き）を追加しました。
-ガイド詳細の末尾にある「関連記事」を「関連ガイド」に置き換え、同じ週刊特集の種類を優先して最大4件、足りなければ新しい順で補うようにしました。
-並び順とおすすめの判定は `lib/guide.ts` の関数にまとめ、リンクはすべて next/link です。metadata（canonical・noindex）は変えていません。
-`npx tsc --noEmit` と `npm run build` は実行していません。
+  - `app/sitemap.ts`
+- **仕様書の追記**: `### 6.2 AdSense 審査対応の方針（2026-11-17 策定）`
+- **改善内容**: ガイド記事の frontmatter に `noindex: true` を書けるようにしました。`Guide` 型に `noindex?: boolean` を追加し、`true` のときだけ反映します（それ以外の値は無視）。
+`generateMetadata` は noindex の記事に `robots: { index: false, follow: true }` を返します。
+`app/sitemap.ts` のガイド出力から noindex の記事を除外しました（`/guide` 一覧と関連記事には従来どおり表示）。
