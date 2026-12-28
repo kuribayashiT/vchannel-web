@@ -6,7 +6,11 @@ import { getCachedSortedEventsMapByDateSlug } from "@/lib/events-data";
 import { getAllGuides } from "@/lib/guide";
 import { getOffices } from "@/lib/office-data";
 import { getCurrentReportContext, getReportMonths } from "@/lib/reports";
-import { getIndexableVTuberIds, isIndexableEventCount } from "@/lib/seo-index";
+import {
+  getIndexableVTuberIds,
+  isIndexableEventCount,
+  isIndexableOfficeMemberCount,
+} from "@/lib/seo-index";
 import { loadVTuberIndex } from "@/lib/server-data";
 import { SITE_URL } from "@/lib/site";
 
@@ -73,11 +77,13 @@ async function reportEntries(): Promise<MetadataRoute.Sitemap> {
 async function officeEntries(): Promise<MetadataRoute.Sitemap> {
   try {
     const offices = await getOffices();
-    return offices.map((office) => ({
-      url: `${SITE_URL}/office/${office.officeKey}`,
-      changeFrequency: "daily" as const,
-      priority: 0.6,
-    }));
+    return offices
+      .filter((office) => isIndexableOfficeMemberCount(office.members.length))
+      .map((office) => ({
+        url: `${SITE_URL}/office/${office.officeKey}`,
+        changeFrequency: "daily" as const,
+        priority: 0.6,
+      }));
   } catch {
     return [];
   }

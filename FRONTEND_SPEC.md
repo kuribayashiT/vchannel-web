@@ -841,9 +841,10 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - 表示名（title・description・h1・JSON-LD の名前）は `lib/vtuberName.ts` の `displayVtuberName` で作る。ページ側に同名の関数を持たず、必ず import して使う。
 - **`/news` は noindex（2026-12-01）**: `/news` は外部記事のリンク集のため、`app/news/page.tsx` の `metadata` に `robots: { index: false, follow: true }` を設定する（`title` と `alternates.canonical` は残す）。`/sitemap.xml` の静的ページと `/llms.txt` の主要ページからは外す。ナビ・トップなどの `/news` への内部リンクは残す。`app/robots.ts` では `/news` を Disallow にしない（noindex を Google に読ませるため）。
 - **検索に見せるページの絞り込み（P0-QUALITY・2026-12-05）**: テンプレートの薄いページが sitemap の 98% を占め、検索の表示がほぼ 0 になったため、検索に見せるページを絞る。判定は `lib/seo-index.ts` にまとめる。ページ自体は消さず、noindex は `{ index: false, follow: true }` にする。
-  - VTuber 詳細: 公式チャンネルを除いた登録者数の上位 `INDEXABLE_VTUBER_LIMIT`（300）人と `ALWAYS_INDEX_CHANNEL_IDS` だけを index・sitemap に載せる。判定の取得に失敗したときは noindex にしない。バックエンドの自動登録で人数が増えても、検索に見せる数は増やさない。
-  - 誕生日・記念日（`/events/MM-DD`）: その日の人数が `MIN_EVENT_COUNT_FOR_INDEX`（3）人以上の日だけを index・sitemap に載せる。
+  - VTuber 詳細: 公式チャンネルを除いた登録者数の上位 `INDEXABLE_VTUBER_LIMIT`（100）人と `ALWAYS_INDEX_CHANNEL_IDS` だけを index・sitemap に載せる。判定の取得に失敗したときは noindex にしない。バックエンドの自動登録で人数が増えても、検索に見せる数は増やさない。
+  - 誕生日・記念日（`/events/MM-DD`）: 日付ページは検索に出さない。`MIN_EVENT_COUNT_FOR_INDEX = Number.POSITIVE_INFINITY` にして、`/events/[date]` は常に `noindex,follow`、sitemap にも載せない。
   - 月ごとの一覧（`/events/month/1`〜`12`）: 月の誕生日・周年をまとめたページで、こちらを検索の入口にする。
+  - 事務所ページ（`/office/{officeKey}`）: 公式チャンネルを除く所属人数が `MIN_OFFICE_MEMBERS_FOR_INDEX`（10）人以上のページだけを index・sitemap に載せる。10 人未満のページは表示は残し、`noindex,follow` にする。
   - 共有画像（`/vtuber/*/opengraph-image`）: `robots.txt` の Googlebot 専用グループで Disallow（Googlebot は `*` のグループを読まないので、共通の Disallow も同じグループに含める）。X などの共有カードには影響しない。
   - VTuber 詳細の「最新動画」欄は、動画データがないときは見出しごと出さない。動画データがあるときは、要約文の下に「直近30日間の動画・配信の本数と最新の 1 本」の段落をサーバーで描画する（`lib/vtuber-activity.ts`）。
 - **QUAL-1 実装済み**: `lib/seo-index.ts` に `INDEXABLE_VTUBER_LIMIT`（300）・`ALWAYS_INDEX_CHANNEL_IDS`（上位 300 人に入らなくても検索に見せるチャンネル。PM が Search Console の実績を見て追加する）・`getIndexableVTuberIds()`（`"use cache"` + `cacheLife("days")`。`officeFlg !== true` を登録者数の降順に並べた先頭 300 件と `ALWAYS_INDEX_CHANNEL_IDS` の Set）を置いた。`/vtuber/[channelId]` の `generateMetadata` は、この Set に含まれないとき `robots: { index: false, follow: true }` を加える（title・description・canonical・openGraph・twitter は残す）。取得に失敗したときは `robots` を付けない。`app/sitemap.ts` の VTuber 詳細は、この Set に含まれる channelId だけを載せる。ページ本文・リンク・一覧・ランキングは変えない。
@@ -875,6 +876,8 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 - **AI-RF-20261226-1 実装済み（/debut・/milestones の関連ページ導線）**: `app/debut/page.tsx` と `app/milestones/page.tsx` の本文末尾（`DataSourceNote` の直前）に h2 `関連ページ` と、1 行の説明文付きの `next/link` の `<Link>` を 4 件置いた。`/debut` は もうすぐ節目の登録者数(`/milestones`)・事務所から探す(`/office`)・誕生日・記念日カレンダー(`/events`)・VTuber一覧(`/vtuber`)、`/milestones` は デビュー年別VTuber一覧(`/debut`)・登録者数ランキング(`/ranking`)・事務所から探す(`/office`)・VTuber一覧(`/vtuber`) の順。データ取得に失敗した場合や 0 件の場合も表示する。トップの「データから探す」欄（AI-RF-20261225-1）に `/debut` と `/milestones` へのリンクが既にあるため、`app/page.tsx` は変更していない。新しいページ・データ取得は追加していない。
 - **REVERT-1 実装済み**: `lib/seo-index.ts` の `MIN_EVENT_COUNT_FOR_INDEX` を 10 から 3 に戻した。QUAL-6 および本節にある「10 人以上」はすべて「3 人以上」に読み替える（QUAL-2 の記述が現行）。`/events/[date]` の noindex 判定と `/sitemap.xml` の日付ページは `isIndexableEventCount` に従うため、3 人以上の日だけを index・sitemap に載せる（sitemap の `/events/{MM-DD}` は 300 前後に戻る。`/events/11-25`・`/events/10-03` に noindex は付かない）。
 - 2026-12-26: 検索の表示実績があったため 3 人に戻した。
+- **PRUNE-1 実装済み**: `lib/seo-index.ts` の `INDEXABLE_VTUBER_LIMIT` を 300 から 100 に変更し、`MIN_EVENT_COUNT_FOR_INDEX` を `Number.POSITIVE_INFINITY` にした。これにより `/vtuber/{channelId}` は上位 100 人中心になり、`/events/[date]` は常に `robots: { index: false, follow: true }`、`/sitemap.xml` の `/events/{MM-DD}` も 0 件になる。`/events/month/{month}` は引き続き index の入口として残す。
+- **PRUNE-2 実装済み**: `lib/seo-index.ts` に `MIN_OFFICE_MEMBERS_FOR_INDEX`（10）と `isIndexableOfficeMemberCount(count)` を追加した。`app/office/[officeKey]/page.tsx` の `generateMetadata` は表示人数（`office.members.length`、公式チャンネル除外）で判定し、10 人未満は `robots: { index: false, follow: true }` にする。`app/sitemap.ts` の事務所ページも同じ判定で 10 人未満を除外する。
 
 ### 6.2 画面遷移の体感速度（2026-11-14 策定）
 

@@ -10,6 +10,7 @@ import {
   type OfficeSummary,
 } from "@/lib/office-data";
 import { parseDebut } from "@/lib/profile-date";
+import { isIndexableOfficeMemberCount } from "@/lib/seo-index";
 import { SITE_URL } from "@/lib/site";
 import { smallAvatar } from "@/lib/url";
 import { displayVtuberName } from "@/lib/vtuberName";
@@ -103,6 +104,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     alternates: { canonical },
     openGraph: { title, description, url: canonical },
     twitter: { title, description },
+    robots: isIndexableOfficeMemberCount(office.members.length)
+      ? undefined
+      : { index: false, follow: true },
   };
 }
 
