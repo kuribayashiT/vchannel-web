@@ -3292,7 +3292,7 @@
     - 既存の検索・事務所一覧の動作が変わらない
     - npx tsc --noEmit と npm run build が通る
 
-- [ ] **AI-BM-20261228-1. ガイドの「週刊特集」を一覧から探しやすくする**
+- [x] **AI-BM-20261228-1. ガイドの「週刊特集」を一覧から探しやすくする**
   - **ねらい**: アクセス増
   - **背景**: 資料2のURL検査で /guide/weekly-rising-* や weekly-live-*、weekly-celebrations-* の多くが「URL is unknown to Google」。/guide と /guide/[slug] への導線が弱くクロール発見されていないと考えた。競合 data.vmato.jp は /articles に「まず読みたい注目記事」と「もっと読む」を分けて並べ、記事間リンクも多い（/articles/*×38）。Vちゃんねるに同様の導線を足す。
   - **対象ファイル**:

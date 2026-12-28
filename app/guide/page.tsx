@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideCard } from "@/components/GuideCard";
-import { GUIDE_CATEGORIES, getAllGuides } from "@/lib/guide";
+import { getGuideIndexSections, guideSortDate } from "@/lib/guide";
+import type { Guide } from "@/lib/guide";
 
 const PAGE_TITLE = "ガイド・特集";
 const PAGE_DESCRIPTION =
@@ -15,8 +16,28 @@ export const metadata: Metadata = {
   twitter: { title: PAGE_TITLE, description: PAGE_DESCRIPTION },
 };
 
+function WeeklyGuideCard({ guide }: { guide: Guide }) {
+  const date = guideSortDate(guide);
+  return (
+    <article className="rounded-xl border border-zinc-200 bg-white transition duration-150 hover:border-blue-400 touch-manipulation active:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:active:bg-zinc-800">
+      <Link
+        href={`/guide/${guide.slug}`}
+        className="block min-h-11 rounded-xl p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+      >
+        <p className="text-xs font-medium text-blue-700 dark:text-blue-300">
+          <time dateTime={date}>{date}</time>
+        </p>
+        <h4 className="mt-1 text-base font-bold">{guide.title}</h4>
+        <p className="mt-1 truncate text-sm text-zinc-600 dark:text-zinc-300">
+          {guide.description}
+        </p>
+      </Link>
+    </article>
+  );
+}
+
 export default function GuideIndexPage() {
-  const guides = getAllGuides();
+  const { featured, weekly, others } = getGuideIndexSections();
 
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-5 md:px-6 md:py-8">
@@ -44,29 +65,61 @@ export default function GuideIndexPage() {
         も掲載しています。
       </p>
 
-      <div className="space-y-8">
-        {GUIDE_CATEGORIES.map((category) => {
-          const categoryGuides = guides.filter(
-            (guide) => guide.category === category,
-          );
-          if (categoryGuides.length === 0) return null;
+      <div className="space-y-10">
+        {featured.length > 0 && (
+          <section aria-labelledby="guide-featured-title">
+            <h2 id="guide-featured-title" className="mb-3 text-lg font-bold">
+              まず読みたい注目ガイド
+            </h2>
+            <div className="grid gap-3 md:grid-cols-2">
+              {featured.map((guide) => (
+                <GuideCard key={guide.slug} guide={guide} />
+              ))}
+            </div>
+          </section>
+        )}
 
-          return (
-            <section key={category} aria-labelledby={`category-${category}`}>
-              <h2
-                id={`category-${category}`}
-                className="mb-3 text-lg font-bold"
-              >
-                {category}
-              </h2>
-              <div className="grid gap-3 md:grid-cols-2">
-                {categoryGuides.map((guide) => (
-                  <GuideCard key={guide.slug} guide={guide} />
-                ))}
-              </div>
-            </section>
-          );
-        })}
+        {(weekly.length > 0 || others.length > 0) && (
+          <section aria-labelledby="guide-more-title">
+            <h2 id="guide-more-title" className="mb-4 text-lg font-bold">
+              もっと読む
+            </h2>
+
+            <div className="space-y-8">
+              {weekly.length > 0 && (
+                <section aria-labelledby="guide-weekly-title">
+                  <h3
+                    id="guide-weekly-title"
+                    className="mb-3 text-base font-bold"
+                  >
+                    週刊特集
+                  </h3>
+                  <div className="grid gap-3 md:grid-cols-2">
+                    {weekly.map((guide) => (
+                      <WeeklyGuideCard key={guide.slug} guide={guide} />
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {others.length > 0 && (
+                <section aria-labelledby="guide-others-title">
+                  <h3
+                    id="guide-others-title"
+                    className="mb-3 text-base font-bold"
+                  >
+                    そのほかのガイド
+                  </h3>
+                  <div className="grid gap-3 md:grid-cols-2">
+                    {others.map((guide) => (
+                      <GuideCard key={guide.slug} guide={guide} />
+                    ))}
+                  </div>
+                </section>
+              )}
+            </div>
+          </section>
+        )}
       </div>
     </main>
   );

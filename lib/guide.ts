@@ -31,6 +31,21 @@ const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const RELATED_GUIDE_LIMIT = 3;
 
+/** /guide の「まず読みたい注目ガイド」に出す slug（この順） */
+export const FEATURED_GUIDE_SLUGS = [
+  "how-to-use",
+  "subscriber-ranking-guide",
+  "growth-ranking-guide",
+] as const;
+
+/** /guide の「週刊特集」に出す最大件数 */
+export const WEEKLY_GUIDE_LIMIT = 8;
+
+/** ガイド詳細の「関連ガイド」の最大件数 */
+export const RELATED_GUIDE_LINK_LIMIT = 4;
+
+export type WeeklyKind = "rising" | "live" | "celebrations";
+
 function isDate(value: unknown): value is string {
   if (typeof value !== "string" || !DATE_PATTERN.test(value)) return false;
   const date = new Date(`${value}T00:00:00.000Z`);
@@ -175,4 +190,79 @@ export function getRelatedGuides(slug: string): Guide[] {
   );
   const rest = others.filter((guide) => guide.category !== current.category);
   return [...sameCategory, ...rest].slice(0, RELATED_GUIDE_LIMIT);
+}
+
+/** 週刊特集（weekly-*）かどうか */
+export function isWeeklyGuide(slug: string): boolean {
+  return slug.startsWith("weekly-");
+}
+
+/** 週刊特集の種類（rising / live / celebrations）。該当しなければ null */
+export function getWeeklyKind(slug: string): WeeklyKind | null {
+  const match = /^weekly-(rising|live|celebrations)-/.exec(slug);
+  return match ? (match[1] as WeeklyKind) : null;
+}
+
+/** 並び順・表示に使う日付：更新日があればそれ、無ければ公開日 */
+export function guideSortDate(guide: Guide): string {
+  return guide.updatedAt ?? guide.publishedAt;
+}
+
+/** 更新日の新しい順（同日は公開日、slug で安定させる） */
+export function compareGuidesByRecency(a: Guide, b: Guide): number {
+  return (
+    guideSortDate(b).localeCompare(guideSortDate(a)) ||
+    b.publishedAt.localeCompare(a.publishedAt) ||
+    a.slug.localeCompare(b.slug)
+  );
+}
+
+export type GuideIndexSections = {
+  /** まず読みたい注目ガイド（存在するものだけ、指定順） */
+  featured: Guide[];
+  /** 週刊特集（新しい順、最大 WEEKLY_GUIDE_LIMIT 件） */
+  weekly: Guide[];
+  /** 残りのガイド（更新日の新しい順。週刊特集の 9 件目以降もここに含める） */
+  others: Guide[];
+};
+
+/** /guide の 3 つの枠に分ける */
+export function getGuideIndexSections(): GuideIndexSections {
+  const all = getAllGuides();
+  const featured: Guide[] = [];
+  for (const slug of FEATURED_GUIDE_SLUGS) {
+    const found = all.find((guide) => guide.slug === slug);
+    if (found) featured.push(found);
+  }
+  const featuredSlugs = new Set(featured.map((guide) => guide.slug));
+  const rest = all.filter((guide) => !featuredSlugs.has(guide.slug));
+
+  const weeklyAll = rest
+    .filter((guide) => isWeeklyGuide(guide.slug))
+    .sort(compareGuidesByRecency);
+  const weekly = weeklyAll.slice(0, WEEKLY_GUIDE_LIMIT);
+  const weeklyShown = new Set(weekly.map((guide) => guide.slug));
+  const others = rest
+    .filter((guide) => !weeklyShown.has(guide.slug))
+    .sort(compareGuidesByRecency);
+
+  return { featured, weekly, others };
+}
+
+/**
+ * 詳細ページ末尾の「関連ガイド」。
+ * 同じ週刊特集の種類を優先し、足りなければ新しい順で補う（自分自身は除く）。
+ */
+export function getRelatedGuideLinks(
+  slug: string,
+  limit: number = RELATED_GUIDE_LINK_LIMIT,
+): Guide[] {
+  const others = getAllGuides()
+    .filter((guide) => guide.slug !== slug)
+    .sort(compareGuidesByRecency);
+  const kind = getWeeklyKind(slug);
+  if (!kind) return others.slice(0, limit);
+  const sameKind = others.filter((guide) => getWeeklyKind(guide.slug) === kind);
+  const rest = others.filter((guide) => getWeeklyKind(guide.slug) !== kind);
+  return [...sameKind, ...rest].slice(0, limit);
 }

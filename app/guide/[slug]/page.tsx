@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DataSourceNote, formatUpdatedAt } from "@/components/DataSourceNote";
-import { GuideCard } from "@/components/GuideCard";
 import { GuideToc } from "@/components/GuideToc";
 import { getCachedVTuberPageData } from "@/lib/server-data";
-import { getAllGuides, getGuide, getRelatedGuides } from "@/lib/guide";
+import {
+  getAllGuides,
+  getGuide,
+  getRelatedGuideLinks,
+  guideSortDate,
+} from "@/lib/guide";
 import { OPERATOR_NAME, SITE_URL } from "@/lib/site";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -47,7 +51,7 @@ export default async function GuideArticlePage({ params }: PageProps) {
         guide.relatedVtubers?.includes(vtuber.channelId),
       )
     : [];
-  const relatedGuides = getRelatedGuides(guide.slug);
+  const relatedGuides = getRelatedGuideLinks(guide.slug);
   const articleUrl = `${SITE_URL}/guide/${guide.slug}`;
 
   // 最終更新日: 更新日があればそれ、無ければ公開日。取れなければ表示しない
@@ -181,14 +185,33 @@ export default async function GuideArticlePage({ params }: PageProps) {
 
       <section className="mt-10" aria-labelledby="related-guides-title">
         <h2 id="related-guides-title" className="mb-3 text-lg font-bold">
-          関連記事
+          関連ガイド
         </h2>
         {relatedGuides.length > 0 && (
-          <div className="grid gap-3">
-            {relatedGuides.map((related) => (
-              <GuideCard key={related.slug} guide={related} />
-            ))}
-          </div>
+          <ul className="grid gap-2">
+            {relatedGuides.map((related) => {
+              const date = guideSortDate(related);
+              return (
+                <li key={related.slug}>
+                  <Link
+                    href={`/guide/${related.slug}`}
+                    className="block min-h-11 touch-manipulation rounded-xl border border-zinc-200 bg-white px-4 py-3 transition hover:border-blue-400 active:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:active:bg-zinc-800"
+                  >
+                    <span className="block text-xs text-zinc-500 dark:text-zinc-400">
+                      {related.category}
+                      <span className="mx-2" aria-hidden>
+                        ·
+                      </span>
+                      <time dateTime={date}>{date}</time>
+                    </span>
+                    <span className="mt-0.5 block text-sm font-bold text-blue-700 dark:text-blue-300">
+                      {related.title}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         )}
         <div className="mt-4 flex flex-wrap gap-2">
           <Link href="/reports" className={linkClass}>
