@@ -19,6 +19,44 @@
 
 上から順に着手すること（P0 → P1 → P2）。タスク行に `【Copilot】` がある項目（backend-repo の変更など）は、自動パイプラインは飛ばし、運営者が GitHub Copilot に依頼して実装する。1タスク = 1PR を目安とし、実装完了時は `[ ]` を `[x]`（または ✅）に更新すること。
 
+### 🧹 P0-PRUNE: 検索に見せるページを「人の手で価値を足したページ」に絞る（2026-12-28 追加・**最優先。PRUNE-1 → PRUNE-2 → PRUNE-3 の順。下の P0-REVERT より優先**）
+
+> **背景**: Search Console の 1 日の表示回数が、11/15〜11/23 の 180〜360 回から、11/26 に 11 回、11/28 以降はほぼ 0 回に落ちた（平均順位 15 位 → 50〜90 位）。手動による対策・セキュリティの問題はなし。登録済み 283 ページが残ったまま順位だけ沈んでいるので、Google の自動判定でサイト全体の評価が下がっている（新しいドメインに自動生成ページが大量にある）と判断した。今は検索流入がほぼ 0 なので、絞っても失うものはない。REVERT-1（日付ページを 3 人に戻す）の根拠にした表示回数は急落前のものだったため、PRUNE-1 で方針を改める。AdSense の再申請もこの回復が前提。
+
+- [ ] **PRUNE-1. VTuber 詳細は上位 100 人、日付ページはすべて検索に出さない**
+  - **対象ファイル**:
+    `lib/seo-index.ts`
+    `FRONTEND_SPEC.md`（必要なら）
+  - **仕様**:
+    - `INDEXABLE_VTUBER_LIMIT` を `300` から `100` にする。
+    - `/events/{MM-DD}` の日付ページはすべて noindex にする。`MIN_EVENT_COUNT_FOR_INDEX` を `Number.POSITIVE_INFINITY` にし、コメントを「日付ページは検索に出さない（2026-12-28 PRUNE-1。月のページ /events/month/{M} を検索の入口にする）」に直す。`isIndexableEventCount` の呼び出し側（`app/events/[date]/page.tsx`・`app/sitemap.ts`）はそのまま従う。
+    - ページ自体は削除しない（`noindex, follow` のまま表示し、リンクも残す）。
+    - `FRONTEND_SPEC.md` の該当記述（300 人・3 人）があれば合わせて直す。
+  - **完了条件**: `npx tsc --noEmit` と `npm run build` が通る。sitemap の `/vtuber/*` が 100 前後、`/events/{MM-DD}` が 0 になる。`/events/month/12` は index のまま。
+
+- [ ] **PRUNE-2. 所属が 10 人未満の事務所ページは検索に出さない**
+  - **対象ファイル**:
+    `app/office/[officeKey]/page.tsx`
+    `app/sitemap.ts`
+    `lib/seo-index.ts`
+  - **仕様**:
+    - `lib/seo-index.ts` に `MIN_OFFICE_MEMBERS_FOR_INDEX = 10` と `isIndexableOfficeMemberCount(count: number): boolean` を追加する。
+    - `app/office/[officeKey]/page.tsx` の `generateMetadata` で、所属人数（公式チャンネルを除く、ページに表示している人数の元になる数）が 10 人未満なら `robots: { index: false, follow: true }` を返す。既存の「事務所が見つからないとき」の noindex はそのまま。
+    - `app/sitemap.ts` の `officeEntries` も同じ関数で 10 人未満の事務所を外す。人数の取得で新しい fetch を増やさない（`getOffices()` の結果に人数がなければ、同じキャッシュ済みデータから数える）。
+  - **完了条件**: `npx tsc --noEmit` と `npm run build` が通る。sitemap の `/office/*` が減り、ホロライブ・にじさんじ・個人勢のページは index のまま。
+
+- [ ] **PRUNE-3. ガイド記事の frontmatter に `noindex: true` を書けるようにする**
+  - **対象ファイル**:
+    `lib/guide.ts`
+    `app/guide/[slug]/page.tsx`
+    `app/sitemap.ts`
+  - **仕様**:
+    - `Guide` 型に `noindex?: boolean` を足し、frontmatter の `noindex` が `true` のときだけ `true` にする（それ以外の値はエラーにせず無視でよい）。
+    - `app/guide/[slug]/page.tsx` の `generateMetadata` で `noindex` が `true` なら `robots: { index: false, follow: true }` を返す。
+    - `app/sitemap.ts` のガイドの出力から `noindex` の記事を外す。`/guide` の一覧や関連記事には今までどおり表示する。
+    - 記事ファイル（`content/guide/`）は変更しない（どの記事に付けるかは PM が決める）。
+  - **完了条件**: `npx tsc --noEmit` と `npm run build` が通る。frontmatter に `noindex: true` を付けた記事だけ noindex になり、sitemap から消える。
+
 ### 🚨 P0-REVERT: 検索で表示されていた日付ページを戻す（2026-12-26 追加・**最優先。いちばん先に着手**）
 
 > **背景**: 12/21 の Search Console（`docs/benchmark/gsc-report.md`）で、表示回数の多いページの上位は `/events/{MM-DD}` の日付ページだった（`/events/11-25` 15 回・順位 7.7、`/events/07-07` 14 回・順位 5.4、`/events/10-03` 順位 2.0 など）。ところが QUAL-6 でしきい値を 10 人にしたため、表示実績のある 10 ページのうち 9 ページに `noindex` が付いてしまった。Google が評価していた数少ないページなので、元の 3 人に戻す。
