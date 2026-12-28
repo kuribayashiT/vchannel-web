@@ -787,6 +787,11 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 - **AI-RF-20261225-1 実装済み（トップの「データから探す」欄）**: `app/page.tsx` の `ReadingLinks`（`variant="card"`）の直後、`mb-6` の `<section aria-labelledby="home-data-explore-title">` に h2 `データから探す`（`text-base font-bold`）と 6 件のリンクカードを置いた。順序は 登録者の節目が近いVTuber(`/milestones`)・デビュー年から探す(`/debut`)・事務所から探す(`/office`)・誕生日・記念日カレンダー(`/events`)・月間レポート(`/reports`)・ガイド一覧(`/guide`)。各リンクに 20〜40 字程度の説明文を付ける。
   - すべて `next/link` の `<Link>`（HTML 上は `<a href>`）で、JavaScript なしでもクロールできる。`sm` 以上で 2 列、`lg` で 3 列、`min-h-11` のタップ領域。新しいデータ取得は追加しない。
   - `SiteFooter` には `/debut` と `/milestones` が既に載っているため変更していない。既存の読みもの欄・レポート抜粋・ガイド欄の順序と内容は変えていない。
+- **AI-BM-20261228-1 実装済み（/guide の導線強化）**: `/guide` は h2 `まず読みたい注目ガイド`（`how-to-use`・`subscriber-ranking-guide`・`growth-ranking-guide` の 3 件を `GuideCard` で表示。存在しない slug は出さない）と、h2 `もっと読む` の 2 本立てにした。従来のカテゴリー別の見出しはやめた。
+  - `もっと読む` の中に h3 `週刊特集`（`weekly-*` を更新日の新しい順で最大 8 件、各カードに日付と 1 行要約）と h3 `そのほかのガイド`（残りを更新日の新しい順。週刊特集の 9 件目以降もここに入れてリンクを残す）を置く。更新日は `updatedAt` があればそれ、無ければ `publishedAt`。
+  - 並び替えと分類は `lib/guide.ts` の `getGuideIndexSections()`・`compareGuidesByRecency()`・`guideSortDate()` が行う。
+  - ガイド詳細の末尾は、従来の `関連記事` を h2 `関連ガイド` に置き換えた。`getRelatedGuideLinks(slug)` が最大 4 件を返し、同じ週刊特集の種類（`weekly-rising-*` / `weekly-live-*` / `weekly-celebrations-*`）を優先し、足りなければ更新日の新しい順で補う（週刊特集でない記事は新しい順）。
+  - リンクはすべて `next/link`（`<a href>`）。canonical・noindex の設定は変えていない。新しいページ・データ取得は追加していない。
 
 ## 6. 非機能・移行時の注意
 
