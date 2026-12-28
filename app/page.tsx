@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { GrowthTop3 } from "@/components/GrowthTop3";
 import { GuideCard } from "@/components/GuideCard";
+import { HomeDigest } from "@/components/HomeDigest";
 import {
   HomeDataSummary,
   type HomeSummaryPerson,
@@ -379,6 +380,9 @@ export default async function Home() {
         />
         <StreamTabs />
       </section>
+      <Suspense fallback={null}>
+        <HomeDigest />
+      </Suspense>
       <RakutenMotionWidget />
     </main>
   );

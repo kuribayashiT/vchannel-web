@@ -793,6 +793,10 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - 並び替えと分類は `lib/guide.ts` の `getGuideIndexSections()`・`compareGuidesByRecency()`・`guideSortDate()` が行う。
   - ガイド詳細の末尾は、従来の `関連記事` を h2 `関連ガイド` に置き換えた。`getRelatedGuideLinks(slug)` が最大 4 件を返し、同じ週刊特集の種類（`weekly-rising-*` / `weekly-live-*` / `weekly-celebrations-*`）を優先し、足りなければ更新日の新しい順で補う（週刊特集でない記事は新しい順）。
   - リンクはすべて `next/link`（`<a href>`）。canonical・noindex の設定は変えていない。新しいページ・データ取得は追加していない。
+- **AI-BM-20261228-2 実装済み（トップの「Vちゃんねるで読む、数字の動き」欄）**: `app/page.tsx` の配信セクション（`#streams`）の直後、`RakutenMotionWidget` の前に、`components/HomeDigest.tsx`（async Server Component、`<Suspense fallback={null}>` で包む）を置いた。h2 `Vちゃんねるで読む、数字の動き`、冒頭にデータの出どころ（YouTube の公開データ）と更新頻度（登録者数などは毎日・特集は毎週・月間レポートは毎月）を説明する 2 文、3 列カード（`md:grid-cols-3`）、4 つのテキストリンクの順。
+  - カードは ①最新の月間レポート（`getReportMonths` の最新月を `getMonthlyReport` で取得。更新日は `dataThrough`、無ければ月初。今月は `集計途中` を併記）、②最新の週刊特集（`weekly-*` を `compareGuidesByRecency` で並べた先頭）、③「ランキングの読み方」ガイド（タイトルに `ランキングの読み方` を含む記事、無ければ slug `subscriber-ranking-guide`）。各カードにタイトル・更新日・約 60 字（超過は `…`）の説明文を出し、カード全体をタイトルリンクの `after:absolute after:inset-0` でタップ対象にする。
+  - 取得に失敗した、または該当記事がないカードは出さない（空のカードは作らず、例外にもしない）。3 枚とも無ければカード領域を省き、冒頭の説明文とリンクだけを出す。
+  - カード下のテキストリンクは `ランキング`（`/ranking`）・`デビュー年別`（`/debut`）・`もうすぐ節目の登録者数`（`/milestones`）・`事務所一覧`（`/office`）。すべて `next/link`。新しい外部データ取得は追加していない。
 
 ## 6. 非機能・移行時の注意
 
