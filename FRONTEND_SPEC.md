@@ -929,6 +929,9 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 - **AI-RF-20261226-2 実装済み（ガイド・月報の最終更新日と出どころ）**: `/guide/[slug]` の h1 直下に `最終更新: YYYY年M月D日` を出す（`updatedAt` があればそれ、無ければ `publishedAt`。日付が不正なら出さない）。`/reports/[month]` も h1 直下に同形式で出す（集計最終日 `dataThrough`、無ければ月初）。Article の JSON-LD `dateModified` は表示と同じ日付にそろえる（日付が取れなければ省く）。
   - どちらも本文（article）末尾に、`DataSourceNote` の `variant="source"` で `データの出どころ` の小さな枠を置く。文言は「YouTube Data APIで取得した登録者数・再生数、公開されている配信予定・プロフィール情報をもとに、Vちゃんねるが集計しています。」で、末尾に `編集方針`（`/editorial-policy`）へのリンクを付ける。
   - `DataSourceNote` は `variant`（既定 `default`＝従来の「データについて」）を追加し、日付整形関数 `formatUpdatedAt` を export した。既存の使用箇所の表示は変わらない。
+- **PRUNE-3 実装済み（ガイドの noindex）**: ガイド記事の frontmatter に `noindex: true` を任意で書ける。`lib/guide.ts` の `Guide` 型に `noindex?: boolean` を追加し、値が真偽値 `true` のときだけ `true` にする（それ以外の値はエラーにせず無視）。
+  - `/guide/[slug]` の `generateMetadata` は `noindex` が `true` の記事に `robots: { index: false, follow: true }` を返す（title・description・canonical・openGraph・twitter は残す）。
+  - `app/sitemap.ts` のガイド出力から `noindex` の記事を除く。`/guide` の一覧・関連ガイド・トップの新着には従来どおり表示する。どの記事に付けるかは PM が決め、`content/guide/` はこのタスクでは変更していない。
 
 ## 7. SPEC.md との差異（コード基準）
 1. 下部ナビは 4 項目（ランキングは画面内タブバー）。SPEC.md は 5 タブ。
