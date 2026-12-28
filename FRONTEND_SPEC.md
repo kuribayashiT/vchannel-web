@@ -497,6 +497,7 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 1. **週間同時視聴者数**（見出し `MM/dd 〜 MM/ddの同時視聴者数`＝今日から 6 日前〜今日、`weeklyLiveViewRanking.json`）
 2. **YouTube 登録者数**（`rankingYoutubeRegiData.json`）
 3. **動画本数**（`rankingVideoCountData.json`）
+- `weeklyLiveViewRanking.json` の 6 日判定は、動画ごとに `actualStartTime` → `scheduledStartTime` → `publishedAt` の順で最初に有効な日時を使う。いずれも無い・不正な行と `concurrent_viewers` が空の行は除外する。
 - 集計はサーバー側。フロントは取得済みの値で降順表示（選択チャンネルで絞り込み）。行：順位・サムネ・名前・事務所・数値。「トップへ戻る」FAB。
 - 各タブ（登録者急上昇を含む）はサーバー側で表示項目だけの上位100件に絞る。追加の事務所別上位30件は含めないため、選択チャンネルの絞り込みはこの上位100件の範囲内となる。
 - 初期表示は週間同時視聴者数のみを読み込み、他のランキングデータはタブ選択時に `/api/ranking` から取得する。
