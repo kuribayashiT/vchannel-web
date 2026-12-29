@@ -4,6 +4,7 @@ description: >-
   12月20日〜27日の登録者の伸びで、増加数と増加率の両方の上位に入ったのはばあちゃる、小鈴りあん、夕霧レイの3人。同じ+1万人で率が違うロボ子、星川サラとも並べます。
 publishedAt: '2026-12-28'
 category: 特集
+noindex: true
 relatedVtubers:
   - UC6TyfKcsrPwBsBnx2QobVLQ
   - UCVAyRbZsu5lrv2_xvgliB2Q

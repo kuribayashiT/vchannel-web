@@ -5,6 +5,7 @@ description: >-
   STORYかGTAの配信で、ホロライブは大会や祭の配信が目立ちました。
 publishedAt: '2026-12-21'
 category: 特集
+noindex: true
 relatedVtubers:
   - UCSFCh5NL4qXrAy9u-u2lX3g
   - UCgmFrRcyH7d1zR9sIVQhFow

@@ -338,6 +338,9 @@ async function main() {
     publishedAt: today,
     category: CATEGORY,
     ...(related.length ? { relatedVtubers: related } : {}),
+    // AI が自動で書く週刊記事は検索に出さない（2026-12-28 PRUNE。サイト全体の評価回復のため。
+    // サイト内の一覧・関連記事には表示する）
+    noindex: true,
   };
   fs.writeFileSync(outFile, matter.stringify(`\n${content.trim()}\n`, front), "utf8");
   console.log(`✅ ${outFile} を書きました。\n\n${fs.readFileSync(outFile, "utf8")}`);

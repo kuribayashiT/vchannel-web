@@ -5,6 +5,7 @@ description: >-
   Connectの3人が3周年。21日は奏みみの8周年に誕生日4件が重なります。
 publishedAt: '2026-12-15'
 category: 特集
+noindex: true
 relatedVtubers:
   - UCckdfYDGrjojJM28n5SHYrA
   - UCIM92Ok_spNKLVB5TsgwseQ

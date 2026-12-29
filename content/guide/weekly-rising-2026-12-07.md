@@ -4,6 +4,7 @@ description: >-
   11月29日〜12月6日の週、にじさんじのリュールとロビュストが登録者+54,000人で増加数1位に。ぷりん・らら・もーど、アンジュ・カトリーナと並べると、規模による伸び方の違いが日別の数字に表れていました。
 publishedAt: '2026-12-07'
 category: 特集
+noindex: true
 relatedVtubers:
   - UCOlST3jJKEG3RIf_MYha58Q
   - UCIxiVz8JLYTMXexmLh92S6A

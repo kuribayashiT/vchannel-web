@@ -4,6 +4,7 @@ description: >-
   11月24日〜30日のお祝いをデータで見ます。holoXの5人が1日1人ずつチャンネル開設5周年を迎え、30日にはにじさんじの3人が7周年。白銀ノエル、猫汰つなの誕生日も同じ週です。
 publishedAt: '2026-11-23'
 category: 特集
+noindex: true
 relatedVtubers:
   - UCENwRMx5Yh42zWpzURebzTw
   - UCs9_O1tRPMQTHQ-N_L6FU2g

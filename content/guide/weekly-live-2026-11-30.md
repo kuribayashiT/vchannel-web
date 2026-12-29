@@ -4,6 +4,7 @@ description: >-
   11月25日〜29日の最大同時接続数の上位15本を、配信の種類ごとにまとめました。10万人を超えたのはクリオ・アイテのSkyrim初見プレイだけ。にじさんじDAYZ、ホロライブの年末企画、告知配信も並びます。
 publishedAt: '2026-11-30'
 category: 特集
+noindex: true
 relatedVtubers:
   - UCrGTSXWMiAWoPlowSuMVZ4Q
   - UCmZ1Rbthn-6Jm_qOGjYsh5A

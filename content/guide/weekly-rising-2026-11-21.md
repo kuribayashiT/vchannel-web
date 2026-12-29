@@ -5,6 +5,7 @@ description: >-
   BEAT、ROF-MAOなどの推移から読みます。
 publishedAt: '2026-11-21'
 category: 特集
+noindex: true
 relatedVtubers:
   - UCwkfNQzKwICfPKs6V0ZUFZQ
   - UC9wbdkwvYVSgKtOZ3Oov98g
