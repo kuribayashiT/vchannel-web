@@ -3,6 +3,7 @@ import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { PenLine } from "lucide-react";
+import { BirthMonthLinks } from "@/components/BirthMonthLinks";
 import { DataSourceNote } from "@/components/DataSourceNote";
 import { MilestoneForecast } from "@/components/MilestoneForecast";
 import { NearbyRankTable } from "@/components/NearbyRankTable";
@@ -13,6 +14,7 @@ import { ShareButtons } from "@/components/ShareButtons";
 import { VTuberAnniversaryCard } from "@/components/VTuberAnniversaryCard";
 import { DetailView } from "@/components/VTuberTabs";
 import { VTuberUpcomingStreams } from "@/components/VTuberUpcomingStreams";
+import { getBirthMonthPeers, type BirthMonthData } from "@/lib/birthdays";
 import { MIN_DEBUT_YEAR, getDebutYears } from "@/lib/debut-data";
 import { getSameDebutPeers, type DebutPeer } from "@/lib/debut-peers";
 import { todayJstParts } from "@/lib/events";
@@ -68,6 +70,8 @@ type VTuberPageBundle = {
   debutPeers: DebutPeer[];
   /** 同じ事務所内で登録者数が近いメンバー（本人込み最大 5 行。出さないときは空） */
   nearbyRank: NearbyRankRow[];
+  /** 同じ誕生月の仲間（誕生日が無い・取得失敗時は null） */
+  birthMonth: BirthMonthData | null;
 };
 
 const jstDate = new Intl.DateTimeFormat("ja-JP", {
@@ -250,6 +254,7 @@ async function getCachedVTuberPageBundle(
   const isPersonal = detail.office === "個人";
   const hasDebutYear =
     detail.officeFlg !== true && typeof detail.debut?.year === "number";
+  const birthMonthValue = detail.birthday?.month;
   const [
     officeMembers,
     nearby,
@@ -263,6 +268,7 @@ async function getCachedVTuberPageBundle(
     indexableIds,
     debutYears,
     nearbyRank,
+    birthMonth,
   ] = await Promise.all([
     getCachedOfficeMembers(detail.office, detail.channelId, 12),
     getCachedNearby(detail.channelId, isPersonal ? 12 : 24),
@@ -306,6 +312,16 @@ async function getCachedVTuberPageBundle(
       console.error("Failed to load nearby rank", error);
       return [] as NearbyRankRow[];
     }),
+    // 誕生日がある人だけ、同じ誕生月の仲間を計算する
+    (typeof birthMonthValue === "number" &&
+    birthMonthValue >= 1 &&
+    birthMonthValue <= 12
+      ? getBirthMonthPeers(birthMonthValue, detail.channelId)
+      : Promise.resolve(null)
+    ).catch((error) => {
+      console.error("Failed to load birth month peers", error);
+      return null;
+    }),
   ]);
 
   const noindex = indexableIds ? !indexableIds.has(channelId) : false;
@@ -333,6 +349,7 @@ async function getCachedVTuberPageBundle(
     noindex,
     debutPeers,
     nearbyRank,
+    birthMonth,
   };
 }
 
@@ -576,6 +593,7 @@ export default async function VTuberDetailPage({ params }: PageProps) {
     officeKey,
     debutPeers,
     nearbyRank,
+    birthMonth,
   } = bundle;
 
   const shown = displayVtuberName(detail.name);
@@ -789,6 +807,14 @@ export default async function VTuberDetailPage({ params }: PageProps) {
         today={today}
         debutYearLink={debutYearLink}
       />
+
+      {detail.birthday && birthMonth && (
+        <BirthMonthLinks
+          month={birthMonth.month}
+          total={birthMonth.total}
+          peers={birthMonth.peers}
+        />
+      )}
 
       <VTuberUpcomingStreams channelId={channelId} />
 

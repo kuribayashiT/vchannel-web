@@ -492,6 +492,9 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 - **登録者数の規模別表（AI-RF-20261227-2）**: `/vtuber` の導入文の直下に、`components/vtuber/SizeBandSummary.tsx`（Server Component）で h2 `登録者数の規模から探す` と表（区分／人数／割合／上位3人）を出す。区分は 100万人以上／50万〜100万人未満／10万〜50万人未満／1万〜10万人未満／1万人未満の 5 つで、割合は小数第 1 位。表の下に `登録者数は YouTube の公開データをもとに毎日更新しています。` を添える。
   - 区分の定義と集計は `lib/size-band.ts`（`SIZE_BANDS`・`computeSizeBandSummary`）。事務所公式チャンネル（`officeFlg`）は除き、`getCachedVTuberPageData()` の `directoryItems` を使う（新しい取得なし）。集計はサーバーで行い、クライアントには渡さない。
   - 各区分の行に登録者数上位 3 人の名前を `/vtuber/{channelId}` へのリンクで出す。取得に失敗したとき・0 件のときは表を出さない。
+- **同じ誕生月の仲間（AI-BM-20261228-4）**: `/vtuber/[channelId]` の記念日カード（`VTuberAnniversaryCard`）の直下に、`components/BirthMonthLinks.tsx`（Server Component）で h2 `{M}月生まれのVTuber` の欄を出す。誕生日が無い VTuber では出さない。`/vtuber` 一覧のタブ UI 内の詳細には出さない。
+  - 本文 `{M}月生まれのVTuberは全{N}人。同じ月の誕生日一覧を見る`（`/events/month/{M}` へのリンク）と、同じ誕生月で登録者数の多い他の VTuber 最大 5 人を名前と登録者数（`formatCompact`）付きで `/vtuber/{channelId}` へリンクする（本人は除く）。人数は本人を含み、事務所公式チャンネルは数えない。
+  - 集計は `lib/birthdays.ts` の `getBirthMonthPeers(month, selfChannelId)`（`"use cache"` + `cacheLife("hours")`、`vtuberIndex.json` の既存データのみ使用）。`parseBirthMonth()` が `MM-DD` / `M/D` / `M月D日` などから月を読む。結果は `getCachedVTuberPageBundle` の `birthMonth` に入れ、取得に失敗しても全体は失敗させず null にする（欄は出さない）。
 
 ### 5.5 ランキング（3 カテゴリのタブ）
 1. **週間同時視聴者数**（見出し `MM/dd 〜 MM/ddの同時視聴者数`＝今日から 6 日前〜今日、`weeklyLiveViewRanking.json`）
