@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { DataSourceNote } from "@/components/DataSourceNote";
 import { RakutenMotionWidget } from "@/components/RakutenMotionWidget";
 import { OfficeSummaryTable } from "@/components/ranking/OfficeSummaryTable";
+import { RankingDistribution } from "@/components/RankingDistribution";
 import { RankingGuide } from "@/components/RankingGuide";
 import { RankingSummary } from "@/components/RankingSummary";
 import { RankingTabs } from "@/components/RankingTabs";
@@ -27,8 +28,10 @@ import { loadOfficeSummaryRows } from "@/lib/ranking-office-summary";
 import {
   clampDescription,
   formatUpdatedDateLong,
+  formatUpdatedDateShort,
   loadRankingSummaryData,
 } from "@/lib/ranking-summary";
+import { loadSubscriberDistribution } from "@/lib/rankingStats";
 import {
   buildRankingQuery,
   type RankingViewState,
@@ -118,6 +121,18 @@ async function getRankingRenderTime(): Promise<Date> {
   return new Date();
 }
 
+/** 現在時刻から JST の「M月D日」を作る（更新日が取得できないときの代替） */
+function jstMonthDay(now: Date): string {
+  const parts = new Intl.DateTimeFormat("ja-JP", {
+    timeZone: "Asia/Tokyo",
+    month: "numeric",
+    day: "numeric",
+  }).formatToParts(now);
+  const month = parts.find((p) => p.type === "month")?.value ?? "";
+  const day = parts.find((p) => p.type === "day")?.value ?? "";
+  return `${month}月${day}日`;
+}
+
 function summaryText(
   state: RankingViewState,
   rows: RankingRow[],
@@ -185,8 +200,13 @@ export default async function RankingPage({ searchParams }: PageProps) {
   const summaryData = await loadRankingSummaryData();
   // 事務所別まとめ。取得に失敗した場合は空配列（表を出さない）
   const officeSummaryRows = await loadOfficeSummaryRows();
+  // 登録者数の分布。取得に失敗した場合は null（欄を出さない）
+  const distribution = await loadSubscriberDistribution();
   const updatedLong = formatUpdatedDateLong(summaryData.updatedYmd);
   const now = await getRankingRenderTime();
+  // 見出しの日付はランキング更新日と同じ値。取得できないときだけ当日の日付を使う
+  const distributionDate =
+    formatUpdatedDateShort(summaryData.updatedYmd) ?? jstMonthDay(now);
   const rows = visibleRows(state, weekly ?? [], otherData);
   const summary = summaryText(state, rows, otherData, now);
   const top10: { channelId: string; name: string }[] =
@@ -222,6 +242,7 @@ export default async function RankingPage({ searchParams }: PageProps) {
       <p className="mb-4 text-sm text-zinc-600 dark:text-zinc-300">
         {summary} 登録者規模で絞り込めます。
       </p>
+      <RankingDistribution stats={distribution} dateLabel={distributionDate} />
       <OfficeSummaryTable rows={officeSummaryRows} />
       <div className="mb-4">
         <ReadingLinks variant="chips" />

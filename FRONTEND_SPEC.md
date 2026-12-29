@@ -531,6 +531,9 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 - **事務所別の登録者数まとめ（AI-RF-20261227-1）**: `/ranking` の説明文の下、`ReadingLinks`（chips）の前に、`components/ranking/OfficeSummaryTable.tsx`（Server Component、props は `rows`）で h2 `事務所別の登録者数まとめ` と表（事務所名／所属人数／登録者数合計／中央値）を出す。表の直前に `登録者数の合計が大きい事務所を10件まとめました。データは毎日更新しています。` を置く。
   - 集計は `lib/ranking-office-summary.ts` の純粋関数 `computeOfficeSummary(vtubers, limit = 10)`。公式チャンネル（`officeFlg`）と `officeKey` が空のものは除き、所属 5 人未満の事務所は表から除外、登録者数合計の降順で上位 10 件。個人は `個人勢` と表示する。サーバー側で `loadOfficeSummaryRows()`（`getVTuberIndexRaw()` の既存データを使用。新しい取得先は追加しない）が集計し、表に必要な値だけを渡す。
   - 事務所名は `/office/{officeKey}` へのリンク。取得に失敗したとき・該当 0 件のときは表を出さず、ページはエラーにしない。
+- **登録者数の分布（AI-BM-20261228-3）**: `/ranking` の説明文（要約の `<p>`）の下、`OfficeSummaryTable` の前に、`components/RankingDistribution.tsx`（Server Component、props は `stats` と `dateLabel`）で h2 `登録者数の分布（{M}月{D}日時点）` を出す。日付はランキングの更新日（`loadRankingSummaryData().updatedYmd`）と同じ値で、取得できないときだけ当日（JST）を使う。
+  - 文章 `登録者数の中央値は約{formatCompact}人です。上位10%の境目は約{formatCompact}人…` と、表（帯／人数／全体に占める割合%）、合計行（100.0%）を出す。帯は 100万人以上／50万〜100万人／10万〜50万人／1万〜10万人／1万人未満。
+  - 集計は `lib/rankingStats.ts` の純粋関数 `computeSubscriberDistribution(counts)`。0 以下・非数は除外し、割合は最大剰余法で小数第 1 位に丸めて合計を必ず 100.0% にする。中央値は偶数件なら中央 2 件の平均、上位10%の境目は降順で `ceil(n×0.1)` 番目の値。`loadSubscriberDistribution()` が `getVTuberIndexRaw()` の既存データ（公式チャンネル除外）から作り、取得失敗・0 件のときは `null` を返して欄全体を出さない。新しいルート・取得先は追加しない。
 
 ### 5.6 チャット（掲示板）
 - 画面の構成（上から）: 注意事項（1 行）→ `いま話題のスレ`（配信ごとの話題スレ）→ `事務所の雑談`（事務所スレッドのタブ）→ 選んだスレッドの中身。選択は事務所スレッドか話題スレのどちらか 1 つ。
