@@ -16,6 +16,7 @@ import {
   HomeDataSummary,
   type HomeSummaryPerson,
 } from "@/components/HomeDataSummary";
+import { MonthlyHubLinks } from "@/components/MonthlyHubLinks";
 import { RakutenMotionWidget } from "@/components/RakutenMotionWidget";
 import { ReadingLinks } from "@/components/ReadingLinks";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -303,6 +304,7 @@ export default async function Home() {
       <div className="mb-6">
         <ReadingLinks variant="card" />
       </div>
+      <MonthlyHubLinks />
       <DataExploreLinks />
       {reportExcerpt.length > 0 && (
         <section className="mt-8" aria-labelledby="home-report-highlight-title">
