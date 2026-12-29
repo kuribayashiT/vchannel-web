@@ -3406,7 +3406,7 @@
     - 誕生日なしのVTuberでは何も表示されない
     - npx tsc --noEmit と npm run build が通る
 
-- [ ] **AI-RF-20261229-1. 検索評価の落ちた日付・月別ページの内部リンク整理**
+- [x] **AI-RF-20261229-1. 検索評価の落ちた日付・月別ページの内部リンク整理**
   - **ねらい**: アクセス増
   - **背景**: 資料2の検索データでは直近28日の表示が22、クリック0で、前の28日（表示2775・クリック38）から急落している。URL検査でも /events/month/12 や /debut が「URL is unknown to Google」、/ranking・/vtuber・/office は「Crawled - currently not indexed」である。まず Google にサイトの主要ページを見つけてもらうため、トップから /debut・/milestones・/events/month/{今月} への文字リンクを入れる。資料1の競合トップは /birthdays など主要ページへ複数の内部リンクを持つ。既存の AI-RF-20261224-1 は未登録ページへのリンク追加だが、今月の月別ページ、debut、milestones への導線は網羅していないため、トップの「今月の注目ページ」欄に絞る。
   - **対象ファイル**:

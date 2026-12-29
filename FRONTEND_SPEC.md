@@ -803,6 +803,9 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
   - カードは ①最新の月間レポート（`getReportMonths` の最新月を `getMonthlyReport` で取得。更新日は `dataThrough`、無ければ月初。今月は `集計途中` を併記）、②最新の週刊特集（`weekly-*` を `compareGuidesByRecency` で並べた先頭）、③「ランキングの読み方」ガイド（タイトルに `ランキングの読み方` を含む記事、無ければ slug `subscriber-ranking-guide`）。各カードにタイトル・更新日・約 60 字（超過は `…`）の説明文を出し、カード全体をタイトルリンクの `after:absolute after:inset-0` でタップ対象にする。
   - 取得に失敗した、または該当記事がないカードは出さない（空のカードは作らず、例外にもしない）。3 枚とも無ければカード領域を省き、冒頭の説明文とリンクだけを出す。
   - カード下のテキストリンクは `ランキング`（`/ranking`）・`デビュー年別`（`/debut`）・`もうすぐ節目の登録者数`（`/milestones`）・`事務所一覧`（`/office`）。すべて `next/link`。新しい外部データ取得は追加していない。
+- **AI-RF-20261229-1 実装済み（トップの「今月の注目ページ」欄）**: `components/MonthlyHubLinks.tsx`（async Server Component）を追加し、`app/page.tsx` の `ReadingLinks`（`variant="card"`）の直後、「データから探す」欄の前に 1 回だけ置いた。h2 `今月の注目ページ` の下に 4 件のカードリンクを並べる。
+  - 現在月は `getCurrentReportContext()`（`"use cache"`、JST）の `month` から求め、`n` を作る。リンクは `/events/month/{n}`（`{n}月生まれのVTuber一覧`）・`/debut`（`デビュー年別のVTuber`）・`/milestones`（`もうすぐ節目の登録者数`）・`/office`（`事務所から探す`）の順で、各リンクに説明文を付ける。
+  - すべて `next/link` の `<Link>`（HTML 上は `<a href>`）。`sm` 以上で 2 列、`min-h-11` のタップ領域。新しいページ・データ取得は追加していない。
 
 ## 6. 非機能・移行時の注意
 

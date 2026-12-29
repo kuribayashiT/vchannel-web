@@ -1,11 +1,10 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-BM-20261228-4. VTuber詳細に「同じ誕生月の仲間」リンクを追加**
+- **タスク**: **AI-RF-20261229-1. 検索評価の落ちた日付・月別ページの内部リンク整理**
 - **変更したファイル**:
-  - `lib/birthdays.ts`
-  - `components/BirthMonthLinks.tsx`
-  - `app/vtuber/[channelId]/page.tsx`
-- **仕様書の追記**: `### 5.4 VTuber`
-- **改善内容**: 誕生日が登録されているVTuber詳細ページに「◯月生まれのVTuber」欄を追加しました。記念日カード（`VTuberAnniversaryCard`）の直下に表示します。
-欄の内容は、月別ページ `/events/month/◯` へのリンクと、同じ月で登録者数が多い他のVTuber最大5人（名前・登録者数付き、本人は除く）です。誕生日が無い場合は欄を出しません。
-集計は新規の `lib/birthdays.ts` で行います（`vtuberIndex.json` の既存データを使用、新しい外部取得なし）。
-`npx tsc --noEmit` と `npm run build` は実行していません。`vtuberIndex.json` の型定義を確認できなかったため、誕生日の値は型に依存しない読み方にしています。
+  - `components/MonthlyHubLinks.tsx`
+  - `app/page.tsx`
+- **仕様書の追記**: `### 5.13 読みもの（特集・月間レポート）への導線（2026-11-21 追加）`
+- **改善内容**: `components/MonthlyHubLinks.tsx` を新規作成しました。h2「今月の注目ページ」の下に、`/events/month/{今月}`・`/debut`・`/milestones`・`/office` の 4 件を `next/link` のカードで並べます。
+今月は、キャッシュ済みの `getCurrentReportContext()`（JST の月）から求めます。
+`app/page.tsx` では「読みもの」カードの直後（「データから探す」の前）に 1 回だけ置きました。`app/page.tsx` に「今週の更新と読みもの」という見出しは見当たらなかったため、読みものカードをその欄とみなしています。既存の順序は変えていません。
+`npx tsc --noEmit` と `npm run build` は実行していません。
