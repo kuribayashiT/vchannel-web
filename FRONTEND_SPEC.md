@@ -537,6 +537,8 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 - **登録者数の分布（AI-BM-20261228-3）**: `/ranking` の説明文（要約の `<p>`）の下、`OfficeSummaryTable` の前に、`components/RankingDistribution.tsx`（Server Component、props は `stats` と `dateLabel`）で h2 `登録者数の分布（{M}月{D}日時点）` を出す。日付はランキングの更新日（`loadRankingSummaryData().updatedYmd`）と同じ値で、取得できないときだけ当日（JST）を使う。
   - 文章 `登録者数の中央値は約{formatCompact}人です。上位10%の境目は約{formatCompact}人…` と、表（帯／人数／全体に占める割合%）、合計行（100.0%）を出す。帯は 100万人以上／50万〜100万人／10万〜50万人／1万〜10万人／1万人未満。
   - 集計は `lib/rankingStats.ts` の純粋関数 `computeSubscriberDistribution(counts)`。0 以下・非数は除外し、割合は最大剰余法で小数第 1 位に丸めて合計を必ず 100.0% にする。中央値は偶数件なら中央 2 件の平均、上位10%の境目は降順で `ceil(n×0.1)` 番目の値。`loadSubscriberDistribution()` が `getVTuberIndexRaw()` の既存データ（公式チャンネル除外）から作り、取得失敗・0 件のときは `null` を返して欄全体を出さない。新しいルート・取得先は追加しない。
+- **AI-RF-20261230-2 実装済み（/ranking の title・description の日付表記とデータ更新日）**: `/ranking`（タブ指定なし）の title を `VTuber登録者数ランキング（YYYY/MM/DD時点）| Vちゃんねる`（`title.absolute`）、description を `YouTubeの登録者数・再生数ランキングと週間・月間の伸びを、YYYY年M月D日時点のデータで掲載。推しのVTuberの順位を確認できます。` にした。日付は `loadRankingSummaryData().updatedYmd` を使う。更新日が取得できないときは日付なしの従来文言にフォールバックし、エラーにはしない。
+  - ページ上部の要約の `<p>` の直下に `データ更新日：YYYY年M月D日`（`text-xs text-zinc-500`）を 1 行で出す（更新日が取れないときは出さない）。`RankingGuide` の後ろの `更新日:` は別位置の補足として残している。
 
 ### 5.6 チャット（掲示板）
 - 画面の構成（上から）: 注意事項（1 行）→ `いま話題のスレ`（配信ごとの話題スレ）→ `事務所の雑談`（事務所スレッドのタブ）→ 選んだスレッドの中身。選択は事務所スレッドか話題スレのどちらか 1 つ。

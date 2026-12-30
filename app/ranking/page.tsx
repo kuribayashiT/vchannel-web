@@ -45,6 +45,15 @@ type PageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
+/** `YYYYMMDD` を `YYYY/MM/DD` にする。不正な値は null */
+function formatUpdatedDateSlash(
+  ymd: string | null | undefined,
+): string | null {
+  // 日付として妥当かどうかは既存の整形関数で判定する
+  if (!ymd || !formatUpdatedDateLong(ymd)) return null;
+  return `${ymd.slice(0, 4)}/${ymd.slice(4, 6)}/${ymd.slice(6, 8)}`;
+}
+
 export async function generateMetadata({
   searchParams,
 }: PageProps): Promise<Metadata> {
@@ -53,21 +62,22 @@ export async function generateMetadata({
   const query = buildRankingQuery(state);
   const canonical = query ? `/ranking?${query}` : "/ranking";
 
-  // 更新日が取得できない場合は日付を省く
+  // 更新日が取得できない場合は日付を省く（従来の文言にフォールバック）
   const summaryData = await loadRankingSummaryData();
   const date = formatUpdatedDateLong(summaryData.updatedYmd);
+  const dateSlash = formatUpdatedDateSlash(summaryData.updatedYmd);
 
   let title: Metadata["title"];
   let ogTitle: string;
   let description: string;
 
   if (query === "") {
-    ogTitle = date
-      ? `VTuber登録者数ランキング（${date}時点）| Vちゃんねる`
+    ogTitle = dateSlash
+      ? `VTuber登録者数ランキング（${dateSlash}時点）| Vちゃんねる`
       : "VTuber登録者数ランキング | Vちゃんねる";
     title = { absolute: ogTitle };
     description = date
-      ? `${date}時点のYouTube登録者数・再生数ランキング。登録者急上昇・伸び率・週間同時視聴者数・動画本数も、登録者規模での絞り込みとあわせて毎日更新しています。`
+      ? `YouTubeの登録者数・再生数ランキングと週間・月間の伸びを、${date}時点のデータで掲載。推しのVTuberの順位を確認できます。`
       : "VTuberのYouTube登録者数・登録者急上昇・伸び率・週間同時視聴者数・動画本数のランキングを、登録者規模での絞り込みとあわせて毎日更新しています。";
   } else {
     const t = date ? `${meta.title}（${date}時点）` : meta.title;
@@ -239,9 +249,18 @@ export default async function RankingPage({ searchParams }: PageProps) {
       <h1 className="mb-5 text-2xl font-extrabold tracking-tight">
         ランキング
       </h1>
-      <p className="mb-4 text-sm text-zinc-600 dark:text-zinc-300">
+      <p
+        className={`text-sm text-zinc-600 dark:text-zinc-300 ${
+          updatedLong ? "mb-1" : "mb-4"
+        }`}
+      >
         {summary} 登録者規模で絞り込めます。
       </p>
+      {updatedLong && (
+        <p className="mb-4 text-xs text-zinc-500">
+          データ更新日：{updatedLong}
+        </p>
+      )}
       <RankingDistribution stats={distribution} dateLabel={distributionDate} />
       <OfficeSummaryTable rows={officeSummaryRows} />
       <div className="mb-4">
