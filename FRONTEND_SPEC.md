@@ -806,6 +806,9 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 - **AI-RF-20261229-1 実装済み（トップの「今月の注目ページ」欄）**: `components/MonthlyHubLinks.tsx`（async Server Component）を追加し、`app/page.tsx` の `ReadingLinks`（`variant="card"`）の直後、「データから探す」欄の前に 1 回だけ置いた。h2 `今月の注目ページ` の下に 4 件のカードリンクを並べる。
   - 現在月は `getCurrentReportContext()`（`"use cache"`、JST）の `month` から求め、`n` を作る。リンクは `/events/month/{n}`（`{n}月生まれのVTuber一覧`）・`/debut`（`デビュー年別のVTuber`）・`/milestones`（`もうすぐ節目の登録者数`）・`/office`（`事務所から探す`）の順で、各リンクに説明文を付ける。
   - すべて `next/link` の `<Link>`（HTML 上は `<a href>`）。`sm` 以上で 2 列、`min-h-11` のタップ領域。新しいページ・データ取得は追加していない。
+- **AI-RF-20261229-2 実装済み（/guide の更新日と並び順）**: `/guide` の各カード（注目・週刊特集・そのほか）に `更新日: YYYY年M月D日` を `<time dateTime>` で小さく表示する。日付は `updatedAt` があればそれ、無ければ `publishedAt`、どちらも無効なら日付だけ出さない（`components/GuideCard.tsx` の `getGuideDisplayDate()`）。`GuideCard` は任意 prop `dateMode="updated"` のときだけ公開日の代わりに更新日を出し、他ページの表示は従来どおり。
+  - 各区分（注目・週刊特集・そのほか）の中を `compareGuidesByRecency` で更新日の新しい順に並べる。区分の分け方と noindex の扱いは変えない。
+  - 一覧上部に `Vちゃんねるのデータをもとに、ランキングの見方・事務所・用語をまとめたガイドです。各記事の更新日を確認できます。` を置く。新しいページ・データ取得は追加していない。
 
 ## 6. 非機能・移行時の注意
 
