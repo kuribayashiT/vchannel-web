@@ -1,10 +1,10 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-RF-20261229-1. 検索評価の落ちた日付・月別ページの内部リンク整理**
+- **タスク**: **AI-RF-20261229-2. ガイド一覧に更新日と分類を表示**
 - **変更したファイル**:
-  - `components/MonthlyHubLinks.tsx`
-  - `app/page.tsx`
+  - `app/guide/page.tsx`
+  - `components/GuideCard.tsx`
 - **仕様書の追記**: `### 5.13 読みもの（特集・月間レポート）への導線（2026-11-21 追加）`
-- **改善内容**: `components/MonthlyHubLinks.tsx` を新規作成しました。h2「今月の注目ページ」の下に、`/events/month/{今月}`・`/debut`・`/milestones`・`/office` の 4 件を `next/link` のカードで並べます。
-今月は、キャッシュ済みの `getCurrentReportContext()`（JST の月）から求めます。
-`app/page.tsx` では「読みもの」カードの直後（「データから探す」の前）に 1 回だけ置きました。`app/page.tsx` に「今週の更新と読みもの」という見出しは見当たらなかったため、読みものカードをその欄とみなしています。既存の順序は変えていません。
-`npx tsc --noEmit` と `npm run build` は実行していません。
+- **改善内容**: /guide の各カードに「更新日: YYYY年M月D日」を `<time dateTime>` で表示するようにしました。日付は `updatedAt` を優先し、無ければ `publishedAt` を使います。日付が無い、または不正な場合は日付だけを出しません。
+一覧上部に指定の1文を追加しました。「まず読みたい注目ガイド」「週刊特集」「そのほかのガイド」の各区分内を、更新日の新しい順に並べています。
+`GuideCard` に任意の `dateMode="updated"` を追加しました。他ページでは従来の公開日表示のままです。noindex の扱い、新しいページ、データ取得は変更していません。`npx tsc --noEmit` と `npm run build` は実行していません。
+注意点として、「まず読みたい注目ガイド」は従来の固定順をやめ、更新日の新しい順にしました。

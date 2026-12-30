@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GuideCard } from "@/components/GuideCard";
-import { getGuideIndexSections, guideSortDate } from "@/lib/guide";
+import { GuideCard, getGuideDisplayDate } from "@/components/GuideCard";
+import { compareGuidesByRecency, getGuideIndexSections } from "@/lib/guide";
 import type { Guide } from "@/lib/guide";
 
 const PAGE_TITLE = "ガイド・特集";
@@ -17,16 +17,18 @@ export const metadata: Metadata = {
 };
 
 function WeeklyGuideCard({ guide }: { guide: Guide }) {
-  const date = guideSortDate(guide);
+  const date = getGuideDisplayDate(guide);
   return (
     <article className="rounded-xl border border-zinc-200 bg-white transition duration-150 hover:border-blue-400 touch-manipulation active:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:active:bg-zinc-800">
       <Link
         href={`/guide/${guide.slug}`}
         className="block min-h-11 rounded-xl p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
       >
-        <p className="text-xs font-medium text-blue-700 dark:text-blue-300">
-          <time dateTime={date}>{date}</time>
-        </p>
+        {date && (
+          <p className="text-xs font-medium text-blue-700 dark:text-blue-300">
+            <time dateTime={date.iso}>更新日: {date.label}</time>
+          </p>
+        )}
         <h4 className="mt-1 text-base font-bold">{guide.title}</h4>
         <p className="mt-1 truncate text-sm text-zinc-600 dark:text-zinc-300">
           {guide.description}
@@ -37,7 +39,10 @@ function WeeklyGuideCard({ guide }: { guide: Guide }) {
 }
 
 export default function GuideIndexPage() {
-  const { featured, weekly, others } = getGuideIndexSections();
+  const sections = getGuideIndexSections();
+  const featured = [...sections.featured].sort(compareGuidesByRecency);
+  const weekly = [...sections.weekly].sort(compareGuidesByRecency);
+  const others = [...sections.others].sort(compareGuidesByRecency);
 
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-5 md:px-6 md:py-8">
@@ -53,8 +58,10 @@ export default function GuideIndexPage() {
       <h1 className="mb-2 text-2xl font-extrabold tracking-tight">
         ガイド・特集
       </h1>
+      <p className="mb-2 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
+        Vちゃんねるのデータをもとに、ランキングの見方・事務所・用語をまとめたガイドです。各記事の更新日を確認できます。
+      </p>
       <p className="mb-8 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
-        Vちゃんねるの使い方や、VTuberにまつわる情報を記事で紹介します。
         毎月の動きを振り返る
         <Link
           href="/reports"
@@ -73,7 +80,7 @@ export default function GuideIndexPage() {
             </h2>
             <div className="grid gap-3 md:grid-cols-2">
               {featured.map((guide) => (
-                <GuideCard key={guide.slug} guide={guide} />
+                <GuideCard key={guide.slug} guide={guide} dateMode="updated" />
               ))}
             </div>
           </section>
@@ -112,7 +119,11 @@ export default function GuideIndexPage() {
                   </h3>
                   <div className="grid gap-3 md:grid-cols-2">
                     {others.map((guide) => (
-                      <GuideCard key={guide.slug} guide={guide} />
+                      <GuideCard
+                        key={guide.slug}
+                        guide={guide}
+                        dateMode="updated"
+                      />
                     ))}
                   </div>
                 </section>

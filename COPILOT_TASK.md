@@ -3426,7 +3426,7 @@
     - 既存のトップの表示順と機能が壊れていない。
     - npx tsc --noEmit と npm run build が通る
 
-- [ ] **AI-RF-20261229-2. ガイド一覧に更新日と分類を表示**
+- [x] **AI-RF-20261229-2. ガイド一覧に更新日と分類を表示**
   - **ねらい**: AdSense 合格
   - **背景**: 資料2のURL検査では /guide が「Crawled - currently not indexed」で、/guide/* の多くも未登録である。ガイドはAdSense審査で見られる中核ページ。資料1の競合 /articles は一覧に見出し分け（まず読みたい注目記事、もっと読む）があり、利用者が選びやすい。Vちゃんねるの一覧に、各記事の更新日と分類が見えれば、薄い一覧という評価を避けられる。既存の AI-BM-20261228-1（週刊特集を探しやすくする）とは別に、全記事の更新日表示に絞る。
   - **対象ファイル**:
@@ -3444,6 +3444,40 @@
   - **完了条件**:
     - /guide の各カードに更新日が表示され、新しい順に並ぶ。
     - 日付が無い記事でも表示が崩れない。
+    - npx tsc --noEmit と npm run build が通る
+
+- [ ] **AI-RF-20261230-1. 日付ページの薄い内部リンク整理の確認とnoindex徹底**
+  - **ねらい**: アクセス増
+  - **背景**: 資料2のSearch Consoleで直近28日の表示が2775→22、クリック38→0と急落している。/events/07-23 などの日付ページが表示されているが順位は不安定。資料の依頼文の通り薄いページが評価を下げた可能性があるため、中身の薄い日付ページが検索に出ないよう、noindexの判定を人数だけでなく本文量でも見直す。既存の QUAL-2/IDX-3/AI-RF-20261229-1 とは違い、判定ロジックを1か所に集約して漏れを塞ぐ小さな修正。
+  - **対象ファイル**:
+    `app/events/[date]/page.tsx`
+    `app/sitemap.ts`
+    `lib/events.ts`（任意）
+  - **仕様**:
+    - 日付ページ(/events/MM-DD)のindex可否を返す関数 isIndexableEventDate(誕生日人数, 周年人数) を lib/events.ts に作る。誕生日と周年の合計が10人以上のときだけ true
+    - app/events/[date]/page.tsx の generateMetadata は、false のとき robots: { index: false, follow: true } を返す
+    - app/sitemap.ts は同じ関数を使い、false の日付をsitemapに入れない
+    - true の日付は従来どおりtitle・descriptionを維持する
+    - ページ本文は変更しない
+  - **完了条件**:
+    - 合計10人未満の日付ページに noindex が出る
+    - sitemapに10人未満の日付ページが含まれない
+    - npx tsc --noEmit と npm run build が通る
+
+- [ ] **AI-RF-20261230-2. ランキングに分布へのガイド導線と更新日の明記**
+  - **ねらい**: アクセス増・AdSense 合格
+  - **背景**: 資料2のURL検査で /ranking・/guide・/about などが「Crawled - currently not indexed」。資料1の競合は各ランキングページのtitleに「2026/12/28時点」のような日付を入れ、毎週更新の鮮度を示している。Vちゃんねるの /ranking の title・description に基準日がなく、鮮度と独自性が伝わりにくい。小さな変更で鮮度を伝える。
+  - **対象ファイル**:
+    `app/ranking/page.tsx`
+    `components/RankingHeader.tsx`（任意）
+  - **仕様**:
+    - app/ranking/page.tsx の generateMetadata の title を「VTuber登録者数ランキング（YYYY/MM/DD時点）| Vちゃんねる」にする。日付は表示中のデータの更新日を使う
+    - description は「YouTubeの登録者数・再生数ランキングと週間・月間の伸びを、YYYY年M月D日時点のデータで掲載。推しのVTuberの順位を確認できます。」にする
+    - 更新日が取れない場合は日付なしの従来の文言にフォールバックする
+    - ページ上部の説明文の直下に「データ更新日：YYYY年M月D日」を1行で表示する（既にあれば重複させない）
+  - **完了条件**:
+    - /ranking の title と description に更新日が入る
+    - 更新日が取れない場合も従来文言でエラーにならない
     - npx tsc --noEmit と npm run build が通る
 
 ### P0-ADSENSE2: AdSense 再申請に向けた整理（2026-12-01 追加・最優先。次の未完了タスクより先に着手）
