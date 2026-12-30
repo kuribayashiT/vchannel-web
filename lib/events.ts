@@ -1,5 +1,23 @@
 import type { EventList, VEvent } from "@/types";
 
+/** 日付ページ（/events/MM-DD）を検索に見せる最小人数（誕生日＋周年の合計） */
+export const MIN_EVENT_DATE_TOTAL_FOR_INDEX = 10;
+
+/**
+ * 日付ページのindex可否。誕生日と周年の合計が10人以上のときだけ true。
+ * generateMetadata の robots と sitemap の両方がこの関数を使う（判定を1か所に集約）。
+ */
+export function isIndexableEventDate(
+  birthdayCount: number,
+  anniversaryCount: number,
+): boolean {
+  const b = Number.isFinite(birthdayCount) ? Math.max(0, birthdayCount) : 0;
+  const a = Number.isFinite(anniversaryCount)
+    ? Math.max(0, anniversaryCount)
+    : 0;
+  return b + a >= MIN_EVENT_DATE_TOTAL_FOR_INDEX;
+}
+
 /** eventList.json は `[ { "M/D": VEvent[] }, ... ]`。キーが重複しても結合する */
 export function mergeEvents(list: EventList): Map<string, VEvent[]> {
   const map = new Map<string, VEvent[]>();

@@ -1,10 +1,10 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-RF-20261229-2. ガイド一覧に更新日と分類を表示**
+- **タスク**: **AI-RF-20261230-1. 日付ページの薄い内部リンク整理の確認とnoindex徹底**
 - **変更したファイル**:
-  - `app/guide/page.tsx`
-  - `components/GuideCard.tsx`
-- **仕様書の追記**: `### 5.13 読みもの（特集・月間レポート）への導線（2026-11-21 追加）`
-- **改善内容**: /guide の各カードに「更新日: YYYY年M月D日」を `<time dateTime>` で表示するようにしました。日付は `updatedAt` を優先し、無ければ `publishedAt` を使います。日付が無い、または不正な場合は日付だけを出しません。
-一覧上部に指定の1文を追加しました。「まず読みたい注目ガイド」「週刊特集」「そのほかのガイド」の各区分内を、更新日の新しい順に並べています。
-`GuideCard` に任意の `dateMode="updated"` を追加しました。他ページでは従来の公開日表示のままです。noindex の扱い、新しいページ、データ取得は変更していません。`npx tsc --noEmit` と `npm run build` は実行していません。
-注意点として、「まず読みたい注目ガイド」は従来の固定順をやめ、更新日の新しい順にしました。
+  - `lib/events.ts`
+  - `app/sitemap.ts`
+  - `app/events/[date]/page.tsx`
+- **仕様書の追記**: `### 6.1 SEO / AIO 方針（2026-11-09 策定）`
+- **改善内容**: `lib/events.ts` に `isIndexableEventDate(誕生日人数, 周年人数)` を追加しました。誕生日と周年の合計が 10 人以上のときだけ true を返します。
+`app/events/[date]/page.tsx` の `generateMetadata` と `app/sitemap.ts` はこの関数に切り替えました。false の日付ページは `robots: { index: false, follow: true }` になり、sitemap からも外れます。true の日付の title・description と、ページ本文は変えていません。
+`npx tsc --noEmit` と `npm run build` は実行していません。

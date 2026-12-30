@@ -894,6 +894,9 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 - 2026-12-26: 検索の表示実績があったため 3 人に戻した。
 - **PRUNE-1 実装済み**: `lib/seo-index.ts` の `INDEXABLE_VTUBER_LIMIT` を 300 から 100 に変更し、`MIN_EVENT_COUNT_FOR_INDEX` を `Number.POSITIVE_INFINITY` にした。これにより `/vtuber/{channelId}` は上位 100 人中心になり、`/events/[date]` は常に `robots: { index: false, follow: true }`、`/sitemap.xml` の `/events/{MM-DD}` も 0 件になる。`/events/month/{month}` は引き続き index の入口として残す。
 - **PRUNE-2 実装済み**: `lib/seo-index.ts` に `MIN_OFFICE_MEMBERS_FOR_INDEX`（10）と `isIndexableOfficeMemberCount(count)` を追加した。`app/office/[officeKey]/page.tsx` の `generateMetadata` は表示人数（`office.members.length`、公式チャンネル除外）で判定し、10 人未満は `robots: { index: false, follow: true }` にする。`app/sitemap.ts` の事務所ページも同じ判定で 10 人未満を除外する。
+- **AI-RF-20261230-1 実装済み（日付ページの index 判定の一本化）**: `lib/events.ts` に `isIndexableEventDate(誕生日人数, 周年人数)`（合計 `MIN_EVENT_DATE_TOTAL_FOR_INDEX` = 10 人以上のときだけ true）を追加した。`/events/[date]` の `generateMetadata` と `app/sitemap.ts` の日付ページはどちらもこの関数だけで判定する。
+  - false の日付ページ（取得成功時）は `robots: { index: false, follow: true }` を返し、`/sitemap.xml` にも載せない。true の日付は従来どおり title・description・canonical を維持する。ページ本文は変えない。
+  - 取得失敗時は `robots` を付けず、sitemap のフォールバックにも日付ページを含めない。これにより、QUAL-2・QUAL-6・REVERT-1・PRUNE-1 の日付ページの閾値（`isIndexableEventCount` / `MIN_EVENT_COUNT_FOR_INDEX`）は日付ページでは使わなくなった（`lib/seo-index.ts` には残る）。
 
 ### 6.2 画面遷移の体感速度（2026-11-14 策定）
 

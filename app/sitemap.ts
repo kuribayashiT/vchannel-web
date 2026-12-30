@@ -1,14 +1,13 @@
 import type { MetadataRoute } from "next";
 import { cacheLife } from "next/cache";
 import { getDebutYears, MIN_DEBUT_MEMBERS_FOR_INDEX } from "@/lib/debut-data";
-import { allDateSlugs } from "@/lib/events";
+import { allDateSlugs, isIndexableEventDate } from "@/lib/events";
 import { getCachedSortedEventsMapByDateSlug } from "@/lib/events-data";
 import { getAllGuides } from "@/lib/guide";
 import { getOffices } from "@/lib/office-data";
 import { getCurrentReportContext, getReportMonths } from "@/lib/reports";
 import {
   getIndexableVTuberIds,
-  isIndexableEventCount,
   isIndexableOfficeMemberCount,
 } from "@/lib/seo-index";
 import { loadVTuberIndex } from "@/lib/server-data";
@@ -140,14 +139,22 @@ async function vtuberEntries(): Promise<MetadataRoute.Sitemap> {
     }));
 }
 
+/** 誕生日＋周年が合計10人以上の日付ページだけを載せる（isIndexableEventDate） */
 async function eventDateEntries(): Promise<MetadataRoute.Sitemap> {
   "use cache";
   cacheLife("days");
   const sortedEventsMap = await getCachedSortedEventsMapByDateSlug();
   return allDateSlugs()
-    .filter((date) =>
-      isIndexableEventCount(sortedEventsMap.get(date)?.length ?? 0),
-    )
+    .filter((date) => {
+      const events = sortedEventsMap.get(date) ?? [];
+      const birthdayCount = events.filter(
+        (event) => event.eventType === "birthday",
+      ).length;
+      const anniversaryCount = events.filter(
+        (event) => event.eventType === "createAt",
+      ).length;
+      return isIndexableEventDate(birthdayCount, anniversaryCount);
+    })
     .map((date) => ({
       url: `${SITE_URL}/events/${date}`,
       changeFrequency: "daily" as const,
