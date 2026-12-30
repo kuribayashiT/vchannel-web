@@ -1,10 +1,8 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-RF-20261230-1. 日付ページの薄い内部リンク整理の確認とnoindex徹底**
+- **タスク**: **AI-RF-20261230-2. ランキングに分布へのガイド導線と更新日の明記**
 - **変更したファイル**:
-  - `lib/events.ts`
-  - `app/sitemap.ts`
-  - `app/events/[date]/page.tsx`
-- **仕様書の追記**: `### 6.1 SEO / AIO 方針（2026-11-09 策定）`
-- **改善内容**: `lib/events.ts` に `isIndexableEventDate(誕生日人数, 周年人数)` を追加しました。誕生日と周年の合計が 10 人以上のときだけ true を返します。
-`app/events/[date]/page.tsx` の `generateMetadata` と `app/sitemap.ts` はこの関数に切り替えました。false の日付ページは `robots: { index: false, follow: true }` になり、sitemap からも外れます。true の日付の title・description と、ページ本文は変えていません。
+  - `app/ranking/page.tsx`
+- **仕様書の追記**: `### 5.5 ランキング（3 カテゴリのタブ）`
+- **改善内容**: `app/ranking/page.tsx` を変更しました。`/ranking` の title を「VTuber登録者数ランキング（YYYY/MM/DD時点）| Vちゃんねる」、description を指定の「YYYY年M月D日時点のデータで掲載」の文に変更しています。更新日が取れない場合は、どちらも日付なしの従来文言にフォールバックします。
+ページ上部の説明文の直下に「データ更新日：YYYY年M月D日」を1行で追加しました。ページ下部の RankingSummary にある「更新日:」表示は残しています（そちらは「ランキングの読み方」の直後で、位置と表記が別のため）。
 `npx tsc --noEmit` と `npm run build` は実行していません。
