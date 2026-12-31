@@ -3480,6 +3480,47 @@
     - 更新日が取れない場合も従来文言でエラーにならない
     - npx tsc --noEmit と npm run build が通る
 
+- [x] **AI-RF-20261231-1. ランキングに「規模別の人数」ではなく更新日の出典注記を統一**
+  - **ねらい**: AdSense 合格
+  - **背景**: 資料2: 直近28日でクリック0・表示22、前期間は表示2775から急落。/ranking・/guide・/about・/editorial-policy は『Crawled - currently not indexed』。資料6では日付・月別ページの整理は済みだが、/ranking・/vtuber・/office は『出典・更新日・集計方法』の記載が各ページで揃っていない可能性があり、品質評価の底上げが必要。競合 /ranking は説明文が約955字ある。
+  - **対象ファイル**:
+    `components/DataSourceNote.tsx`
+    `app/ranking/page.tsx`
+    `app/vtuber/page.tsx`（任意）
+    `app/office/page.tsx`（任意）
+    `app/debut/page.tsx`（任意）
+    `app/milestones/page.tsx`（任意）
+  - **仕様**:
+    - components/DataSourceNote.tsx を新規作成（既に同等部品があれば再利用して統一する）。props は updatedAt（文字列、任意）と items（文字列配列、任意）。
+    - 表示文言は「データの出どころ：YouTube Data API の公開情報（登録者数・再生数）。更新：毎日 1 回程度。」「集計方法は編集方針ページをご覧ください。」とし、後者は /editorial-policy へのリンクにする。
+    - /ranking、/vtuber、/office、/debut、/milestones の本文末尾（フッター直前）に配置。既に同趣旨の注記がある場合は重複させず、この部品に置き換える。
+    - updatedAt が取得できるページでは「最終更新：YYYY年M月D日」を付ける。取得できない場合は行ごと出さない。
+    - 見た目は小さめの文字（text-xs 相当）で、既存の配色に合わせる。
+  - **完了条件**:
+    - 5 ページの末尾に出典・更新・編集方針リンクが 1 回だけ表示される
+    - /editorial-policy へのリンクが有効
+    - npx tsc --noEmit と npm run build が通る
+
+- [ ] **AI-RF-20261231-2. ランキング・VTuber一覧に関連ページへの導線欄を追加**
+  - **ねらい**: アクセス増
+  - **背景**: 資料2: /ranking と /vtuber は『Crawled - currently not indexed』、/debut と /milestones は『URL is unknown to Google』。競合 /ranking は『過去のランキングを振り返る』『登録者規模で絞り込む』など他ページへ誘導する見出しが複数あり、内部リンク数も多い（資料1 /ranking: 内部リンク約40）。Vちゃんねるは /debut・/milestones へ読者を導くリンクが弱く、Googleに発見されていない。
+  - **対象ファイル**:
+    `components/ExploreMore.tsx`
+    `app/ranking/page.tsx`
+    `app/vtuber/page.tsx`
+    `app/office/page.tsx`（任意）
+    `app/guide/page.tsx`（任意）
+  - **仕様**:
+    - components/ExploreMore.tsx を新規作成。見出しは「ほかのデータも見てみる」（h2）。
+    - カードを 4 枚、この順で並べる：「もうすぐ節目の登録者数」→/milestones、「デビュー年から探す」→/debut、「事務所から探す」→/office、「イベントカレンダー（誕生日・周年）」→/events。各カードに 1 行の説明文を付ける（例：「登録者 100 万人などの節目が近い VTuber を一覧」）。
+    - props に exclude（除外するパスの配列）を持たせ、現在のページ自身へのリンクは出さない。
+    - /ranking・/vtuber・/office・/guide の本文下部に配置。既存のリンク集と重複する場合は置き換える。
+    - リンクはすべて next/link の通常リンクで、クロール可能な a タグにする。
+  - **完了条件**:
+    - 各ページに自ページ以外の導線カードが表示される
+    - /debut と /milestones へのリンクが /ranking と /vtuber の HTML に含まれる
+    - npx tsc --noEmit と npm run build が通る
+
 ### P0-ADSENSE2: AdSense 再申請に向けた整理（2026-12-01 追加・最優先。次の未完了タスクより先に着手）
 
 > **背景**: 2026-12-01、AdSense の審査で「有用性の低いコンテンツ」により不合格になった（ads.txt は承認済み）。もしもアフィリエイトでも「ほぼ引用や他メディアへのリンクで占められている」と指摘されている。`/news` は外部記事へのリンク集で、検索からの流入もほぼない（Search Console で平均約 50 位）。利用者向けの機能としては残しつつ、検索の評価対象からは外す。再申請は 2027 年 1 月中旬〜下旬の予定。

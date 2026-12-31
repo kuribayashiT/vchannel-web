@@ -1,10 +1,12 @@
 import Link from "next/link";
 
 type DataSourceNoteProps = {
-  /** YYYY-MM-DD または YYYYMMDD */
+  /** YYYY-MM-DD または YYYYMMDD。取得できないページでは渡さない（行ごと出さない） */
   updatedAt?: string;
+  /** 補足の注記（集計期間など）。任意 */
+  items?: readonly string[];
   /**
-   * default: 従来の「データについて」
+   * default: 出典・更新頻度・編集方針リンクの共通注記（各ページの本文末尾に置く）
    * source: ガイド・月報の本文末尾に置く「データの出どころ」の小さな枠
    */
   variant?: "default" | "source";
@@ -33,6 +35,7 @@ const linkClass = "text-blue-600 hover:underline dark:text-blue-400";
 
 export function DataSourceNote({
   updatedAt,
+  items,
   variant = "default",
 }: DataSourceNoteProps) {
   const updated = formatUpdatedAt(updatedAt);
@@ -56,26 +59,31 @@ export function DataSourceNote({
     );
   }
 
+  const extra = (items ?? []).filter((item) => item.trim() !== "");
+
   return (
     <section
       aria-label="データについて"
       className="mt-8 text-xs leading-6 text-zinc-500"
     >
-      <h2 className="mb-1 text-xs font-bold text-zinc-500">データについて</h2>
       <p>
-        登録者数・再生数などは、YouTube Data API で取得できる公開データをもとに、Vちゃんねるが毎日集計しています。YouTube の登録者数は概数で公開されるため、実際の人数と少し異なることがあります。
+        データの出どころ：YouTube Data API
+        の公開情報（登録者数・再生数）。更新：毎日 1 回程度。
       </p>
       {updated && <p className="mt-1">最終更新：{updated}</p>}
+      {extra.length > 0 && (
+        <ul className="mt-1 list-disc pl-4">
+          {extra.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      )}
       <p className="mt-1">
-        掲載内容に誤りがあれば、
-        <Link href="/contact" className={linkClass}>
-          お問い合わせ
+        集計方法は
+        <Link href="/editorial-policy" className={linkClass}>
+          編集方針ページ
         </Link>
-        からお知らせください。集計の考え方は
-        <Link href="/about" className={linkClass}>
-          このサイトについて
-        </Link>
-        にまとめています。
+        をご覧ください。
       </p>
     </section>
   );

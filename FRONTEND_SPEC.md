@@ -495,6 +495,10 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 - **同じ誕生月の仲間（AI-BM-20261228-4）**: `/vtuber/[channelId]` の記念日カード（`VTuberAnniversaryCard`）の直下に、`components/BirthMonthLinks.tsx`（Server Component）で h2 `{M}月生まれのVTuber` の欄を出す。誕生日が無い VTuber では出さない。`/vtuber` 一覧のタブ UI 内の詳細には出さない。
   - 本文 `{M}月生まれのVTuberは全{N}人。同じ月の誕生日一覧を見る`（`/events/month/{M}` へのリンク）と、同じ誕生月で登録者数の多い他の VTuber 最大 5 人を名前と登録者数（`formatCompact`）付きで `/vtuber/{channelId}` へリンクする（本人は除く）。人数は本人を含み、事務所公式チャンネルは数えない。
   - 集計は `lib/birthdays.ts` の `getBirthMonthPeers(month, selfChannelId)`（`"use cache"` + `cacheLife("hours")`、`vtuberIndex.json` の既存データのみ使用）。`parseBirthMonth()` が `MM-DD` / `M/D` / `M月D日` などから月を読む。結果は `getCachedVTuberPageBundle` の `birthMonth` に入れ、取得に失敗しても全体は失敗させず null にする（欄は出さない）。
+- **データ出典注記の統一（AI-RF-20261231-1）**: `components/DataSourceNote.tsx` の既定表示を共通の出典注記に統一した。props は任意の `updatedAt`（`YYYY-MM-DD` / `YYYYMMDD`）と `items`（補足の文字列配列）、`variant`（`default` / `source`）。
+  - 既定の文言は「データの出どころ：YouTube Data API の公開情報（登録者数・再生数）。更新：毎日 1 回程度。」と「集計方法は編集方針ページをご覧ください。」。後者は `/editorial-policy` へのリンク。`updatedAt` が有効なときだけ `最終更新：YYYY年M月D日` を出し、無いときは行ごと出さない。`text-xs text-zinc-500`。
+  - `/ranking`・`/vtuber`・`/office`・`/debut`・`/milestones` の本文末尾（フッター直前）に 1 回だけ置く。`/ranking` は旧「最終更新: yyyy/MM/dd HH:mm」の行を廃止し、ランキングの更新日（`loadRankingSummaryData().updatedYmd`）をこの部品に渡す。`/vtuber` は更新日を取得できないため `updatedAt` なし。
+  - `variant="source"`（ガイド・月報）は従来どおり。
 
 ### 5.5 ランキング（3 カテゴリのタブ）
 1. **週間同時視聴者数**（見出し `MM/dd 〜 MM/ddの同時視聴者数`＝今日から 6 日前〜今日、`weeklyLiveViewRanking.json`）

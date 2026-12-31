@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DataSourceNote } from "@/components/DataSourceNote";
 import { VTuberDirectory } from "@/components/VTuberDirectory";
 import { VTuberTabsIsland } from "@/components/VTuberTabsIsland";
 import { SizeBandSummary } from "@/components/vtuber/SizeBandSummary";
@@ -111,6 +112,7 @@ export default async function VTuberPage() {
         initialOfficeGroups={initialOfficeGroups}
       />
       <VTuberDirectory />
+      <DataSourceNote />
     </main>
   );
 }
