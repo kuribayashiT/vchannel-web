@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { DataSourceNote } from "@/components/DataSourceNote";
+import { ExploreMore } from "@/components/ExploreMore";
 import { todayJstParts } from "@/lib/events";
 import { formatCompact, formatNumber } from "@/lib/format";
 import { getOffices, officeDisplayName } from "@/lib/office-data";
@@ -87,6 +88,7 @@ export default async function OfficeListPage() {
         <p className="text-sm text-zinc-600 dark:text-zinc-300">
           事務所データの読み込みに失敗しました。時間をおいて再度お試しください。
         </p>
+        <ExploreMore exclude={["/office"]} />
         <DataSourceNote />
       </main>
     );
@@ -184,6 +186,7 @@ export default async function OfficeListPage() {
         </ol>
       )}
 
+      <ExploreMore exclude={["/office"]} />
       <DataSourceNote />
     </main>
   );
