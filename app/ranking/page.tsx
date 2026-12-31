@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import { Suspense } from "react";
 import { DataSourceNote } from "@/components/DataSourceNote";
+import { ExploreMore } from "@/components/ExploreMore";
 import { RakutenMotionWidget } from "@/components/RakutenMotionWidget";
 import { OfficeSummaryTable } from "@/components/ranking/OfficeSummaryTable";
 import { RankingDistribution } from "@/components/RankingDistribution";
@@ -285,6 +286,7 @@ export default async function RankingPage({ searchParams }: PageProps) {
       {summaryData.summary && updatedLong && (
         <RankingSummary summary={summaryData.summary} updated={updatedLong} />
       )}
+      <ExploreMore exclude={["/ranking"]} />
       <RakutenMotionWidget />
       <DataSourceNote {...(noteUpdatedAt ? { updatedAt: noteUpdatedAt } : {})} />
     </main>

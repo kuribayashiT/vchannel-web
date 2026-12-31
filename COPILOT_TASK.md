@@ -3501,7 +3501,7 @@
     - /editorial-policy へのリンクが有効
     - npx tsc --noEmit と npm run build が通る
 
-- [ ] **AI-RF-20261231-2. ランキング・VTuber一覧に関連ページへの導線欄を追加**
+- [x] **AI-RF-20261231-2. ランキング・VTuber一覧に関連ページへの導線欄を追加**
   - **ねらい**: アクセス増
   - **背景**: 資料2: /ranking と /vtuber は『Crawled - currently not indexed』、/debut と /milestones は『URL is unknown to Google』。競合 /ranking は『過去のランキングを振り返る』『登録者規模で絞り込む』など他ページへ誘導する見出しが複数あり、内部リンク数も多い（資料1 /ranking: 内部リンク約40）。Vちゃんねるは /debut・/milestones へ読者を導くリンクが弱く、Googleに発見されていない。
   - **対象ファイル**:

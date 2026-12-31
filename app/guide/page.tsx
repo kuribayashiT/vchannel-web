@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ExploreMore } from "@/components/ExploreMore";
 import { GuideCard, getGuideDisplayDate } from "@/components/GuideCard";
 import { compareGuidesByRecency, getGuideIndexSections } from "@/lib/guide";
 import type { Guide } from "@/lib/guide";
@@ -132,6 +133,8 @@ export default function GuideIndexPage() {
           </section>
         )}
       </div>
+
+      <ExploreMore exclude={["/guide"]} />
     </main>
   );
 }

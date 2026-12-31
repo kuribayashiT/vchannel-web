@@ -1,10 +1,12 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-RF-20261231-1. ランキングに「規模別の人数」ではなく更新日の出典注記を統一**
+- **タスク**: **AI-RF-20261231-2. ランキング・VTuber一覧に関連ページへの導線欄を追加**
 - **変更したファイル**:
-  - `components/DataSourceNote.tsx`
+  - `components/ExploreMore.tsx`
   - `app/ranking/page.tsx`
   - `app/vtuber/page.tsx`
-- **仕様書の追記**: `### 5.4 VTuber`
-- **改善内容**: `components/DataSourceNote.tsx` を共通の出典注記に統一しました。既定表示は「データの出どころ：YouTube Data API の公開情報（登録者数・再生数）。更新：毎日 1 回程度。」と「集計方法は編集方針ページをご覧ください。」（`/editorial-policy` へのリンク）で、props に任意の `items` を追加しました。`updatedAt` があるときだけ「最終更新：YYYY年M月D日」を出します。
-`/ranking` では注記を本文末尾（楽天ウィジェットの後）へ移し、旧「最終更新: yyyy/MM/dd HH:mm」の行を削除して重複を解消しました。`/vtuber` には末尾に注記を追加しました。`/office`・`/debut`・`/milestones` は既に同部品を末尾に置いているため、変更せず新しい文言に統一されます。
-`npx tsc --noEmit` と `npm run build` は実行していません。
+  - `app/office/page.tsx`
+  - `app/guide/page.tsx`
+- **仕様書の追記**: `### 5.13 読みもの（特集・月間レポート）への導線（2026-11-21 追加）`
+- **改善内容**: `components/ExploreMore.tsx` を新規作成しました。h2「ほかのデータも見てみる」の下に、/milestones・/debut・/office・/events の 4 枚のカードをこの順で並べます。props の `exclude` に渡したパスのカードは出しません。
+`/ranking`・`/vtuber`・`/office`・`/guide` の本文下部に配置しました。`/vtuber` は既存の「あわせて見る」チップ列を取り除き、この欄に置き換えています。
+リンクはすべて `next/link` の通常リンクです。`npx tsc --noEmit` と `npm run build` は実行していません。
