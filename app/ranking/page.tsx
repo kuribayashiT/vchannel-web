@@ -234,15 +234,9 @@ export default async function RankingPage({ searchParams }: PageProps) {
       name: row.name,
     })),
   };
-  const updatedAt = new Intl.DateTimeFormat("ja-JP", {
-    timeZone: "Asia/Tokyo",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).format(now);
+  // 出典注記の「最終更新」。更新日が取得できないときは渡さない（行ごと出さない）
+  const noteUpdatedAt =
+    updatedLong && summaryData.updatedYmd ? summaryData.updatedYmd : null;
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-5 md:px-6 md:py-8">
@@ -291,11 +285,8 @@ export default async function RankingPage({ searchParams }: PageProps) {
       {summaryData.summary && updatedLong && (
         <RankingSummary summary={summaryData.summary} updated={updatedLong} />
       )}
-      <DataSourceNote />
       <RakutenMotionWidget />
-      <p className="mt-6 text-right text-xs text-zinc-500">
-        最終更新: {updatedAt}
-      </p>
+      <DataSourceNote {...(noteUpdatedAt ? { updatedAt: noteUpdatedAt } : {})} />
     </main>
   );
 }
