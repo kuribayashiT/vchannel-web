@@ -818,6 +818,10 @@ fetch timeout 1 分 / 最小 fetch 間隔 5 分。Next.js では `noticeJson` �
 - **AI-RF-20261231-2 実装済み（関連ページへの導線欄 `ExploreMore`）**: `components/ExploreMore.tsx`（Server Component、props は任意の `exclude: string[]`）が h2 `ほかのデータも見てみる` と 4 枚のカードを出す。順序は もうすぐ節目の登録者数(`/milestones`)・デビュー年から探す(`/debut`)・事務所から探す(`/office`)・イベントカレンダー（誕生日・周年）(`/events`)。各カードに 1 行の説明文を付け、`exclude` に含まれるパス（現在のページ自身）のカードは出さない。
   - すべて `next/link` の `<Link>`（HTML 上は `<a href>`）で、新しいデータ取得は追加しない。`/ranking`（`RankingSummary` の後・`RakutenMotionWidget` の前）・`/vtuber`（`VTuberDirectory` の後）・`/office`・`/guide` の本文下部、`DataSourceNote` の前に置く。
   - `/vtuber` は旧「あわせて見る」のチップ列（`/ranking`・`/office`・`/debut`・`/milestones`）を取り除き、この欄に置き換えた。`/ranking` の `ReadingLinks`（chips）は用途が違うため残している。
+- **AI-RF-20270101-1 実装済み（/ranking の「今月生まれのVTuber」導線）**: `components/BirthdayMonthLink.tsx`（Server Component、props は `month`）を追加し、`/ranking` の `ReadingLinks`（chips）の直下、`RankingTabs` の前に 1 つ置いた。
+  - リンクは `/events/month/{月}`、文言は `{月}月生まれのVTuber一覧`（`Cake` アイコン付き、`min-h-11`）。直下に `推しの誕生日をチェックできます。誕生日が近いVTuberの登録者数も確認できます。` を `text-xs text-zinc-500` で添える。
+  - 月は `getRankingRenderTime()`（`"use cache"`）の時刻から JST で算出し、サーバーで描画する（クライアント JS は増やさない）。`month` が 1〜12 の整数でなければ何も出さない。
+  - 新規ページ・新しいデータ取得は追加せず、`/events/month/{月}` の noindex 判定にも触れていない。
 
 ## 6. 非機能・移行時の注意
 

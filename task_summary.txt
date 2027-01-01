@@ -1,12 +1,9 @@
 ### 🚀 自動実装の成果
-- **タスク**: **AI-RF-20261231-2. ランキング・VTuber一覧に関連ページへの導線欄を追加**
+- **タスク**: **AI-RF-20270101-1. ランキングの「誕生日」導線を追加**
 - **変更したファイル**:
-  - `components/ExploreMore.tsx`
+  - `components/BirthdayMonthLink.tsx`
   - `app/ranking/page.tsx`
-  - `app/vtuber/page.tsx`
-  - `app/office/page.tsx`
-  - `app/guide/page.tsx`
 - **仕様書の追記**: `### 5.13 読みもの（特集・月間レポート）への導線（2026-11-21 追加）`
-- **改善内容**: `components/ExploreMore.tsx` を新規作成しました。h2「ほかのデータも見てみる」の下に、/milestones・/debut・/office・/events の 4 枚のカードをこの順で並べます。props の `exclude` に渡したパスのカードは出しません。
-`/ranking`・`/vtuber`・`/office`・`/guide` の本文下部に配置しました。`/vtuber` は既存の「あわせて見る」チップ列を取り除き、この欄に置き換えています。
-リンクはすべて `next/link` の通常リンクです。`npx tsc --noEmit` と `npm run build` は実行していません。
+- **改善内容**: /ranking の既存の読みもの導線（ReadingLinks のチップ）の直下に、今月（JST）の /events/month/{月} へのリンク「{月}月生まれのVTuber一覧」と補足文を追加しました。
+月の算出はサーバー側（キャッシュ済みの描画時刻から JST で算出）で行い、表示用に新規 Server Component `components/BirthdayMonthLink.tsx` を作りました。
+クライアント JS は増やしていません。また、新規ページの追加や /events/month/{月} の noindex 判定の変更もしていません。

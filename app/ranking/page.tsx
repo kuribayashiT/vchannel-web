@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import { Suspense } from "react";
+import { BirthdayMonthLink } from "@/components/BirthdayMonthLink";
 import { DataSourceNote } from "@/components/DataSourceNote";
 import { ExploreMore } from "@/components/ExploreMore";
 import { RakutenMotionWidget } from "@/components/RakutenMotionWidget";
@@ -144,6 +145,16 @@ function jstMonthDay(now: Date): string {
   return `${month}月${day}日`;
 }
 
+/** 現在時刻から JST の月（1〜12）を求める */
+function jstMonthNumber(now: Date): number {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Tokyo",
+    month: "numeric",
+  }).formatToParts(now);
+  const month = Number(parts.find((p) => p.type === "month")?.value);
+  return Number.isInteger(month) && month >= 1 && month <= 12 ? month : 1;
+}
+
 function summaryText(
   state: RankingViewState,
   rows: RankingRow[],
@@ -215,6 +226,8 @@ export default async function RankingPage({ searchParams }: PageProps) {
   const distribution = await loadSubscriberDistribution();
   const updatedLong = formatUpdatedDateLong(summaryData.updatedYmd);
   const now = await getRankingRenderTime();
+  // 今月（JST）。サーバー側で算出し、月別誕生日ページへのリンクに使う
+  const currentMonth = jstMonthNumber(now);
   // 見出しの日付はランキング更新日と同じ値。取得できないときだけ当日の日付を使う
   const distributionDate =
     formatUpdatedDateShort(summaryData.updatedYmd) ?? jstMonthDay(now);
@@ -258,8 +271,11 @@ export default async function RankingPage({ searchParams }: PageProps) {
       )}
       <RankingDistribution stats={distribution} dateLabel={distributionDate} />
       <OfficeSummaryTable rows={officeSummaryRows} />
-      <div className="mb-4">
+      <div className="mb-3">
         <ReadingLinks variant="chips" />
+      </div>
+      <div className="mb-4">
+        <BirthdayMonthLink month={currentMonth} />
       </div>
       {top10.length > 0 && (
         <script
